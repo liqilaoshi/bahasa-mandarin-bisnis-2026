@@ -1,0 +1,2126 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>商务汉语综合课 · Pelajaran 1–3</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700&display=swap">
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['Inter', '"Noto Sans SC"', 'system-ui', 'sans-serif'],
+        serif: ['"Noto Serif SC"', 'Georgia', 'serif'],
+      },
+      colors: {
+        navy: { 950: '#0b1526', 900: '#12233f', 800: '#17325c', 700: '#1e427a' },
+        gold: { 500: '#b08a45', 100: '#fbf3e2', 800: '#755516', 900: '#3d2c0a' },
+        cinnabar: { 600: '#b3261e', 50: '#fdf2f2' }
+      }
+    }
+  }
+}
+</script>
+<style>
+  body { -webkit-tap-highlight-color: transparent; }
+  body.hide-py .py-text { visibility: hidden; }
+  body.hide-tr .tr-text { display: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  @keyframes pulseRing {
+    0% { box-shadow: 0 0 0 0 rgba(179, 38, 30, 0.48); }
+    70% { box-shadow: 0 0 0 10px rgba(179, 38, 30, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(179, 38, 30, 0); }
+  }
+  .recording-pulse { animation: pulseRing 1.4s infinite; background-color: #b3261e !important; color: #fff !important; border-color: #b3261e !important; }
+</style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#f2f4f7] text-[#172238] dark:bg-navy-950 dark:text-slate-100 transition-colors">
+
+<!-- 顶部品牌横幅（保留主标题“商务汉语综合课”，其余全印尼语） -->
+<header class="bg-navy-900 text-white border-b-4 border-gold-500 shadow-md">
+  <div class="max-w-5xl mx-auto px-4 py-5 sm:py-6 flex items-center gap-4">
+    <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-cinnabar-600 flex items-center justify-center font-serif text-3xl sm:text-4xl font-bold shadow-inner ring-2 ring-white/40 shrink-0 select-none" aria-hidden="true">
+      商
+    </div>
+    <div class="min-w-0 flex-1">
+      <div class="text-[11px] sm:text-xs tracking-[0.15em] text-[#d9bd83] font-semibold uppercase">
+        Bahasa Mandarin Bisnis · Panduan Belajar Interaktif
+      </div>
+      <h1 class="font-serif text-xl sm:text-3xl font-bold tracking-wide text-white truncate">
+        商务汉语综合课
+      </h1>
+      <p class="text-xs sm:text-sm text-slate-300 mt-0.5">
+        Buku <em>BCT Standard Course 1</em> Pelajaran 1–3 (Hal. 002–016) ｜ Program Intensif 4 × 60 Menit
+      </p>
+    </div>
+  </div>
+</header>
+
+<!-- 粘性导航与全局控制栏（全印尼语） -->
+<div class="sticky top-0 z-30 bg-white/95 dark:bg-navy-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+  <div class="max-w-5xl mx-auto px-3 sm:px-4">
+    <nav id="mainNav" class="flex gap-1 overflow-x-auto no-scrollbar pt-1" aria-label="Navigasi pelajaran"></nav>
+  </div>
+  <div class="bg-slate-50 dark:bg-navy-950/70 border-t border-slate-100 dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-3 sm:px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btnTogglePy" class="px-3 py-1.5 rounded-lg bg-white dark:bg-navy-800 border border-slate-300 dark:border-slate-700 hover:border-gold-500 font-medium text-slate-700 dark:text-slate-200 transition">
+          👁 Sembunyikan Pinyin
+        </button>
+        <button id="btnToggleTr" class="px-3 py-1.5 rounded-lg bg-white dark:bg-navy-800 border border-slate-300 dark:border-slate-700 hover:border-gold-500 font-medium text-slate-700 dark:text-slate-200 transition">
+          🌐 Sembunyikan Arti
+        </button>
+        <button id="btnToggleTheme" class="px-3 py-1.5 rounded-lg bg-white dark:bg-navy-800 border border-slate-300 dark:border-slate-700 hover:border-gold-500 font-medium text-slate-700 dark:text-slate-200 transition">
+          🌙 Mode Gelap
+        </button>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="speechBadge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+          🎤 Evaluasi Suara Siap
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 全局浮动提示条 -->
+<div id="toastBanner" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-navy-900 text-white text-sm px-4 py-2.5 rounded-xl shadow-lg border border-gold-500/70 max-w-[92vw] text-center"></div>
+
+<!-- 主内容区 -->
+<main id="appMain" class="max-w-5xl w-full mx-auto px-3 sm:px-4 py-6 pb-24 flex-1"></main>
+
+<!-- 页脚说明（印尼语） -->
+<footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 text-slate-500 dark:text-slate-400 text-xs py-5 px-4">
+  <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+    <div>Tombol <strong>▶ Dengar</strong> memakai suara sintesis perangkat Anda. Contoh pelafalan guru tetap menjadi acuan utama.</div>
+    <div>Semua catatan & pertanyaan tersimpan otomatis di perangkat ini.</div>
+  </div>
+</footer>
+
+<!-- AI 语音识别打分弹窗（全印尼语反馈） -->
+<div id="speechModal" class="hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-3 sm:p-4">
+  <div class="bg-white dark:bg-navy-900 w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+    <div class="bg-navy-900 text-white px-4 py-3 flex items-center justify-between border-b border-gold-500/50">
+      <span class="font-semibold text-sm flex items-center gap-2">🎙️ Evaluasi Pelafalan Mandarin</span>
+      <button id="closeSpeechModal" class="text-slate-300 hover:text-white px-2 py-0.5 rounded text-lg leading-none" aria-label="Tutup">&times;</button>
+    </div>
+    <div id="speechModalBody" class="p-5 space-y-4"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================================
+   1. DATA MATERI: Daftar Isi 20 Pelajaran, Kosakata P1–P3, Kamus Pinyin Angka
+   ============================================================================ */
+
+const SCENARIO_IMAGE_URL = "https://iili.io/oC4cQ5P.md.png";
+
+// Daftar Isi 20 Pelajaran (Buku Hal. 002–126)
+const BOOK_TOC = [
+  { no: 1, zh: "你好", py: "Nǐ hǎo", id: "Halo", pg: "002", active: true },
+  { no: 2, zh: "欢迎", py: "Huānyíng", id: "Selamat datang", pg: "005", active: true },
+  { no: 3, zh: "我来介绍一下", py: "Wǒ lái jièshào yíxià", id: "Izinkan saya memperkenalkan", pg: "010", active: true },
+  { no: 4, zh: "再见", py: "Zàijiàn", id: "Sampai jumpa", pg: "017" },
+  { no: 5, zh: "他是哪国人", py: "Tā shì nǎ guó rén", id: "Dia berkewarganegaraan apa?", pg: "022" },
+  { no: 6, zh: "对不起", py: "Duìbuqǐ", id: "Maaf", pg: "028" },
+  { no: 7, zh: "今天星期几", py: "Jīntiān xīngqī jǐ", id: "Hari ini hari apa?", pg: "033" },
+  { no: 8, zh: "现在几点", py: "Xiànzài jǐ diǎn", id: "Sekarang jam berapa?", pg: "041" },
+  { no: 9, zh: "几点起床", py: "Jǐ diǎn qǐchuáng", id: "Jam berapa bangun tidur?", pg: "048" },
+  { no: 10, zh: "今天几月几号", py: "Jīntiān jǐ yuè jǐ hào", id: "Hari ini tanggal & bulan berapa?", pg: "056" },
+  { no: 11, zh: "办公室在五零六房间", py: "Bàngōngshì zài wǔlíngliù fángjiān", id: "Kantor ada di ruang 506", pg: "064" },
+  { no: 12, zh: "什么时候见面", py: "Shénme shíhou jiànmiàn", id: "Kapan kita bertemu?", pg: "072" },
+  { no: 13, zh: "请给我打电话", py: "Qǐng gěi wǒ dǎ diànhuà", id: "Tolong telepon saya", pg: "080" },
+  { no: 14, zh: "坐出租车", py: "Zuò chūzūchē", id: "Naik taksi", pg: "086" },
+  { no: 15, zh: "坐电梯", py: "Zuò diàntī", id: "Naik lift", pg: "094" },
+  { no: 16, zh: "洗手间在哪儿", py: "Xǐshǒujiān zài nǎr", id: "Di mana toilet?", pg: "102" },
+  { no: 17, zh: "在桌子上", py: "Zài zhuōzi shang", id: "Di atas meja", pg: "108" },
+  { no: 18, zh: "在餐厅", py: "Zài cāntīng", id: "Di restoran / ruang makan", pg: "114" },
+  { no: 19, zh: "在超市", py: "Zài chāoshì", id: "Di supermarket", pg: "120" },
+  { no: 20, zh: "订票", py: "Dìng piào", id: "Memesan tiket", pg: "126" }
+];
+
+// Kosakata Pelajaran 1 (Buku Hal. 003)
+const WORDS_L1 = [
+  { zh: "你", py: "nǐ", pos: "pron.", id: "kamu", pg: "Hal. 003", tip: "Nada 3: turun lalu naik. Dalam 'nǐ hǎo' dibaca 'ní hǎo' (nada 2 + 3)." },
+  { zh: "好", py: "hǎo", pos: "adj.", id: "baik", pg: "Hal. 003", tip: "Nada 3: bunyi h agak kasar dari belakang mulut." },
+  { zh: "早上", py: "zǎoshang", pos: "n.", id: "pagi", pg: "Hal. 003", tip: "z = 'ts' tanpa hembusan udara; shang = nada netral (ringan)." },
+  { zh: "下午", py: "xiàwǔ", pos: "n.", id: "siang / sore", pg: "Hal. 003", tip: "xià (nada 4 turun tegas), wǔ (nada 3)." },
+  { zh: "晚上", py: "wǎnshang", pos: "n.", id: "malam", pg: "Hal. 003", tip: "wǎn (nada 3), shang (nada netral)." },
+  { zh: "您", py: "nín", pos: "pron.", id: "Anda (sopan / hormat)", pg: "Hal. 003", tip: "Nada 2 naik. Dipakai untuk klien, tamu, atau atasan." },
+  { zh: "先生", py: "xiānsheng", pos: "n.", id: "Bapak, Tuan", pg: "Hal. 003", tip: "Urutan Mandarin: Marga + Sapaan (Contoh: Lǐ xiānsheng = Pak Li)." },
+  { zh: "小姐", py: "xiǎojiě", pos: "n.", id: "Nona", pg: "Hal. 003", tip: "Dua nada 3 bertemu: 'xiǎo' dibaca naik seperti nada 2 (xiáo)." },
+  { zh: "女士", py: "nǚshì", pos: "n.", id: "Ibu, Nyonya", pg: "Hal. 003", tip: "ü = ucapkan bunyi 'i' dengan posisi bibir bulat." },
+  { zh: "朋友", py: "péngyou", pos: "n.", id: "teman", pg: "Hal. 003", tip: "p diucapkan dengan hembusan udara kuat; you = nada netral." },
+  { zh: "们", py: "men", pos: "suf.", id: "penanda jamak (khusus orang)", pg: "Hal. 003", tip: "Nada netral, hanya ditempelkan setelah kata ganti/benda orang." }
+];
+
+// Kosakata Pelajaran 2 (Buku Hal. 007)
+const WORDS_L2 = [
+  { zh: "欢迎", py: "huānyíng", pos: "v.", id: "selamat datang", pg: "Hal. 007", tip: "Nada 1 (datar tinggi) + Nada 2 (naik)." },
+  { zh: "谢谢", py: "xièxie", pos: "v.", id: "terima kasih", pg: "Hal. 007", tip: "x = antara s dan sy; xie kedua dibaca ringan (netral)." },
+  { zh: "请", py: "qǐng", pos: "v.", id: "silakan", pg: "Hal. 007", tip: "q = seperti 'c' (cari) ditambah hembusan udara kuat." },
+  { zh: "进", py: "jìn", pos: "v.", id: "masuk", pg: "Hal. 007", tip: "j = mirip 'c' (cari) tanpa hembusan, nada 4 turun tegas." },
+  { zh: "坐", py: "zuò", pos: "v.", id: "duduk", pg: "Hal. 007", tip: "z = 'ts' tanpa hembusan, bibir membulat pada uo." },
+  { zh: "很", py: "hěn", pos: "adv.", id: "sangat", pg: "Hal. 007", tip: "Sebelum nada 1 ('gāo'), 'hěn' dibaca setengah nada 3 (turun saja)." },
+  { zh: "高兴", py: "gāoxìng", pos: "adj.", id: "senang", pg: "Hal. 007", tip: "gāo (nada 1), xìng (nada 4, akhiran dengung -ng)." },
+  { zh: "认识", py: "rènshi", pos: "v.", id: "kenal, berkenalan", pg: "Hal. 007", tip: "r = lidah ditarik ke belakang, JANGAN digetarkan seperti r Indonesia." },
+  { zh: "来", py: "lái", pos: "v.", id: "datang", pg: "Hal. 007", tip: "Nada 2 naik tegas." },
+  { zh: "我们", py: "wǒmen", pos: "pron.", id: "kami, kita", pg: "Hal. 007", tip: "wǒ (nada 3), men (nada netral)." },
+  { zh: "公司", py: "gōngsī", pos: "n.", id: "perusahaan", pg: "Hal. 007", tip: "Dua nada 1 berturut-turut: pertahankan nada tinggi dan rata." }
+];
+
+// Kosakata Pelajaran 3 — Bagian 1 (Buku Hal. 013)
+const WORDS_L3_A = [
+  { zh: "贵", py: "guì", pos: "adj.", id: "terhormat (sopan untuk bertanya)", pg: "Hal. 013", tip: "ui = uei, tanda nada di huruf i. Frasa wajib: Nín guìxìng? (Siapa marga Anda?)" },
+  { zh: "姓", py: "xìng", pos: "n./v.", id: "marga / bermarga", pg: "Hal. 013", tip: "Nada 4 turun tegas. Saat menjawab marga sendiri, JANGAN pakai 'guì' (cukup: Wǒ xìng...)." },
+  { zh: "我", py: "wǒ", pos: "pron.", id: "saya, aku", pg: "Hal. 013", tip: "Nada 3." },
+  { zh: "叫", py: "jiào", pos: "v.", id: "dipanggil, bernama", pg: "Hal. 013", tip: "j tanpa hembusan, nada 4. Dipakai untuk menyebut nama lengkap." },
+  { zh: "也", py: "yě", pos: "adv.", id: "juga", pg: "Hal. 013", tip: "Nada 3. Frasa akrab: Wǒ yě shì (Saya juga)." },
+  { zh: "是", py: "shì", pos: "v.", id: "adalah", pg: "Hal. 013", tip: "sh = mirip 'sy' dengan ujung lidah ditarik ke belakang." },
+  { zh: "这", py: "zhè", pos: "pron.", id: "ini", pg: "Hal. 013", tip: "zh = lidah ditarik ke belakang; e = mirip e pepet (emas) di belakang mulut." },
+  { zh: "的", py: "de", pos: "part.", id: "milik / penanda kepemilikan", pg: "Hal. 013", tip: "Nada netral, pendek & ringan: wǒ de míngpiàn (kartu nama saya)." },
+  { zh: "名片", py: "míngpiàn", pos: "n.", id: "kartu nama", pg: "Hal. 013", tip: "míng (nada 2 dengung -ng), piàn (nada 4 akhiran -n)." }
+];
+
+// Kosakata Pelajaran 3 — Bagian 2 (Buku Hal. 013)
+const WORDS_L3_B = [
+  { zh: "这儿", py: "zhèr", pos: "pron.", id: "di sini", pg: "Hal. 013", tip: "Akhiran -r: tarik ujung lidah ke atas saat mengakhiri bunyi zhè." },
+  { zh: "经理", py: "jīnglǐ", pos: "n.", id: "manajer", pg: "Hal. 013", tip: "jīng (nada 1 dengung -ng), lǐ (nada 3)." },
+  { zh: "在", py: "zài", pos: "prep./v.", id: "di / berada", pg: "Hal. 013", tip: "z = 'ts' tanpa hembusan, nada 4." },
+  { zh: "银行", py: "yínháng", pos: "n.", id: "bank", pg: "Hal. 013", tip: "Dua nada 2 naik: yín + háng (perhatikan: dibaca háng, bukan xíng)." },
+  { zh: "工作", py: "gōngzuò", pos: "v.", id: "bekerja", pg: "Hal. 013", tip: "Urutan tempat kerja: zài + tempat + gōngzuò (bekerja di...)." },
+  { zh: "介绍", py: "jièshào", pos: "v.", id: "memperkenalkan", pg: "Hal. 013", tip: "Dua nada 4 turun tegas: jiè + shào." },
+  { zh: "一下", py: "yíxià", pos: "nm.", id: "sebentar / sekali (memperhalus)", pg: "Hal. 013", tip: "'yī' sebelum nada 4 ('xià') berubah baca menjadi nada 2: yíxià." },
+  { zh: "位", py: "wèi", pos: "mw.", id: "orang (kata bantu sopan)", pg: "Hal. 013", tip: "Nada 4. Gunakan 'zhè wèi' (beliau ini) untuk menghormati tamu/rekan." },
+  { zh: "那", py: "nà", pos: "pron.", id: "itu", pg: "Hal. 013", tip: "Nada 4 turun tegas." }
+];
+
+// Kamus Pinyin + Angka Nada (1–5) ke Aksara Hanzi (Tanpa perlu keyboard Mandarin bawaan HP/Laptop)
+const PINYIN_DICT = {
+  "ni3": ["你", "拟"],
+  "hao3": ["好"],
+  "ni3 hao3": ["你好"],
+  "zao3": ["早"],
+  "shang4": ["上"],
+  "shang5": ["上"],
+  "zao3 shang5": ["早上"],
+  "zao3 shang4": ["早上"],
+  "xia4": ["下"],
+  "wu3": ["午", "五"],
+  "xia4 wu3": ["下午"],
+  "wan3": ["晚"],
+  "wan3 shang5": ["晚上"],
+  "wan3 shang4": ["晚上"],
+  "nin2": ["您"],
+  "xian1": ["先"],
+  "sheng1": ["生"],
+  "sheng5": ["生"],
+  "xian1 sheng5": ["先生"],
+  "xian1 sheng1": ["先生"],
+  "xiao3": ["小"],
+  "jie3": ["姐"],
+  "jie5": ["姐"],
+  "xiao3 jie3": ["小姐"],
+  "xiao3 jie5": ["小姐"],
+  "nv3": ["女"],
+  "shi4": ["士", "是", "室"],
+  "nv3 shi4": ["女士"],
+  "peng2": ["朋"],
+  "you3": ["友", "有"],
+  "you5": ["友"],
+  "peng2 you5": ["朋友"],
+  "peng2 you3": ["朋友"],
+  "men5": ["们"],
+  "men2": ["们", "门"],
+  "ni3 men5": ["你们"],
+  "wo3 men5": ["我们"],
+  "ta1 men5": ["他们", "她们"],
+  "huan1": ["欢"],
+  "ying2": ["迎"],
+  "huan1 ying2": ["欢迎"],
+  "huan1 ying2 nin2": ["欢迎您"],
+  "xie4": ["谢"],
+  "xie5": ["谢"],
+  "xie4 xie5": ["谢谢"],
+  "xie4 xie4": ["谢谢"],
+  "qing3": ["请"],
+  "jin4": ["进"],
+  "qing3 jin4": ["请进"],
+  "zuo4": ["坐", "作", "做"],
+  "qing3 zuo4": ["请坐"],
+  "hen3": ["很"],
+  "gao1": ["高"],
+  "xing4": ["兴", "姓"],
+  "gao1 xing4": ["高兴"],
+  "ren4": ["认"],
+  "shi5": ["识"],
+  "shi2": ["识", "十"],
+  "ren4 shi5": ["认识"],
+  "ren4 shi2": ["认识"],
+  "hen3 gao1 xing4 ren4 shi5 nin2": ["很高兴认识您"],
+  "lai2": ["来"],
+  "wo3": ["我"],
+  "gong1": ["公", "工"],
+  "si1": ["司"],
+  "gong1 si1": ["公司"],
+  "wo3 men5 gong1 si1": ["我们公司"],
+  "gui4": ["贵"],
+  "gui4 xing4": ["贵姓"],
+  "nin2 gui4 xing4": ["您贵姓"],
+  "jiao4": ["叫"],
+  "ye3": ["也"],
+  "ye3 shi4": ["也是"],
+  "wo3 ye3 shi4": ["我也是"],
+  "zhe4": ["这"],
+  "de5": ["的"],
+  "de1": ["的"],
+  "ming2": ["名", "明"],
+  "pian4": ["片"],
+  "ming2 pian4": ["名片"],
+  "wo3 de5 ming2 pian4": ["我的名片"],
+  "zhe4 shi4 wo3 de5 ming2 pian4": ["这是我的名片"],
+  "zhe4 er5": ["这儿"],
+  "zher4": ["这儿"],
+  "jing1": ["经"],
+  "li3": ["理", "李"],
+  "jing1 li3": ["经理"],
+  "zai4": ["在", "再"],
+  "yin2": ["银"],
+  "hang2": ["行"],
+  "yin2 hang2": ["银行"],
+  "gong1 zuo4": ["工作"],
+  "jie4": ["介"],
+  "shao4": ["绍"],
+  "jie4 shao4": ["介绍"],
+  "yi2": ["一"],
+  "yi1": ["一"],
+  "yi2 xia4": ["一下"],
+  "yi1 xia4": ["一下"],
+  "jie4 shao4 yi2 xia4": ["介绍一下"],
+  "wo3 lai2 jie4 shao4 yi2 xia4": ["我来介绍一下"],
+  "wei4": ["位"],
+  "zhe4 wei4": ["这位"],
+  "zhe4 wei4 shi4": ["这位是"],
+  "na4": ["那"],
+  "na4 wei4": ["那位"],
+  "na4 wei4 shi4": ["那位是"],
+  "wang2": ["王"],
+  "chen2": ["陈"],
+  "zhang1": ["张"],
+  "liu2": ["刘"],
+  "lin2": ["林"],
+  "tian1": ["天"],
+  "wang2 tian1": ["王天"],
+  "li3 tian1": ["李天"],
+  "wang2 huan1": ["王欢"],
+  "li3 gui4": ["李贵"],
+  "li3 xiao3 ming2": ["李小明"],
+  "wang2 jin4": ["王进"],
+  "li3 hao3": ["李好"],
+  "ta1": ["他", "她"],
+  "ta1 de5": ["他的", "她的"],
+  "li3 xian1 sheng5": ["李先生"],
+  "wang2 xian1 sheng5": ["王先生"],
+  "wang2 jing1 li3": ["王经理"],
+  "li3 jing1 li3": ["李经理"],
+  "li3 nv3 shi4": ["李女士"],
+  "chen2 nv3 shi4": ["陈女士"],
+  "wang2 xiao3 jie3": ["王小姐"],
+  "wang2 xiao3 jie5": ["王小姐"],
+  "li3 xiao3 jie3": ["李小姐"]
+};
+
+// 4 Pertemuan Efektif (4 × 60 Menit)
+const SESSIONS = [
+  {
+    id: "s1",
+    tab: "Pertemuan 1",
+    title: "Pertemuan 1: Sapaan Bisnis & Nada Dasar Pinyin",
+    subtitle: "Pelajaran 1 你好 (Halo) · Menguasai 4 Nada & Sapaan Waktu/Gelar",
+    pages: ["Hal. 002", "Hal. 003", "Hal. 004"],
+    goal: "Mampu membedakan 4 nada Mandarin, menerapkan perubahan nada pada 'nǐ hǎo', serta menyapa mitra bisnis sesuai waktu dan gelar (先生 / 女士 / 小姐 / 您).",
+    steps: [
+      {
+        num: 1, id: "p1_s1", min: "0–8 Menit", title: "Ulasan & Pemanasan", subTitle: "4 Nada Pinyin & Perubahan Nada", pages: ["Hal. 002"],
+        body: `
+          <p class="text-slate-700 dark:text-slate-300 text-sm mb-3">
+            Setiap suku kata Mandarin terdiri dari <strong>Inisial + Final + Nada</strong>. Perubahan nada akan mengubah arti kata. Dengarkan contoh di bawah, lalu tekan <strong>🎤 Tes Lafal</strong> untuk mencoba:
+          </p>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+            ${[
+              ["mā 妈", "妈", "Nada 1 · Tinggi & rata", "ibu"],
+              ["má 麻", "麻", "Nada 2 · Naik (seperti bertanya 'Hah?')", "rami"],
+              ["mǎ 马", "马", "Nada 3 · Rendah lalu naik", "kuda"],
+              ["mà 骂", "骂", "Nada 4 · Turun tegas & pendek", "memarahi"],
+              ["ma 吗", "吗", "Nada netral · Ringan & singkat", "partikel tanya"]
+            ].map(([lbl, ch, desc, tr]) => `
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-navy-800/80 border border-slate-200 dark:border-slate-700 flex flex-col justify-between gap-2">
+                <div>
+                  <div class="font-serif text-lg font-bold text-navy-900 dark:text-white">${lbl}</div>
+                  <div class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug mt-0.5">${desc}</div>
+                  <div class="tr-text text-xs text-gold-800 dark:text-amber-300 font-medium mt-1">${tr}</div>
+                </div>
+                <div class="flex gap-1.5">
+                  <button data-tts="${ch}" class="flex-1 py-1.5 px-2 rounded-lg bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-600 hover:border-gold-500 text-xs font-medium">▶ Dengar</button>
+                  <button data-eval="${ch}" data-py="${lbl}" class="flex-1 py-1.5 px-2 rounded-lg bg-navy-800 text-white hover:bg-navy-700 text-xs font-medium">🎤 Tes</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+          <div class="mt-3 p-3 rounded-xl bg-amber-50 dark:bg-gold-900/30 border border-amber-200 dark:border-gold-800 text-xs sm:text-sm text-amber-950 dark:text-amber-200">
+            <strong>💡 Aturan Perubahan Nada (Tone Sandhi):</strong> Jika dua nada 3 bertemu (nada 3 + nada 3), nada pertama dibaca seperti nada 2 (2 + 3). Jadi <code>nǐ hǎo</code> dibaca <strong>ní hǎo</strong> (penulisan tanda nada tetap).
+          </div>
+        `
+      },
+      {
+        num: 2, id: "p1_s2", min: "8–22 Menit", title: "Kosakata & Pelafalan", subTitle: "11 Kata Inti Pelajaran 1", pages: ["Hal. 003 Kosakata"],
+        body: renderWordList(WORDS_L1)
+      },
+      {
+        num: 3, id: "p1_s3", min: "22–38 Menit", title: "Dialog & Teks", subTitle: "Latihan Berpasangan & Pidato Pembuka", pages: ["Hal. 002 Dialog 1–5", "Hal. 003 Teks"],
+        body: `
+          ${renderDialogueBlock("d1_1", "Dialog 1–4: Sapaan Waktu & Bentuk Hormat", "Buku Hal. 002", [
+            { role: "A", name: "Klien (客户)", zh: "你好！", py: "Nǐ hǎo!", tr: "Halo!" },
+            { role: "B", name: "Anda (我)", zh: "您好！", py: "Nín hǎo!", tr: "Halo! (bentuk hormat)" },
+            { role: "A", name: "Klien (客户)", zh: "早上好！", py: "Zǎoshang hǎo!", tr: "Selamat pagi!" },
+            { role: "B", name: "Anda (我)", zh: "下午好！晚上好！", py: "Xiàwǔ hǎo! Wǎnshang hǎo!", tr: "Selamat siang/sore! Selamat malam!" }
+          ])}
+          ${renderDialogueBlock("d1_2", "Dialog 5: Sapaan Formal (Marga + Gelar)", "Buku Hal. 002", [
+            { role: "A", name: "Pak Wang (王先生)", zh: "李先生，你好！", py: "Lǐ xiānsheng, nǐ hǎo!", tr: "Pak Li, halo!" },
+            { role: "B", name: "Pak Li (李先生)", zh: "王先生，您好！", py: "Wáng xiānsheng, nín hǎo!", tr: "Pak Wang, halo!" }
+          ])}
+          <div class="mt-4 p-4 rounded-xl bg-slate-50 dark:bg-navy-800/70 border border-slate-200 dark:border-slate-700">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="font-bold text-navy-900 dark:text-white">Teks Pendek: Salam Pembuka Acara Bisnis</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-gold-100 text-gold-800 font-bold text-xs">Buku Hal. 003 Teks</span>
+            </div>
+            <p class="font-serif text-xl font-bold text-navy-900 dark:text-white">女士们，先生们！</p>
+            <p class="py-text text-sm text-navy-700 dark:text-amber-300 font-medium mt-0.5">Nǚshìmen, xiānshengmen!</p>
+            <p class="tr-text text-xs text-slate-600 dark:text-slate-300 mt-0.5">Ibu-ibu dan Bapak-bapak sekalian! / Ladies and gentlemen!</p>
+            <div class="flex flex-wrap gap-2 mt-3">
+              <button data-tts="女士们，先生们！" class="px-3 py-1.5 rounded-lg bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-600 text-xs font-medium hover:border-gold-500">▶ Dengar Contoh</button>
+              <button data-eval="女士们，先生们！" data-py="Nǚshìmen, xiānshengmen!" class="px-3 py-1.5 rounded-lg bg-navy-800 text-white text-xs font-medium hover:bg-navy-700">🎤 Tes Lafal & Skor</button>
+            </div>
+          </div>
+        `
+      },
+      {
+        num: 4, id: "p1_s4", min: "38–48 Menit", title: "Latihan Substitusi", subTitle: "Ketik Pinyin + Angka Nada (1–5)", pages: ["Hal. 004 Latihan 1"],
+        body: renderSubstitutionExercise("sub_s1", "Hal. 004 Latihan 1", [
+          {
+            prompt: "a) Ganti kata '你' pada “你好” dengan waktu atau kata ganti jamak:",
+            template: "____好！",
+            hints: "Pilihan kata: 早上 (zao3 shang5) · 下午 (xia4 wu3) · 晚上 (wan3 shang5) · 你们 (ni3 men5)",
+            answers: ["早上", "下午", "晚上", "你们"],
+            sample: "zao3 shang5"
+          },
+          {
+            prompt: "b) Sapa Bu Chen atau Pak Wang menggunakan urutan Mandarin (Marga + Gelar):",
+            template: "____，您好！",
+            hints: "Pilihan kata: 陈女士 (chen2 nv3 shi4) · 王先生 (wang2 xian1 sheng5)",
+            answers: ["陈女士", "王先生"],
+            sample: "chen2 nv3 shi4"
+          }
+        ])
+      },
+      {
+        num: 5, id: "p1_s5", min: "48–56 Menit", title: "Tugas Situasi Bisnis", subTitle: "Simulasi Pertemuan Pertama & Sambutan Acara", pages: ["Hal. 004 Latihan 2–3"],
+        body: renderScenarioTask(
+          "Hal. 004 Latihan 2–3",
+          "Simulasi: Pertemuan Pertama & Pembukaan Jamuan Malam",
+          "<strong>Situasi A (Latihan 2):</strong> Pukul 09.00 pagi di lobi kantor, Anda bertemu klien baru bernama Ibu Li (李女士 · Lǐ nǚshì). Berikan sapaan pagi yang sopan.<br><strong>Situasi B (Latihan 3):</strong> Malam hari di acara jamuan bisnis perusahaan, Anda bertugas membuka acara di depan para tamu undangan.",
+          ["早上好！", "李女士，您好！", "女士们，先生们，晚上好！"],
+          "s1_scene"
+        )
+      },
+      {
+        num: 6, id: "p1_s6", min: "56–60 Menit", title: "Rangkuman & PR", subTitle: "Target Penguasaan Pertemuan 1", pages: ["Hal. 002–004"],
+        body: renderSummaryChecklist("s1", [
+          "Mampu membedakan 4 nada dasar serta membaca '你好' menjadi 'ní hǎo'.",
+          "Mampu memilih sapaan waktu yang tepat (早上好 / 下午好 / 晚上好).",
+          "Menguasai urutan gelar Mandarin: Marga + 先生 / 女士 / 小姐, serta penggunaan sopan '您'.",
+          "Tugas Rumah (PR): Latih 11 kosakata Hal. 003 hingga mencapai skor minimal 85 poin pada tombol 🎤 Tes Lafal."
+        ])
+      }
+    ]
+  },
+  {
+    id: "s2",
+    tab: "Pertemuan 2",
+    title: "Pertemuan 2: Menyambut Tamu & Kontras Bunyi Konsonan",
+    subtitle: "Pelajaran 2 欢迎 (Selamat Datang) · Menyambut Klien di Perusahaan",
+    pages: ["Hal. 005", "Hal. 006", "Hal. 007", "Hal. 008", "Hal. 009"],
+    goal: "Mampu menjalankan alur penyambutan tamu bisnis secara lengkap: menyambut di pintu, mempersilakan masuk, mempersilakan duduk, dan mengucapkan terima kasih.",
+    steps: [
+      {
+        num: 1, id: "p2_s1", min: "0–8 Menit", title: "Ulasan & Pemanasan", subTitle: "Kontras Konsonan Penting untuk Penutur Indonesia", pages: ["Hal. 003", "Hal. 007"],
+        body: `
+          <p class="text-slate-700 dark:text-slate-300 text-sm mb-3">
+            Latih 3 kelompok konsonan Mandarin yang sering tertukar bagi penutur bahasa Indonesia (dengarkan lalu uji pelafalan Anda):
+          </p>
+          <div class="grid sm:grid-cols-3 gap-3">
+            ${[
+              ["z / c / s (Ujung lidah rata)", "早 zǎo · 坐 zuò", "z = 'ts' tanpa hembusan; c = 'ts' + hembusan kuat (BUKAN huruf c dalam bahasa Indonesia).", "坐"],
+              ["j / q / x (Permukaan lidah)", "进 jìn · 请 qǐng · 谢 xiè", "Ujung lidah di bawah: j tanpa hembusan, q dengan hembusan kuat, x antara s dan sy.", "请"],
+              ["r (Lidah ditarik ke belakang)", "认识 rènshi", "Lidah ditarik ke belakang namun TIDAK digetarkan seperti huruf r bahasa Indonesia.", "认识"]
+            ].map(([title, ex, note, word]) => `
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-navy-800/80 border border-slate-200 dark:border-slate-700 flex flex-col justify-between gap-2">
+                <div>
+                  <div class="font-bold text-navy-900 dark:text-white text-sm">${title}</div>
+                  <div class="text-xs font-semibold text-cinnabar-600 dark:text-rose-400 mt-1">${ex}</div>
+                  <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">${note}</p>
+                </div>
+                <div class="flex gap-2 pt-1">
+                  <button data-tts="${word}" class="flex-1 py-1.5 rounded-lg bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-600 text-xs font-medium">▶ Dengar 「${word}」</button>
+                  <button data-eval="${word}" data-py="${ex}" class="flex-1 py-1.5 rounded-lg bg-navy-800 text-white text-xs font-medium">🎤 Tes</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `
+      },
+      {
+        num: 2, id: "p2_s2", min: "8–22 Menit", title: "Kosakata & Pelafalan", subTitle: "11 Kata Inti Pelajaran 2", pages: ["Hal. 007 Kosakata"],
+        body: renderWordList(WORDS_L2)
+      },
+      {
+        num: 3, id: "p2_s3", min: "22–38 Menit", title: "Dialog & Teks", subTitle: "Dialog 1–5 & Sambutan Kantor", pages: ["Hal. 005 Dialog 1–3", "Hal. 006 Dialog 3–5", "Hal. 007 Teks"],
+        body: `
+          ${renderDialogueBlock("d2_1", "Dialog 1–3: Menyambut di Pintu & Mempersilakan Duduk", "Buku Hal. 005–006", [
+            { role: "A", name: "Tuan Rumah (接待员)", zh: "欢迎！", py: "Huānyíng!", tr: "Selamat datang!" },
+            { role: "A", name: "Tuan Rumah (接待员)", zh: "请进！", py: "Qǐng jìn!", tr: "Silakan masuk!" },
+            { role: "B", name: "Tamu (客户)", zh: "谢谢您！", py: "Xièxie nín!", tr: "Terima kasih!" },
+            { role: "A", name: "Tuan Rumah (接待员)", zh: "请坐。", py: "Qǐng zuò.", tr: "Silakan duduk." },
+            { role: "B", name: "Tamu (客户)", zh: "谢谢！", py: "Xièxie!", tr: "Terima kasih!" }
+          ])}
+          ${renderDialogueBlock("d2_2", "Dialog 4–5: Perkenalan Awal & Menyambut di Perusahaan", "Buku Hal. 006", [
+            { role: "A", name: "Tuan Rumah (主人)", zh: "您好！很高兴认识您。", py: "Nín hǎo! Hěn gāoxìng rènshi nín.", tr: "Halo! Senang berkenalan dengan Anda." },
+            { role: "B", name: "Tamu (访客)", zh: "很高兴认识您。", py: "Hěn gāoxìng rènshi nín.", tr: "Senang berkenalan dengan Anda." },
+            { role: "A", name: "Tuan Rumah (主人)", zh: "欢迎您来我们公司。", py: "Huānyíng nín lái wǒmen gōngsī.", tr: "Selamat datang di perusahaan kami." }
+          ])}
+          <div class="mt-4 p-4 rounded-xl bg-slate-50 dark:bg-navy-800/70 border border-slate-200 dark:border-slate-700">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="font-bold text-navy-900 dark:text-white">Teks Pendek: Sambutan Kedatangan Tamu</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-gold-100 text-gold-800 font-bold text-xs">Buku Hal. 007 Teks</span>
+            </div>
+            <p class="font-serif text-lg sm:text-xl font-bold text-navy-900 dark:text-white leading-relaxed">
+              您好！很高兴认识您。欢迎您来我们公司。请进，请坐！
+            </p>
+            <p class="py-text text-sm text-navy-700 dark:text-amber-300 font-medium mt-1">
+              Nín hǎo! Hěn gāoxìng rènshi nín. Huānyíng nín lái wǒmen gōngsī. Qǐng jìn, qǐng zuò!
+            </p>
+            <p class="tr-text text-xs text-slate-600 dark:text-slate-300 mt-1">
+              Halo! Senang berkenalan dengan Anda. Selamat datang di perusahaan kami. Silakan masuk, silakan duduk!
+            </p>
+            <div class="flex flex-wrap gap-2 mt-3">
+              <button data-tts="您好！很高兴认识您。欢迎您来我们公司。请进，请坐！" class="px-3 py-1.5 rounded-lg bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-600 text-xs font-medium hover:border-gold-500">▶ Dengar Contoh</button>
+              <button data-eval="您好很高兴认识您欢迎您来我们公司请进请坐" data-py="Nín hǎo! Hěn gāoxìng rènshi nín. Huānyíng nín lái wǒmen gōngsī. Qǐng jìn, qǐng zuò!" class="px-3 py-1.5 rounded-lg bg-navy-800 text-white text-xs font-medium hover:bg-navy-700">🎤 Tes Lafal & Skor</button>
+            </div>
+          </div>
+        `
+      },
+      {
+        num: 4, id: "p2_s4", min: "38–48 Menit", title: "Latihan Substitusi & Melengkapi Dialog", subTitle: "Ketik Pinyin + Angka Nada (1–5)", pages: ["Hal. 008 Latihan 1", "Hal. 008–009 Latihan 2"],
+        body: renderSubstitutionExercise("sub_s2", "Hal. 008–009 Latihan 1–2", [
+          {
+            prompt: "a) Ganti kata '欢迎' pada “欢迎您” (Hal. 008 Latihan 1a):",
+            template: "____您！",
+            hints: "Pilihan kata: 谢谢 (xie4 xie5) · 很高兴认识 (hen3 gao1 xing4 ren4 shi5)",
+            answers: ["谢谢", "很高兴认识"],
+            sample: "xie4 xie5"
+          },
+          {
+            prompt: "b) Ganti kata '进' pada “请进” (Hal. 008 Latihan 1b):",
+            template: "请____！",
+            hints: "Pilihan kata: 坐 (zuo4)",
+            answers: ["坐"],
+            sample: "zuo4"
+          },
+          {
+            prompt: "c) Lengkapi kalimat menyambut tamu datang ke perusahaan (Hal. 009 Latihan 2b):",
+            template: "欢迎您来____！",
+            hints: "Pilihan kata: 我们公司 (wo3 men5 gong1 si1)",
+            answers: ["我们公司"],
+            sample: "wo3 men5 gong1 si1"
+          }
+        ])
+      },
+      {
+        num: 5, id: "p2_s5", min: "48–56 Menit", title: "Tugas Situasi Bisnis", subTitle: "Menyambut Klien Baru di Ruang Rapat", pages: ["Hal. 009 Latihan 3"],
+        body: renderScenarioTask(
+          "Hal. 009 Latihan 3",
+          "Simulasi: Menyambut Mitra Bisnis Pertama Kali di Kantor",
+          "<strong>Skenario:</strong> Pagi hari, klien baru bernama Ibu Chen (陈女士 · Chén nǚshì) berkunjung pertama kali ke kantor Anda. Perhatikan gambar situasi dan praktikkan alur penyambutan lengkap: sapaan pagi → selamat datang di perusahaan kami → silakan masuk → silakan duduk → senang berkenalan.",
+          ["早上好，陈女士！", "欢迎您来我们公司！", "请进，请坐。", "很高兴认识您！"],
+          "s2_scene"
+        )
+      },
+      {
+        num: 6, id: "p2_s6", min: "56–60 Menit", title: "Rangkuman & PR", subTitle: "Target Penguasaan Pertemuan 2", pages: ["Hal. 005–009"],
+        body: renderSummaryChecklist("s2", [
+          "Menguasai ungkapan sopan '请进' (silakan masuk), '请坐' (silakan duduk), dan '谢谢您' (terima kasih).",
+          "Lancar mengucapkan kalimat panjang '很高兴认识您' dan '欢迎您来我们公司'.",
+          "Mampu menceritakan ulang teks Hal. 007 tanpa melihat pinyin.",
+          "Persiapan Pertemuan 3: Baca sekilas kosakata Pelajaran 3 (Hal. 013)."
+        ])
+      }
+    ]
+  },
+  {
+    id: "s3",
+    tab: "Pertemuan 3",
+    title: "Pertemuan 3: Bertanya Marga, Tukar Kartu Nama & Jabatan",
+    subtitle: "Pelajaran 3 我来介绍一下 · Bagian 1 (Memperkenalkan Diri)",
+    pages: ["Hal. 010", "Hal. 011", "Hal. 013", "Hal. 014"],
+    goal: "Mampu menanyakan marga lawan bicara secara sopan, menyebutkan marga & nama lengkap sendiri, menyerahkan kartu nama, serta menyebutkan jabatan (经理).",
+    steps: [
+      {
+        num: 1, id: "p3_s1", min: "0–7 Menit", title: "Ulasan & Pemanasan", subTitle: "Respon Cepat Situasi Kantor (Pelajaran 1–2)", pages: ["Hal. 003", "Hal. 007"],
+        body: `
+          <p class="text-slate-700 dark:text-slate-300 text-sm mb-3">Uji refleks Anda! Bagaimana Anda merespons situasi berikut dalam bahasa Mandarin?</p>
+          <div class="grid sm:grid-cols-3 gap-3">
+            ${[
+              ["Menyambut klien di lobi pada siang/sore hari", "下午好！欢迎您来我们公司。", "Xiàwǔ hǎo! Huānyíng nín lái wǒmen gōngsī."],
+              ["Mempersilakan tamu masuk & duduk di ruang rapat", "请进！请坐。", "Qǐng jìn! Qǐng zuò."],
+              ["Berjabat tangan saat pertama kali bertemu", "您好！很高兴认识您。", "Nín hǎo! Hěn gāoxìng rènshi nín."]
+            ].map(([q, a, p]) => `
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-navy-800/80 border border-slate-200 dark:border-slate-700">
+                <div class="text-xs font-semibold text-gold-800 dark:text-amber-300 mb-1">📌 ${q}</div>
+                <div class="font-serif font-bold text-navy-900 dark:text-white">${a}</div>
+                <div class="py-text text-xs text-navy-700 dark:text-slate-300 mt-0.5">${p}</div>
+                <button data-tts="${a}" class="mt-2 px-2.5 py-1 rounded-lg bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-600 text-xs font-medium">▶ Dengar Jawaban</button>
+              </div>
+            `).join("")}
+          </div>
+        `
+      },
+      {
+        num: 2, id: "p3_s2", min: "7–22 Menit", title: "Kosakata & Pelafalan (Bagian 1)", subTitle: "9 Kosakata Pertama Pelajaran 3", pages: ["Hal. 013 Kosakata"],
+        body: renderWordList(WORDS_L3_A)
+      },
+      {
+        num: 3, id: "p3_s3", min: "22–40 Menit", title: "Dialog 1–4", subTitle: "Menanyakan Marga, Nama Lengkap & Tukar Kartu Nama", pages: ["Hal. 010 Dialog 1–2", "Hal. 011 Dialog 3–4"],
+        body: `
+          ${renderDialogueBlock("d3_1", "Dialog 1: Bertanya Marga Secara Hormat", "Buku Hal. 010", [
+            { role: "A", name: "Pak Wang (王先生)", zh: "您好，您贵姓？", py: "Nín hǎo, nín guìxìng?", tr: "Halo, siapa marga Anda? (hormat)" },
+            { role: "B", name: "Bu Li (李女士)", zh: "我姓李，您贵姓？", py: "Wǒ xìng Lǐ, nín guìxìng?", tr: "Marga saya Li, siapa marga Anda?" },
+            { role: "A", name: "Pak Wang (王先生)", zh: "我姓王。", py: "Wǒ xìng Wáng.", tr: "Marga saya Wang." }
+          ])}
+          ${renderDialogueBlock("d3_2", "Dialog 2: Menyebutkan Nama Lengkap & 'Saya Juga'", "Buku Hal. 010", [
+            { role: "A", name: "Wang Tian (王天)", zh: "您好，您贵姓？", py: "Nín hǎo, nín guìxìng?", tr: "Halo, siapa marga Anda?" },
+            { role: "B", name: "Li Xiaoming (李小明)", zh: "我姓李，叫李小明，您贵姓？", py: "Wǒ xìng Lǐ, jiào Lǐ Xiǎomíng, nín guìxìng?", tr: "Marga saya Li, nama saya Li Xiaoming, siapa marga Anda?" },
+            { role: "A", name: "Wang Tian (王天)", zh: "我姓王，叫王天，很高兴认识您。", py: "Wǒ xìng Wáng, jiào Wáng Tiān, hěn gāoxìng rènshi nín.", tr: "Marga saya Wang, nama saya Wang Tian, senang berkenalan dengan Anda." },
+            { role: "B", name: "Li Xiaoming (李小明)", zh: "我也是，很高兴认识您。", py: "Wǒ yě shì, hěn gāoxìng rènshi nín.", tr: "Saya juga, senang berkenalan dengan Anda." }
+          ])}
+          ${renderDialogueBlock("d3_3", "Dialog 3: Bertukar Kartu Nama Bisnis", "Buku Hal. 011", [
+            { role: "A", name: "Wang Huan (王欢)", zh: "李先生，你好，我是王欢。", py: "Lǐ xiānsheng, nǐ hǎo, wǒ shì Wáng Huān.", tr: "Pak Li, halo, saya Wang Huan." },
+            { role: "B", name: "Pak Li (李先生)", zh: "王小姐，你好，这是我的名片。", py: "Wáng xiǎojiě, nǐ hǎo, zhè shì wǒ de míngpiàn.", tr: "Nona Wang, halo, ini kartu nama saya." },
+            { role: "A", name: "Wang Huan (王欢)", zh: "谢谢，这是我的名片，很高兴认识你。", py: "Xièxie, zhè shì wǒ de míngpiàn, hěn gāoxìng rènshi nǐ.", tr: "Terima kasih, ini kartu nama saya, senang berkenalan denganmu." },
+            { role: "B", name: "Pak Li (李先生)", zh: "我也是，很高兴认识您。", py: "Wǒ yě shì, hěn gāoxìng rènshi nín.", tr: "Saya juga, senang berkenalan dengan Anda." }
+          ])}
+          ${renderDialogueBlock("d3_4", "Dialog 4: Memperkenalkan Jabatan Manajer", "Buku Hal. 011", [
+            { role: "A", name: "Manajer Wang (王经理)", zh: "欢迎你，李女士。我是这儿的经理，我姓王。", py: "Huānyíng nǐ, Lǐ nǚshì. Wǒ shì zhèr de jīnglǐ, wǒ xìng Wáng.", tr: "Selamat datang, Bu Li. Saya manajer di sini, marga saya Wang." },
+            { role: "B", name: "Bu Li (李女士)", zh: "王经理，你好，这是我的名片。", py: "Wáng jīnglǐ, nǐ hǎo, zhè shì wǒ de míngpiàn.", tr: "Manajer Wang, halo, ini kartu nama saya." },
+            { role: "A", name: "Manajer Wang (王经理)", zh: "谢谢，这是我的名片，很高兴认识您。", py: "Xièxie, zhè shì wǒ de míngpiàn, hěn gāoxìng rènshi nín.", tr: "Terima kasih, ini kartu nama saya, senang berkenalan dengan Anda." },
+            { role: "B", name: "Bu Li (李女士)", zh: "我也是，很高兴认识您。", py: "Wǒ yě shì, hěn gāoxìng rènshi nín.", tr: "Saya juga, senang berkenalan dengan Anda." }
+          ])}
+        `
+      },
+      {
+        num: 4, id: "p3_s4", min: "40–50 Menit", title: "Latihan Substitusi", subTitle: "Latihan 1a & 1b (Ketik Pinyin + Angka 1–5)", pages: ["Hal. 014 Latihan 1a–b"],
+        body: renderSubstitutionExercise("sub_s3", "Hal. 014 Latihan 1a–b", [
+          {
+            prompt: "1a) 我姓李，叫[李天]。—— Ganti nama lengkap dengan pilihan di bawah:",
+            template: "我姓王/李，叫____。",
+            hints: "Pilihan kata: 王欢 (wang2 huan1) · 李贵 (li3 gui4) · 王天 (wang2 tian1)",
+            answers: ["王欢", "李贵", "王天"],
+            sample: "wang2 huan1"
+          },
+          {
+            prompt: "1b) 这是[我]的名片。—— Ganti pemilik kartu nama:",
+            template: "这是____的名片。",
+            hints: "Pilihan kata: 他 (ta1) · 李天 (li3 tian1) · 经理 (jing1 li3)",
+            answers: ["他", "李天", "经理"],
+            sample: "jing1 li3"
+          }
+        ])
+      },
+      {
+        num: 5, id: "p3_s5", min: "50–56 Menit", title: "Tugas Situasi Bisnis", subTitle: "Pertemuan Pertama & Bertukar Kartu Nama", pages: ["Hal. 011", "Hal. 015 Latihan 2a"],
+        body: renderScenarioTask(
+          "Hal. 011 · Hal. 015 Latihan 2a",
+          "Simulasi: Saling Bertanya Nama & Bertukar Kartu Nama",
+          "<strong>Skenario:</strong> Pak Wang dan Nona Li bertemu untuk pertama kalinya sebelum rapat bisnis. Praktikkan alur komunikasi berikut: saling menyapa → menanyakan marga & nama lengkap → menyerahkan kartu nama (<em>这是我的名片</em>) → merespons dengan sopan (<em>很高兴认识您 / 我也是</em>).",
+          ["您好，您贵姓？", "我姓李，叫李小明。", "这是我的名片。", "很高兴认识您！", "我也是，很高兴认识您。"],
+          "s3_scene"
+        )
+      },
+      {
+        num: 6, id: "p3_s6", min: "56–60 Menit", title: "Rangkuman & PR", subTitle: "Target Penguasaan Pertemuan 3", pages: ["Hal. 010–011", "Hal. 013–014"],
+        body: renderSummaryChecklist("s3", [
+          "Memahami perbedaan '我姓 + marga' dan '我叫 + nama lengkap'.",
+          "Etika penting: Bertanya memakai '您贵姓？', tetapi menjawab TIDAK BOLEH memakai '贵' (cukup '我姓……').",
+          "Menguasai kalimat penyerahan kartu nama '这是我的名片' dan respon '我也是'.",
+          "PR: Kerjakan Latihan 1a–b (Hal. 014) dan siapkan perkenalan kartu nama Anda sendiri dalam 3 kalimat."
+        ])
+      }
+    ]
+  },
+  {
+    id: "s4",
+    tab: "Pertemuan 4",
+    title: "Pertemuan 4: Memperkenalkan Rekan Kerja & Simulasi Kartu Nama",
+    subtitle: "Pelajaran 3 我来介绍一下 · Bagian 2 (Teks Pendek & Presentasi Tim)",
+    pages: ["Hal. 011", "Hal. 012", "Hal. 013", "Hal. 014", "Hal. 015", "Hal. 016"],
+    goal: "Mampu memperkenalkan rekan kerja atau atasan menggunakan pola '我来介绍一下：这位是……，那位是……' serta menjelaskan tempat kerja (在银行/公司工作).",
+    steps: [
+      {
+        num: 1, id: "p4_s1", min: "0–7 Menit", title: "Ulasan & Pemanasan", subTitle: "Perkenalan Diri & Jabatan dalam Satu Kalimat", pages: ["Hal. 010–011"],
+        body: `
+          <p class="text-slate-700 dark:text-slate-300 text-sm mb-3">Latih kelancaran berbicara Anda dengan memperkenalkan marga, nama lengkap, jabatan, dan kartu nama:</p>
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-800/70 border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="font-serif font-bold text-lg text-navy-900 dark:text-white">您好！我姓王，叫王进，是这儿的经理。这是我的名片。</div>
+              <div class="py-text text-xs text-navy-700 dark:text-amber-300 mt-1">Nín hǎo! Wǒ xìng Wáng, jiào Wáng Jìn, shì zhèr de jīnglǐ. Zhè shì wǒ de míngpiàn.</div>
+              <div class="tr-text text-xs text-slate-600 dark:text-slate-300 mt-0.5">Halo! Marga saya Wang, nama saya Wang Jin, saya manajer di sini. Ini kartu nama saya.</div>
+            </div>
+            <div class="flex gap-2 shrink-0">
+              <button data-tts="您好！我姓王，叫王进，是这儿的经理。这是我的名片。" class="px-3 py-2 rounded-lg bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-600 text-xs font-medium">▶ Dengar</button>
+              <button data-eval="您好我姓王叫王进是这儿的经理这是我的名片" data-py="Nín hǎo! Wǒ xìng Wáng, jiào Wáng Jìn..." class="px-3 py-2 rounded-lg bg-navy-800 text-white text-xs font-medium">🎤 Tes Lafal</button>
+            </div>
+          </div>
+        `
+      },
+      {
+        num: 2, id: "p4_s2", min: "7–20 Menit", title: "Kosakata & Pelafalan (Bagian 2)", subTitle: "9 Kosakata Kedua Pelajaran 3 (Total 18 Kata Lengkap)", pages: ["Hal. 013 Kosakata"],
+        body: renderWordList(WORDS_L3_B)
+      },
+      {
+        num: 3, id: "p4_s3", min: "20–36 Menit", title: "Dialog 5 & Teks Pendek", subTitle: "Memperkenalkan Kolega & Tempat Kerja", pages: ["Hal. 011–012 Dialog 5", "Hal. 012 Teks"],
+        body: `
+          ${renderDialogueBlock("d4_1", "Dialog 5: Tamu Berkunjung & Bertukar Kartu Nama dengan Manajer", "Buku Hal. 011–012", [
+            { role: "A", name: "Wang Jin (王进)", zh: "李经理，你好，我是王进。", py: "Lǐ jīnglǐ, nǐ hǎo, wǒ shì Wáng Jìn.", tr: "Manajer Li, halo, saya Wang Jin." },
+            { role: "B", name: "Manajer Li (李经理)", zh: "你好，王先生，欢迎你来我们公司。", py: "Nǐ hǎo, Wáng xiānsheng, huānyíng nǐ lái wǒmen gōngsī.", tr: "Halo, Pak Wang, selamat datang di perusahaan kami." },
+            { role: "A", name: "Wang Jin (王进)", zh: "谢谢，这是我的名片。", py: "Xièxie, zhè shì wǒ de míngpiàn.", tr: "Terima kasih, ini kartu nama saya." },
+            { role: "B", name: "Manajer Li (李经理)", zh: "这是我的名片，很高兴认识你！", py: "Zhè shì wǒ de míngpiàn, hěn gāoxìng rènshi nǐ!", tr: "Ini kartu nama saya, senang berkenalan denganmu!" },
+            { role: "A", name: "Wang Jin (王进)", zh: "我也是，很高兴认识您。", py: "Wǒ yě shì, hěn gāoxìng rènshi nín.", tr: "Saya juga, senang berkenalan dengan Anda." }
+          ])}
+          <div class="mt-4 p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-navy-800/70 border border-slate-200 dark:border-slate-700">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="font-bold text-navy-900 dark:text-white">Teks Pendek: Perkenalan Diri & Rekan Kerja Bank</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-gold-100 text-gold-800 font-bold text-xs">Buku Hal. 012 Teks</span>
+            </div>
+            <p class="font-serif text-lg sm:text-xl font-bold text-navy-900 dark:text-white leading-relaxed">
+              你们好，我姓李，叫李好，在银行工作。很高兴认识你们。我来介绍一下：这位是李女士，是我们银行的经理。那位是王先生，也在我们银行工作。
+            </p>
+            <p class="py-text text-sm text-navy-700 dark:text-amber-300 font-medium mt-2 leading-relaxed">
+              Nǐmen hǎo, wǒ xìng Lǐ, jiào Lǐ Hǎo, zài yínháng gōngzuò. Hěn gāoxìng rènshi nǐmen. Wǒ lái jièshào yíxià: Zhè wèi shì Lǐ nǚshì, shì wǒmen yínháng de jīnglǐ. Nà wèi shì Wáng xiānsheng, yě zài wǒmen yínháng gōngzuò.
+            </p>
+            <p class="tr-text text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+              Halo semuanya. Marga saya Li, nama saya Li Hao, bekerja di bank. Senang berkenalan dengan kalian. Izinkan saya memperkenalkan: Ini Ibu Li, manajer bank kami. Itu Bapak Wang, juga bekerja di bank kami.
+            </p>
+            <div class="flex flex-wrap gap-2 mt-3">
+              <button data-tts="你们好，我姓李，叫李好，在银行工作。很高兴认识你们。我来介绍一下：这位是李女士，是我们银行的经理。那位是王先生，也在我们银行工作。" class="px-3 py-1.5 rounded-lg bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-600 text-xs font-medium hover:border-gold-500">▶ Dengar Teks Lengkap</button>
+              <button data-eval="你们好我姓李叫李好在银行工作很高兴认识你们我来介绍一下这位是李女士是我们银行的经理那位是王先生也在我们银行工作" data-py="Evaluasi Membaca Teks Pendek Hal. 012" class="px-3 py-1.5 rounded-lg bg-navy-800 text-white text-xs font-medium hover:bg-navy-700">🎤 Tes Lafal & Skor</button>
+            </div>
+          </div>
+        `
+      },
+      {
+        num: 4, id: "p4_s4", min: "36–46 Menit", title: "Latihan Substitusi & Melengkapi Dialog", subTitle: "Latihan 1c (Hal. 014) & Latihan 2a–b (Hal. 015)", pages: ["Hal. 014 Latihan 1c", "Hal. 015 Latihan 2"],
+        body: renderSubstitutionExercise("sub_s4", "Hal. 014 Latihan 1c · Hal. 015 Latihan 2", [
+          {
+            prompt: "1c) 那位是[李先生]。—— Ganti orang yang diperkenalkan menggunakan kata bantu sopan '位' (Hal. 014):",
+            template: "那位是____。",
+            hints: "Pilihan kata: 王经理 (wang2 jing1 li3) · 李女士 (li3 nv3 shi4) · 王小姐 (wang2 xiao3 jie3)",
+            answers: ["王经理", "李女士", "王小姐"],
+            sample: "wang2 jing1 li3"
+          },
+          {
+            prompt: "2a) Lengkapi kalimat pertama saat Pak Wang & Nona Li bertemu pertama kali (Hal. 015):",
+            template: "您好，____？",
+            hints: "Pola kalimat: 您贵姓 (nin2 gui4 xing4)",
+            answers: ["您贵姓"],
+            sample: "nin2 gui4 xing4"
+          },
+          {
+            prompt: "2b) Lengkapi kalimat saat menyerahkan kartu nama (Hal. 015):",
+            template: "谢谢，____。",
+            hints: "Pola kalimat: 这是我的名片 (zhe4 shi4 wo3 de5 ming2 pian4)",
+            answers: ["这是我的名片"],
+            sample: "zhe4 shi4 wo3 de5 ming2 pian4"
+          },
+          {
+            prompt: "2c) Lengkapi kalimat pembuka saat memperkenalkan rekan kerja (Hal. 015):",
+            template: "____：这位是李女士。",
+            hints: "Pola kalimat: 我来介绍一下 (wo3 lai2 jie4 shao4 yi2 xia4)",
+            answers: ["我来介绍一下"],
+            sample: "wo3 lai2 jie4 shao4 yi2 xia4"
+          }
+        ])
+      },
+      {
+        num: 5, id: "p4_s5", min: "46–56 Menit", title: "Tugas Situasi Bisnis", subTitle: "Kartu Nama Wang Jin & Presentasi Tim (Latihan 3–5)", pages: ["Hal. 016 Latihan 3–5"],
+        body: `
+          <!-- Kartu Nama Wang Jin dari Buku Hal. 016 Latihan 3 -->
+          <div class="mb-4 p-4 rounded-xl bg-gradient-to-br from-slate-50 to-amber-50/50 dark:from-navy-800 dark:to-navy-900 border border-slate-200 dark:border-slate-700 shadow-2xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-navy-800 dark:text-amber-300">📇 Data Kartu Nama · Materi Buku Latihan 3</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-gold-100 text-gold-800 font-bold text-xs">Buku Hal. 016 Latihan 3</span>
+            </div>
+            <div class="bg-white dark:bg-navy-950 rounded-xl p-4 border border-slate-200 dark:border-slate-700 max-w-md shadow-2xs">
+              <div class="flex items-start justify-between border-b border-slate-200 dark:border-slate-800 pb-2.5">
+                <div>
+                  <div class="font-serif text-xl font-bold text-navy-900 dark:text-white">王 进 <span class="text-sm font-sans font-normal text-slate-500 ml-2">Wang Jin</span></div>
+                  <div class="text-xs font-semibold text-cinnabar-600 dark:text-rose-400 mt-0.5">经理 · Manager</div>
+                </div>
+                <span class="px-2 py-0.5 rounded bg-navy-900 text-white text-[10px] font-semibold">CTI</span>
+              </div>
+              <div class="mt-2.5 text-xs text-slate-600 dark:text-slate-300 space-y-1">
+                <div>📱 手机 / Tel: <span class="font-mono text-slate-800 dark:text-slate-200">18439284509</span></div>
+                <div>✉️ 邮箱 / Email: <span class="font-mono text-slate-800 dark:text-slate-200">wangjin@cti.com</span></div>
+              </div>
+            </div>
+            <div class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 mt-3 space-y-1 leading-relaxed">
+              <div><strong>Latihan 3 (Hal. 016):</strong> Pak Wang Jin datang ke perusahaan Anda untuk rapat. Perkenalkan beliau kepada rekan kerja Anda menggunakan pola yang sudah dipelajari.</div>
+              <div><strong>Latihan 4 & 5 (Hal. 016):</strong> Perkenalkan diri Anda sendiri di depan kelas/guru, lalu perkenalkan satu orang rekan/teman di sebelah Anda.</div>
+            </div>
+          </div>
+          ${renderScenarioTask(
+            "Hal. 016 Latihan 3–5",
+            "Simulasi: Menyambut Tamu Rapat & Memperkenalkan Kolega",
+            "Perhatikan gambar situasi penyambutan bisnis di bawah. Perankan tuan rumah yang memperkenalkan diri sendiri (marga, nama lengkap, tempat kerja), lalu memperkenalkan <strong>Manajer Wang Jin (王进经理)</strong> kepada tim Anda.",
+            ["大家好！我姓李，叫李好，在银行工作。", "我来介绍一下：这位是王进先生，是经理。", "欢迎您来我们公司！", "很高兴认识您！"],
+            "s4_scene"
+          )}
+        `
+      },
+      {
+        num: 6, id: "p4_s6", min: "56–60 Menit", title: "Rangkuman, Kuis & PR", subTitle: "Evaluasi Akhir Modul Pelajaran 1–3", pages: ["Hal. 002–016"],
+        body: `
+          ${renderQuickQuiz()}
+          <div class="mt-4">
+            ${renderSummaryChecklist("s4", [
+              "Selamat! Anda telah menyelesaikan seluruh inti komunikasi bisnis Pelajaran 1–3 (Buku Hal. 002–016).",
+              "Mampu menyapa sesuai waktu & gelar, menyambut tamu, bertukar kartu nama, dan memperkenalkan rekan kerja.",
+              "Pratinjau Pertemuan 5: Pelajaran 4 再见 (Sampai jumpa, Hal. 017) & Pelajaran 5 他是哪国人 (Hal. 022)."
+            ])}
+          </div>
+        `
+      }
+    ]
+  }
+];
+
+/* ============================================================================
+   2. KOMPONEN RENDER UI (Full Bahasa Indonesia + Lencana Halaman Buku)
+   ============================================================================ */
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+// Tombol Catatan & Tanya Guru yang muncul di bagian bawah setiap langkah kelas
+function renderStepTools(blockId, blockLabel, pageBadge) {
+  return `
+    <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800">
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" data-open-note="${esc(blockId)}" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-navy-800 hover:bg-slate-200 dark:hover:bg-navy-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition">
+          ✎ Catat
+        </button>
+        <button type="button" data-open-ask="${esc(blockId)}" data-block-title="${esc(blockLabel)} (${esc(pageBadge)})" class="px-3 py-1.5 rounded-lg bg-amber-50 dark:bg-gold-900/40 hover:bg-amber-100 border border-amber-200 dark:border-gold-700 text-gold-800 dark:text-amber-200 text-xs font-semibold transition">
+          ? Tanya Guru
+        </button>
+      </div>
+      <div id="tool-box-${esc(blockId)}" class="mt-2.5"></div>
+    </div>
+  `;
+}
+
+// Render Daftar Kosakata (Pelajaran 1–3)
+function renderWordList(words) {
+  return `
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <span class="text-xs text-slate-500 dark:text-slate-400">Tekan <strong>▶ Dengar</strong> untuk mendengarkan contoh, lalu tekan <strong>🎤 Tes</strong> untuk menilai pelafalan Anda.</span>
+      <span class="px-2.5 py-0.5 rounded-md bg-gold-100 text-gold-800 font-bold text-xs">Buku ${esc(words[0].pg)}</span>
+    </div>
+    <div class="grid sm:grid-cols-2 gap-2.5">
+      ${words.map(w => `
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-navy-800/80 hover:bg-white dark:hover:bg-navy-800 border border-slate-200 dark:border-slate-700 hover:border-gold-500 transition flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="flex items-baseline gap-2 flex-wrap">
+              <span class="font-serif text-xl font-bold text-navy-900 dark:text-white">${esc(w.zh)}</span>
+              <span class="py-text text-sm font-semibold text-navy-700 dark:text-amber-300">${esc(w.py)}</span>
+              <span class="text-[11px] px-1.5 py-0.2 rounded bg-slate-200/80 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-mono">${esc(w.pos)}</span>
+            </div>
+            <div class="tr-text text-xs font-semibold text-slate-800 dark:text-slate-200 mt-0.5">
+              ${esc(w.id)}
+            </div>
+            <div class="text-[11px] text-amber-800 dark:text-amber-300/90 mt-1 leading-snug">💡 ${esc(w.tip)}</div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-1.5 shrink-0">
+            <button data-tts="${esc(w.zh)}" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-600 hover:border-gold-500 text-xs font-medium text-slate-700 dark:text-slate-200" title="Dengar">
+              ▶
+            </button>
+            <button data-eval="${esc(w.zh)}" data-py="${esc(w.py)}" class="px-2.5 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 text-white text-xs font-medium" title="Tes Pelafalan">
+              🎤 Tes
+            </button>
+          </div>
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+// Render Blok Dialog + Latihan Berpasangan (Roleplay A / B)
+function renderDialogueBlock(id, title, pageTag, lines) {
+  return `
+    <div class="mb-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-navy-900 overflow-hidden shadow-2xs" data-dialog-id="${id}">
+      <div class="bg-slate-50 dark:bg-navy-800 px-4 py-2.5 border-b border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="font-bold text-sm sm:text-base text-navy-900 dark:text-white">${esc(title)}</span>
+          <span class="px-2.5 py-0.5 rounded-md bg-gold-100 text-gold-800 font-bold text-xs">${esc(pageTag)}</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button data-roleplay-start="${id}" data-myrole="A" class="px-2.5 py-1 rounded-lg bg-cinnabar-600 hover:bg-red-700 text-white text-xs font-semibold transition">
+            🎭 Latihan Berpasangan (Peran A)
+          </button>
+          <button data-roleplay-start="${id}" data-myrole="B" class="px-2.5 py-1 rounded-lg bg-navy-800 hover:bg-navy-700 text-white text-xs font-semibold transition">
+            🎭 Latihan Berpasangan (Peran B)
+          </button>
+        </div>
+      </div>
+
+      <!-- Bilah Status Latihan Berpasangan -->
+      <div id="rp-bar-${id}" class="hidden bg-amber-50 dark:bg-gold-900/40 border-b border-amber-200 dark:border-gold-700 px-4 py-2.5 text-xs sm:text-sm flex flex-wrap items-center justify-between gap-2">
+        <div id="rp-status-${id}" class="font-medium text-amber-950 dark:text-amber-200">Menyiapkan latihan berpasangan…</div>
+        <button data-roleplay-stop="${id}" class="px-2.5 py-1 rounded bg-white dark:bg-navy-900 border border-amber-300 dark:border-gold-700 text-amber-900 dark:text-amber-200 text-xs font-medium">Selesai</button>
+      </div>
+
+      <div class="divide-y divide-slate-100 dark:divide-slate-800">
+        ${lines.map((ln, idx) => `
+          <div id="rp-line-${id}-${idx}" class="p-3.5 sm:px-4 flex items-start sm:items-center justify-between gap-3 transition-colors">
+            <div class="flex items-start gap-2.5 min-w-0">
+              <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 ${ln.role === 'A' ? 'bg-navy-900 text-white' : 'bg-gold-500 text-white'}">
+                ${ln.role}
+              </span>
+              <div class="min-w-0">
+                <div class="text-[11px] text-slate-400 font-medium">${esc(ln.name)}</div>
+                <div class="font-serif text-base sm:text-lg font-bold text-navy-900 dark:text-white">${esc(ln.zh)}</div>
+                <div class="py-text text-xs sm:text-sm text-navy-700 dark:text-amber-300 font-medium">${esc(ln.py)}</div>
+                <div class="tr-text text-xs text-slate-600 dark:text-slate-300 mt-0.5">${esc(ln.tr)}</div>
+              </div>
+            </div>
+            <div class="flex gap-1.5 shrink-0">
+              <button data-tts="${esc(ln.zh)}" class="px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-navy-800 hover:bg-slate-100 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200" title="Dengar kalimat ini">▶</button>
+              <button data-eval="${esc(ln.zh)}" data-py="${esc(ln.py)}" class="px-2.5 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 text-white text-xs font-medium" title="Tes pelafalan kalimat ini">🎤</button>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+  `;
+}
+
+// Render Latihan Substitusi dengan Input Pinyin + Angka Nada (1–5) Otomatis ke Hanzi
+function renderSubstitutionExercise(groupId, pageTag, items) {
+  return `
+    <div class="space-y-4">
+      <div class="p-3.5 rounded-xl bg-blue-50/90 dark:bg-navy-800 border border-blue-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-navy-900 dark:text-slate-200">
+        <div class="leading-relaxed">
+          <strong>⌨️ Input Hanzi Praktis (Tanpa Keyboard Mandarin):</strong>
+          Ketik <code class="px-1.5 py-0.5 bg-white dark:bg-navy-900 rounded border border-blue-200 dark:border-slate-600 font-mono text-cinnabar-600 dark:text-rose-400">huruf latin + angka nada 1–5</code> (contoh: <code class="font-mono">wang2 huan1</code>, <code class="font-mono">jing1 li3</code>, <code class="font-mono">nin2 gui4 xing4</code>). Pilihan aksara Hanzi akan muncul otomatis di bawah kolom—klik atau tekan angka <kbd class="px-1 bg-white dark:bg-navy-900 border rounded">1–9</kbd> untuk memilih!
+        </div>
+        <span class="px-2.5 py-0.5 rounded-md bg-gold-100 text-gold-800 font-bold text-xs shrink-0">Buku ${esc(pageTag)}</span>
+      </div>
+
+      ${items.map((item, idx) => {
+        const inputId = `${groupId}_in_${idx}`;
+        return `
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-800/70 border border-slate-200 dark:border-slate-700 space-y-2.5">
+            <div class="text-sm font-semibold text-navy-900 dark:text-white">${esc(item.prompt)}</div>
+            <div class="text-xs text-slate-600 dark:text-slate-300">${esc(item.hints)}</div>
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2 pt-1">
+              <span class="font-serif text-base font-bold text-navy-800 dark:text-amber-300 shrink-0">${esc(item.template)}</span>
+              <div class="relative flex-1">
+                <input
+                  id="${inputId}"
+                  type="text"
+                  data-py-ime="true"
+                  data-answers="${esc(item.answers.join("|"))}"
+                  placeholder="Ketik pinyin + angka nada (contoh: ${esc(item.sample)})…"
+                  autocomplete="off"
+                  class="w-full px-3.5 py-2 rounded-lg bg-white dark:bg-navy-950 border border-slate-300 dark:border-slate-600 focus:border-navy-800 dark:focus:border-gold-500 focus:ring-2 focus:ring-navy-800/20 outline-none text-base font-medium"
+                >
+                <div id="cand-${inputId}" class="hidden mt-1.5 p-2 rounded-lg bg-white dark:bg-navy-900 border border-gold-500 shadow-md flex flex-wrap items-center gap-1.5 text-sm"></div>
+              </div>
+              <button data-check-input="${inputId}" class="px-4 py-2 rounded-lg bg-navy-800 hover:bg-navy-700 text-white text-xs sm:text-sm font-semibold shrink-0">
+                Periksa Jawaban
+              </button>
+            </div>
+            <div id="res-${inputId}" class="text-xs font-medium"></div>
+          </div>
+        `;
+      }).join("")}
+    </div>
+  `;
+}
+
+// Render Tugas Situasi Bisnis dengan Gambar Skenario https://iili.io/oC4cQ5P.md.png
+function renderScenarioTask(pageTag, title, descHtml, keyPhrases, noteKey) {
+  return `
+    <div class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h4 class="font-bold text-base text-navy-900 dark:text-white">🎯 ${esc(title)}</h4>
+        <span class="px-2.5 py-0.5 rounded-md bg-gold-100 text-gold-800 font-bold text-xs">Buku ${esc(pageTag)}</span>
+      </div>
+
+      <div class="grid md:grid-cols-12 gap-4 items-start">
+        <!-- Gambar Situasi Bisnis -->
+        <div class="md:col-span-6 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-navy-800 shadow-2xs">
+          <img
+            src="${SCENARIO_IMAGE_URL}"
+            alt="Situasi Penyambutan Bisnis"
+            onerror="this.onerror=null;this.src='https://placehold.co/800x500/12233f/ffffff?text=Situasi+Penyambutan+Bisnis';"
+            class="w-full h-56 sm:h-64 object-cover"
+          >
+          <div class="px-3 py-2 bg-white dark:bg-navy-900 border-t border-slate-200 dark:border-slate-700 text-[11px] text-slate-500 dark:text-slate-400 flex items-center justify-between">
+            <span>📸 Ilustrasi Situasi · Amati gambar & praktikkan dialog</span>
+            <span class="text-navy-700 dark:text-amber-300 font-medium">Roleplay</span>
+          </div>
+        </div>
+
+        <!-- Panduan Tugas & Frasa Kunci -->
+        <div class="md:col-span-6 space-y-3">
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-navy-800/80 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+            ${descHtml}
+          </div>
+          <div>
+            <div class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">💬 Frasa Kunci Rekomendasi (Dengar & Uji Lafal):</div>
+            <div class="space-y-1.5">
+              ${keyPhrases.map(p => `
+                <div class="px-3 py-2 rounded-lg bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
+                  <span class="font-serif font-bold text-sm text-navy-900 dark:text-white">${esc(p)}</span>
+                  <div class="flex gap-1 shrink-0">
+                    <button data-tts="${esc(p)}" class="px-2 py-1 rounded bg-slate-100 dark:bg-navy-800 hover:bg-slate-200 text-xs">▶</button>
+                    <button data-eval="${esc(p)}" data-py="Latihan Kalimat Situasi" class="px-2 py-1 rounded bg-navy-800 text-white text-xs">🎤 Tes</button>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Area Draf Naskah Siswa (Mendukung Input Pinyin + Angka 1-5) -->
+      <div class="p-3.5 rounded-xl bg-amber-50/80 dark:bg-gold-900/20 border border-amber-200 dark:border-gold-800 space-y-2">
+        <label for="note-${noteKey}" class="block text-xs font-bold text-amber-950 dark:text-amber-200">
+          ✍️ Draf Dialog Roleplay Saya (Bisa ketik pinyin + angka nada 1–5 untuk memilih Hanzi, tersimpan otomatis):
+        </label>
+        <input
+          id="note-${noteKey}"
+          type="text"
+          data-py-ime="true"
+          data-save-note="${noteKey}"
+          placeholder="Contoh ketik: zao3 shang5 hao3, huan1 ying2 nin2 lai2 wo3 men5 gong1 si1..."
+          class="w-full px-3 py-2 rounded-lg bg-white dark:bg-navy-950 border border-amber-300 dark:border-gold-700 text-sm focus:border-navy-800 outline-none"
+        >
+        <div id="cand-note-${noteKey}" class="hidden p-2 rounded-lg bg-white dark:bg-navy-900 border border-gold-500 shadow-md flex flex-wrap items-center gap-1.5 text-sm"></div>
+      </div>
+    </div>
+  `;
+}
+
+// Render Daftar Periksa Rangkuman
+function renderSummaryChecklist(sessionId, items) {
+  const saved = JSON.parse(localStorage.getItem("bct_checks_" + sessionId) || "{}");
+  return `
+    <div class="space-y-2">
+      ${items.map((txt, i) => `
+        <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 dark:bg-navy-800/70 hover:bg-slate-100/80 border border-slate-200/80 dark:border-slate-700 cursor-pointer text-xs sm:text-sm">
+          <input type="checkbox" data-check-save="${sessionId}" data-check-idx="${i}" ${saved[i] ? "checked" : ""} class="mt-0.5 w-4 h-4 accent-navy-800 rounded">
+          <span class="text-slate-700 dark:text-slate-200">${esc(txt)}</span>
+        </label>
+      `).join("")}
+    </div>
+  `;
+}
+
+// Render Kuis Cepat Akhir Pelajaran 1–3
+function renderQuickQuiz() {
+  const questions = [
+    { q: "1. Saat pertama kali bertemu klien, bagaimana cara sopan menanyakan marganya? (Buku Hal. 010)", opts: ["你叫什么？", "您贵姓？", "我贵姓李。"], ans: 1 },
+    { q: "2. Kalimat yang paling tepat saat menyerahkan kartu nama Anda adalah? (Buku Hal. 011)", opts: ["这是我的名片。", "那位是名片。", "我来名片一下。"], ans: 0 },
+    { q: "3. Kata bantu bilangan yang sopan untuk memperkenalkan manajer perusahaan adalah? (Buku Hal. 012)", opts: ["那个是李经理。", "这位是李女士，是我们公司的经理。", "这是李经理们。"], ans: 1 },
+    { q: "4. Jika lawan bicara berkata “很高兴认识您”, jawaban yang paling alami adalah? (Buku Hal. 010)", opts: ["我也是，很高兴认识您。", "请坐。", "您贵姓？"], ans: 0 }
+  ];
+  return `
+    <div class="p-4 rounded-xl bg-navy-900 text-white space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="font-bold text-sm sm:text-base">🏆 Kuis Evaluasi Mandiri Pelajaran 1–3</span>
+        <span class="px-2.5 py-0.5 rounded bg-gold-500 text-navy-900 font-bold text-xs">Buku Hal. 002–016</span>
+      </div>
+      <div class="space-y-3">
+        ${questions.map((item, qi) => `
+          <div class="p-3 rounded-lg bg-white/10 space-y-2">
+            <div class="text-xs sm:text-sm font-medium text-amber-200">${esc(item.q)}</div>
+            <div class="flex flex-wrap gap-2">
+              ${item.opts.map((opt, oi) => `
+                <button data-quiz-q="${qi}" data-quiz-o="${oi}" data-quiz-ans="${item.ans}" class="px-3 py-1.5 rounded-lg bg-white text-navy-900 hover:bg-amber-100 text-xs font-semibold transition">
+                  ${esc(opt)}
+                </button>
+              `).join("")}
+            </div>
+            <div id="quiz-fb-${qi}" class="text-xs font-semibold"></div>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+  `;
+}
+
+/* ============================================================================
+   3. HALAMAN UTAMA:
+      - Rencana Belajar (Overview + Peta 20 Pelajaran)
+      - Panduan Pinyin (Penjelasan Bahasa Indonesia Lengkap dari File Asli)
+      - Pertemuan 1–4
+      - Catatan & Tanya Guru (Pusat Catatan & Pertanyaan Siswa)
+   ============================================================================ */
+
+function renderOverviewPage() {
+  return `
+    <div class="space-y-6">
+      <section class="bg-white dark:bg-navy-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-2xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-navy-900 dark:text-white">📅 Rencana Belajar Efektif (8 Pertemuan / Bulan)</h2>
+          <span class="px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-xs font-bold">
+            4 × 60 Menit · Menguasai Pelajaran 1–3
+          </span>
+        </div>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+          Panduan belajar interaktif ini sudah mencakup 3 Bab Materi Pelajaran (Bab 1–3) dipadatkan menjadi <strong>4 pertemuan intensif (2 pertemuan/minggu × 60 menit)</strong>. First things first: kuasai dan biasakan Pelafalan Pinyin dan intonasi yang benar, lalu Kosakata Percakapan Bisnis dari level dasar sehingga sejak minggu ke-2 Anda sudah mampu <strong>menyapa klien, menyambut tamu di kantor, bertukar kartu nama, dan memperkenalkan rekan kerja</strong>.
+        </p>
+
+        <!-- Alur Belajar -->
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-800/70 border border-slate-200 dark:border-slate-700 mb-5">
+          <div class="text-xs font-bold uppercase tracking-wider text-navy-800 dark:text-amber-300 mb-2.5">🔄 Alur Belajar (Ikuti 6 Langkah ini Setiap Pertemuan)</div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-xs">
+            ${[
+              ["1. Ulasan", "Pemanasan & Nada"],
+              ["2. Kosakata", "🎤 Tes & Skor Lafal"],
+              ["3. Dialog", "🎭 Latihan Pasangan"],
+              ["4. Substitusi", "⌨️ Pinyin 1–5 → Hanzi"],
+              ["5. Situasi", "🖼️ Simulasi Bisnis"],
+              ["6. Rangkuman", "Kuis & Tugas PR"]
+            ].map(([zh, sub]) => `
+              <div class="p-2.5 rounded-lg bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 text-center">
+                <div class="font-bold text-navy-900 dark:text-white">${zh}</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${sub}</div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <!-- Kartu 4 Pertemuan -->
+        <div class="grid sm:grid-cols-2 gap-4">
+          ${SESSIONS.map((s, i) => `
+            <div class="rounded-xl border border-slate-200 dark:border-slate-700 border-t-4 border-t-navy-900 dark:border-t-gold-500 bg-white dark:bg-navy-800/60 p-4 flex flex-col justify-between gap-3 hover:shadow-md transition">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="font-serif text-2xl font-bold text-gold-500">0${i + 1}</span>
+                  <div class="flex flex-wrap gap-1">
+                    ${s.pages.map(p => `<span class="px-2 py-0.5 rounded bg-gold-100 text-gold-800 text-[11px] font-bold">Buku ${p}</span>`).join("")}
+                  </div>
+                </div>
+                <h3 class="font-bold text-base sm:text-lg text-navy-900 dark:text-white">${esc(s.title)}</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">${esc(s.goal)}</p>
+              </div>
+              <button data-nav="${s.id}" class="w-full py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-semibold transition">
+                Masuk ke Materi Ini →
+              </button>
+            </div>
+          `).join("")}
+        </div>
+      </section>
+
+      <!-- Peta Kurikulum Lengkap 20 Pelajaran (Buku Hal. 002–126) -->
+      <section class="bg-white dark:bg-navy-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-2xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="font-serif text-lg sm:text-xl font-bold text-navy-900 dark:text-white">📚 Peta Kurikulum Lengkap (20 Pelajaran · BCT Standard Course 1)</h2>
+          <span class="px-2.5 py-0.5 rounded-md bg-gold-100 text-gold-800 font-bold text-xs">Daftar Isi Hal. 002–126</span>
+        </div>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Kotak berwarna oranye/emas menunjukkan modul aktif saat ini (Pelajaran 1–3). Pelajaran berikutnya akan dibuka bertahap mengikuti alur 6 langkah yang sama.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+          ${BOOK_TOC.map(item => `
+            <div class="p-3 rounded-xl border flex items-center justify-between gap-2 ${item.active ? 'bg-amber-50/90 dark:bg-gold-900/30 border-amber-400 dark:border-gold-600 shadow-2xs' : 'bg-slate-50/70 dark:bg-navy-800/40 border-slate-200 dark:border-slate-800 opacity-80'}">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${item.active ? 'bg-cinnabar-600 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'}">
+                  ${item.no}
+                </span>
+                <div class="min-w-0">
+                  <div class="font-serif font-bold text-sm text-navy-900 dark:text-white truncate">${esc(item.zh)}</div>
+                  <div class="py-text text-[11px] text-navy-700 dark:text-amber-300 truncate">${esc(item.py)}</div>
+                  <div class="tr-text text-[10px] text-slate-500 dark:text-slate-400 truncate">${esc(item.id)}</div>
+                </div>
+              </div>
+              <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded ${item.active ? 'bg-gold-100 text-gold-800' : 'bg-white dark:bg-navy-900 text-slate-400 border border-slate-200 dark:border-slate-700'} shrink-0">
+                Hal.${item.pg}
+              </span>
+            </div>
+          `).join("")}
+        </div>
+      </section>
+    </div>
+  `;
+}
+
+// Halaman Panduan Pinyin (Menggunakan Penjelasan Bahasa Indonesia Autentik dari HTML Asli + Evaluasi Suara)
+function renderPinyinRefPage() {
+  const tones = [
+    ["1", "mā 妈", "tinggi dan rata · high, level", "妈"],
+    ["2", "má 麻", "naik, seperti bertanya “Hah?” · rising", "麻"],
+    ["3", "mǎ 马", "rendah, lalu sedikit naik · low, dipping", "马"],
+    ["4", "mà 骂", "turun tegas · sharp falling", "骂"],
+    ["netral", "ma 吗", "ringan, pendek · light, short", "吗"]
+  ];
+
+  const initials = [
+    ["b d g", "mirip p, t, k Indonesia (tanpa hembusan)", "爸 bà", "爸"],
+    ["p t k", "p, t, k dengan hembusan udara kuat", "朋 péng", "朋"],
+    ["m f n l", "seperti bahasa Indonesia", "们 men", "们"],
+    ["h", "lebih kasar dari h, dari belakang mulut", "好 hǎo", "好"],
+    ["j", "mirip c (cari), bibir melebar, ujung lidah di bawah", "进 jìn", "进"],
+    ["q", "seperti j pinyin + hembusan", "请 qǐng", "请"],
+    ["x", "antara s dan sy", "谢 xiè", "谢"],
+    ["z", "“ts” tanpa hembusan", "早 zǎo", "早"],
+    ["c", "“ts” + hembusan. BUKAN c Indonesia", "词 cí", "词"],
+    ["s", "seperti s", "四 sì", "四"],
+    ["zh", "mirip c, lidah ditarik ke belakang", "这 zhè", "这"],
+    ["ch", "lidah ditarik ke belakang dengan hembusan", "吃 chī", "吃"],
+    ["sh", "mirip sy, lidah ditarik ke belakang", "上 shàng", "上"],
+    ["r", "lidah ditarik ke belakang, TIDAK digetarkan", "认 rèn", "认"],
+    ["y w", "seperti y dan w", "我 wǒ", "我"]
+  ];
+
+  const finals = [
+    ["a o i u", "a, o, i, u (bulatkan bibir untuk o, u)", "你 nǐ", "你"],
+    ["e", "mirip e pepet (emas), lebih ke belakang", "喝 hē", "喝"],
+    ["ü", "ucapkan i dengan bibir bulat · seperti u Prancis", "女 nǚ", "女"],
+    ["ai ei ao ou", "ai, ei, au, ou", "来 lái", "来"],
+    ["an en ang eng ong", "bedakan akhiran -n dan -ng", "很 hěn", "很"],
+    ["ia ie iao iu", "ia, ié, iau, iou", "小 xiǎo", "小"],
+    ["ian", "dibaca seperti “ien”", "先 xiān", "先"],
+    ["ua uo uai ui uan un", "ui = uei, un = uen", "坐 zuò", "坐"],
+    ["üe üan ün", "diawali bunyi ü", "学 xué", "学"],
+    ["-i setelah z c s zh ch sh r", "bukan bunyi “i”; lanjutkan bunyi konsonannya", "是 shì", "是"]
+  ];
+
+  const spellingRules = [
+    "Tanpa inisial: i → yi, u → wu, ü → yu. (i- → y-, u- → w-)",
+    "Setelah j, q, x, y, titik pada ü dihilangkan: ju, qu, xu, yu. Setelah n, l tetap: nǚ, lǜ.",
+    "iou, uei, uen setelah inisial ditulis iu, ui, un.",
+    "Letak tanda nada: a dulu, lalu o atau e. Pada iu dan ui, di huruf terakhir.",
+    "Nada netral tidak diberi tanda."
+  ];
+
+  return `
+    <div class="space-y-5">
+      <section class="bg-white dark:bg-navy-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-2xs">
+        <h2 class="font-serif text-xl sm:text-2xl font-bold text-navy-900 dark:text-white mb-1">🔤 Panduan Pinyin: Cara Membaca dan Mengeja</h2>
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+          Satu suku kata = <strong>inisial + final + nada</strong>. Contoh: <code class="px-1.5 py-0.5 bg-slate-100 dark:bg-navy-800 rounded">h + ao + nada 3 = hǎo</code>. Tekan <strong>▶</strong> untuk mendengar dan <strong>🎤</strong> untuk menguji pelafalan Anda.
+        </p>
+      </section>
+
+      <!-- 1. Nada · Tones -->
+      <section class="bg-white dark:bg-navy-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-2xs">
+        <h3 class="font-serif text-lg font-bold text-navy-900 dark:text-white mb-3">1. Nada · Tones</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-700 text-xs text-slate-500 uppercase">
+                <th class="py-2 pr-3">Nada</th>
+                <th class="py-2 pr-3">Contoh</th>
+                <th class="py-2 pr-3">Cara Mengucapkan</th>
+                <th class="py-2 text-right">Latihan</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+              ${tones.map(([n, ex, how, ch]) => `
+                <tr>
+                  <td class="py-2.5 pr-3 font-bold text-cinnabar-600 dark:text-rose-400">${n}</td>
+                  <td class="py-2.5 pr-3 font-serif font-bold text-base text-navy-900 dark:text-white">${ex}</td>
+                  <td class="py-2.5 pr-3 text-slate-600 dark:text-slate-300 text-xs sm:text-sm">${how}</td>
+                  <td class="py-2.5 text-right whitespace-nowrap">
+                    <button data-tts="${ch}" class="px-2.5 py-1 rounded bg-slate-100 dark:bg-navy-800 border border-slate-300 dark:border-slate-600 text-xs mr-1">▶</button>
+                    <button data-eval="${ch}" data-py="${ex}" class="px-2.5 py-1 rounded bg-navy-800 text-white text-xs">🎤</button>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+        <div class="mt-3 p-3 rounded-xl bg-amber-50 dark:bg-gold-900/30 border border-amber-200 dark:border-gold-800 text-xs sm:text-sm text-amber-950 dark:text-amber-200">
+          <strong>Perubahan nada / Tone change:</strong> nada 3 + nada 3 dibaca 2 + 3. <strong>nǐ hǎo</strong> dibaca <strong>ní hǎo</strong>. Tulisannya tetap.
+        </div>
+      </section>
+
+      <!-- 2. Inisial · Initials -->
+      <section class="bg-white dark:bg-navy-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-2xs">
+        <h3 class="font-serif text-lg font-bold text-navy-900 dark:text-white mb-3">2. Inisial · Initials (Konsonan)</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-700 text-xs text-slate-500 uppercase">
+                <th class="py-2 pr-3">Pinyin</th>
+                <th class="py-2 pr-3">Petunjuk (Bahasa Indonesia)</th>
+                <th class="py-2 pr-3">Contoh</th>
+                <th class="py-2 text-right">Latihan</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+              ${initials.map(([py, hint, ex, ch]) => `
+                <tr>
+                  <td class="py-2.5 pr-3 font-bold text-navy-800 dark:text-amber-300 whitespace-nowrap">${py}</td>
+                  <td class="py-2.5 pr-3 text-slate-600 dark:text-slate-300 text-xs sm:text-sm">${hint}</td>
+                  <td class="py-2.5 pr-3 font-serif font-bold text-navy-900 dark:text-white whitespace-nowrap">${ex}</td>
+                  <td class="py-2.5 text-right whitespace-nowrap">
+                    <button data-tts="${ch}" class="px-2.5 py-1 rounded bg-slate-100 dark:bg-navy-800 border border-slate-300 dark:border-slate-600 text-xs mr-1">▶</button>
+                    <button data-eval="${ch}" data-py="${ex}" class="px-2.5 py-1 rounded bg-navy-800 text-white text-xs">🎤</button>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. Final · Finals -->
+      <section class="bg-white dark:bg-navy-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-2xs">
+        <h3 class="font-serif text-lg font-bold text-navy-900 dark:text-white mb-3">3. Final · Finals (Vokal)</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-700 text-xs text-slate-500 uppercase">
+                <th class="py-2 pr-3">Pinyin</th>
+                <th class="py-2 pr-3">Petunjuk</th>
+                <th class="py-2 pr-3">Contoh</th>
+                <th class="py-2 text-right">Latihan</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+              ${finals.map(([py, hint, ex, ch]) => `
+                <tr>
+                  <td class="py-2.5 pr-3 font-bold text-navy-800 dark:text-amber-300 whitespace-nowrap">${py}</td>
+                  <td class="py-2.5 pr-3 text-slate-600 dark:text-slate-300 text-xs sm:text-sm">${hint}</td>
+                  <td class="py-2.5 pr-3 font-serif font-bold text-navy-900 dark:text-white whitespace-nowrap">${ex}</td>
+                  <td class="py-2.5 text-right whitespace-nowrap">
+                    <button data-tts="${ch}" class="px-2.5 py-1 rounded bg-slate-100 dark:bg-navy-800 border border-slate-300 dark:border-slate-600 text-xs mr-1">▶</button>
+                    <button data-eval="${ch}" data-py="${ex}" class="px-2.5 py-1 rounded bg-navy-800 text-white text-xs">🎤</button>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 4. Aturan Ejaan · Spelling Rules -->
+      <section class="bg-white dark:bg-navy-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-2xs">
+        <h3 class="font-serif text-lg font-bold text-navy-900 dark:text-white mb-3">4. Aturan Ejaan · Spelling Rules</h3>
+        <ol class="list-decimal pl-5 space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+          ${spellingRules.map(r => `<li>${esc(r)}</li>`).join("")}
+        </ol>
+        ${renderStepTools("pinyin_guide", "Panduan Pinyin", "Referensi Dasar")}
+      </section>
+    </div>
+  `;
+}
+
+// Halaman Pertemuan 1–4
+function renderSessionPage(session) {
+  return `
+    <div class="space-y-5">
+      <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-2xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+          <div class="flex flex-wrap gap-1.5">
+            ${session.pages.map(p => `<span class="px-2.5 py-0.5 rounded-md bg-gold-100 text-gold-800 font-bold text-xs">Buku ${p}</span>`).join("")}
+          </div>
+          <span class="text-xs font-semibold text-cinnabar-600 dark:text-rose-400">⏱ Durasi 60 Menit · Alur 6 Langkah</span>
+        </div>
+        <h2 class="font-serif text-xl sm:text-2xl font-bold text-navy-900 dark:text-white">${esc(session.title)}</h2>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">${esc(session.subtitle)}</p>
+        <div class="mt-3 p-3 rounded-xl bg-navy-900/5 dark:bg-navy-800 border border-navy-900/10 dark:border-slate-700 text-xs sm:text-sm text-navy-900 dark:text-slate-200">
+          <strong>🎯 Tujuan Pembelajaran:</strong> ${esc(session.goal)}
+        </div>
+      </div>
+
+      ${session.steps.map(step => `
+        <section class="bg-white dark:bg-navy-900 rounded-2xl p-4 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-2xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100 dark:border-slate-800">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-navy-900 dark:bg-gold-500 text-white dark:text-navy-950 font-bold text-sm flex items-center justify-center shrink-0">
+                ${step.num}
+              </span>
+              <div>
+                <h3 class="font-serif font-bold text-base sm:text-lg text-navy-900 dark:text-white leading-tight">
+                  ${esc(step.title)} <span class="font-sans text-xs sm:text-sm font-normal text-slate-400 ml-1">${esc(step.subTitle)}</span>
+                </h3>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-xs font-bold text-cinnabar-600 dark:text-rose-300 bg-cinnabar-50 dark:bg-rose-950/50 px-2.5 py-0.5 rounded-full border border-red-100 dark:border-rose-900">${esc(step.min)}</span>
+              ${step.pages.map(p => `<span class="px-2.5 py-0.5 rounded-md bg-gold-100 text-gold-800 font-bold text-xs">Buku ${esc(p)}</span>`).join("")}
+            </div>
+          </div>
+          <div>${step.body}</div>
+          ${renderStepTools(step.id, `${session.tab} · ${step.title}`, step.pages.join(", "))}
+        </section>
+      `).join("")}
+    </div>
+  `;
+}
+
+// Halaman Catatan & Tanya Guru (Pusat Catatan & Pertanyaan Siswa)
+function renderNotesAndQaPage() {
+  const stepNotes = getStoredStepNotes();
+  const questions = getStoredQuestions();
+
+  const noteEntries = Object.entries(stepNotes).filter(([, v]) => v && v.trim());
+
+  return `
+    <div class="space-y-6">
+      <!-- Bagian 1: Kirim Pertanyaan Baru untuk Guru -->
+      <section class="bg-white dark:bg-navy-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-2xs">
+        <h2 class="font-serif text-xl font-bold text-navy-900 dark:text-white mb-1">❓ Tanya Guru (Kirim Pertanyaan)</h2>
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-3">
+          Tulis pertanyaan Anda tentang pelafalan, kosakata, atau tata bahasa (boleh dalam bahasa Indonesia atau Mandarin). Anda dapat menyalinnya untuk langsung dikirim via WhatsApp kepada guru.
+        </p>
+        <div class="space-y-3">
+          <textarea id="generalAskInput" rows="3" placeholder="Contoh: Guru, bagaimana membedakan pelafalan 'qǐng' dan 'jìn' pada Pelajaran 2?" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm focus:border-navy-800 outline-none"></textarea>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btnSendGeneralAsk" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-semibold">
+              Simpan & Salin Pertanyaan
+            </button>
+            <button id="btnShareWaGeneral" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold">
+              📲 Kirim via WhatsApp
+            </button>
+          </div>
+        </div>
+
+        <!-- Riwayat Pertanyaan -->
+        <div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800">
+          <h3 class="font-bold text-sm text-navy-900 dark:text-white mb-2.5">📋 Daftar Pertanyaan Saya (${questions.length})</h3>
+          ${questions.length ? `
+            <div class="space-y-2.5">
+              ${questions.map((q, idx) => `
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-navy-800/80 border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <div class="text-[11px] font-semibold text-gold-800 dark:text-amber-300">${esc(q.context)} · ${esc(q.time)}</div>
+                    <div class="text-sm text-slate-800 dark:text-slate-100 mt-1 whitespace-pre-wrap">${esc(q.text)}</div>
+                  </div>
+                  <div class="flex gap-1.5 shrink-0">
+                    <button data-copy-q="${idx}" class="px-2.5 py-1 rounded-lg bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-600 text-xs font-medium">Salin</button>
+                    <button data-wa-q="${idx}" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-medium">WhatsApp</button>
+                    <button data-del-q="${idx}" class="px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950 text-cinnabar-600 dark:text-rose-300 text-xs font-medium">Hapus</button>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          ` : `<p class="text-xs text-slate-500">Belum ada pertanyaan. Anda juga dapat menekan tombol <strong>? Tanya Guru</strong> pada setiap langkah pelajaran.</p>`}
+        </div>
+      </section>
+
+      <!-- Bagian 2: Rekap Semua Catatan Kelas -->
+      <section class="bg-white dark:bg-navy-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-2xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="font-serif text-xl font-bold text-navy-900 dark:text-white">📒 Catatan Belajar Saya</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Semua catatan yang Anda tulis melalui tombol <strong>✎ Catat</strong> di setiap sesi terkumpul di sini.</p>
+          </div>
+          <button id="btnCopyAllNotes" class="px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-white text-xs font-semibold">
+            📋 Salin Semua Catatan
+          </button>
+        </div>
+
+        ${noteEntries.length ? `
+          <div class="space-y-2.5">
+            ${noteEntries.map(([id, text]) => `
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-navy-800/80 border border-slate-200 dark:border-slate-700">
+                <div class="text-[11px] font-bold text-navy-700 dark:text-amber-300 mb-1">${esc(resolveBlockTitle(id))}</div>
+                <div class="text-sm text-slate-800 dark:text-slate-100 whitespace-pre-wrap">${esc(text)}</div>
+              </div>
+            `).join("")}
+          </div>
+        ` : `<p class="text-xs text-slate-500">Belum ada catatan tersimpan. Buka salah satu pertemuan dan klik <strong>✎ Catat</strong> untuk mulai mencatat.</p>`}
+      </section>
+    </div>
+  `;
+}
+
+/* ============================================================================
+   4. PENYIMPANAN LOKAL (Catatan & Pertanyaan), TTS, EVALUASI SUARA, ROLEPLAY, IME
+   ============================================================================ */
+
+function getStoredStepNotes() {
+  try { return JSON.parse(localStorage.getItem("bct_step_notes") || "{}"); } catch { return {}; }
+}
+function saveStepNote(blockId, val) {
+  const all = getStoredStepNotes();
+  all[blockId] = val;
+  localStorage.setItem("bct_step_notes", JSON.stringify(all));
+}
+
+function getStoredQuestions() {
+  try { return JSON.parse(localStorage.getItem("bct_questions") || "[]"); } catch { return []; }
+}
+function addStoredQuestion(context, text) {
+  const list = getStoredQuestions();
+  list.unshift({
+    context,
+    text,
+    time: new Date().toLocaleString("id-ID", { dateStyle: "short", timeStyle: "short" })
+  });
+  localStorage.setItem("bct_questions", JSON.stringify(list));
+}
+
+function resolveBlockTitle(blockId) {
+  if (blockId === "pinyin_guide") return "Panduan Pinyin · Aturan Ejaan";
+  for (const s of SESSIONS) {
+    for (const st of s.steps) {
+      if (st.id === blockId) return `${s.tab} · ${st.title} (${st.pages.join(", ")})`;
+    }
+  }
+  return blockId;
+}
+
+// Salin teks yang aman di dalam iframe / browser
+function copyTextSafe(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand("copy");
+    showToast("✅ Berhasil disalin ke papan klip! Siap ditempel ke WhatsApp guru.");
+  } catch {
+    showToast("⚠️ Gagal menyalin otomatis, silakan salin secara manual.");
+  }
+  document.body.removeChild(ta);
+}
+
+function openWhatsAppWithText(text) {
+  const url = "https://api.whatsapp.com/send?text=" + encodeURIComponent(text);
+  window.open(url, "_blank", "noopener");
+}
+
+let currentTab = "overview";
+const NAV_TABS = [
+  { id: "overview", label: "📚 Rencana Belajar" },
+  { id: "pinyin", label: "🔤 Panduan Pinyin" },
+  { id: "s1", label: "Pertemuan 1" },
+  { id: "s2", label: "Pertemuan 2" },
+  { id: "s3", label: "Pertemuan 3" },
+  { id: "s4", label: "Pertemuan 4" },
+  { id: "notes_qa", label: "📝 Catatan & Tanya Guru" }
+];
+
+function renderApp() {
+  const nav = document.getElementById("mainNav");
+  nav.innerHTML = NAV_TABS.map(t => `
+    <button
+      data-nav="${t.id}"
+      class="px-3.5 py-2.5 text-xs sm:text-sm whitespace-nowrap border-b-3 transition font-medium ${
+        currentTab === t.id
+          ? "border-cinnabar-600 text-navy-900 dark:text-white font-bold"
+          : "border-transparent text-slate-500 dark:text-slate-400 hover:text-navy-800 dark:hover:text-slate-200"
+      }"
+    >${t.label}</button>
+  `).join("");
+
+  const main = document.getElementById("appMain");
+  if (currentTab === "overview") main.innerHTML = renderOverviewPage();
+  else if (currentTab === "pinyin") main.innerHTML = renderPinyinRefPage();
+  else if (currentTab === "notes_qa") main.innerHTML = renderNotesAndQaPage();
+  else {
+    const ses = SESSIONS.find(x => x.id === currentTab) || SESSIONS[0];
+    main.innerHTML = renderSessionPage(ses);
+  }
+
+  // Pulihkan draf skenario tersimpan
+  document.querySelectorAll("[data-save-note]").forEach(inp => {
+    const val = localStorage.getItem("bct_note_" + inp.dataset.saveNote);
+    if (val) inp.value = val;
+  });
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toastBanner");
+  el.textContent = msg;
+  el.classList.remove("hidden");
+  clearTimeout(el._timer);
+  el._timer = setTimeout(() => el.classList.add("hidden"), 3400);
+}
+
+// TTS Suara Mandarin
+function speakChinese(text, onEndCallback) {
+  if (!("speechSynthesis" in window)) {
+    showToast("Perangkat ini tidak mendukung pemutaran suara otomatis.");
+    if (onEndCallback) onEndCallback();
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = "zh-CN";
+  utter.rate = 0.8;
+  if (onEndCallback) {
+    utter.onend = onEndCallback;
+    utter.onerror = onEndCallback;
+  }
+  window.speechSynthesis.speak(utter);
+}
+
+// Speech Recognition & Penilaian Pelafalan (Feedback Bahasa Indonesia)
+const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (!SpeechRec) {
+  const badge = document.getElementById("speechBadge");
+  badge.textContent = "⚠️ Mikrofon tidak didukung browser ini (Gunakan Chrome / Edge)";
+  badge.className = "inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200";
+}
+
+function cleanZh(s) {
+  return String(s).replace(/[，。！？、：；“”‘’（）\s,.!?;:'"()\-]/g, "");
+}
+
+function levenshtein(a, b) {
+  const m = a.length, n = b.length;
+  const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
+  for (let i = 0; i <= m; i++) dp[i][0] = i;
+  for (let j = 0; j <= n; j++) dp[0][j] = j;
+  for (let i = 1; i <= m; i++) {
+    for (let j = 1; j <= n; j++) {
+      dp[i][j] = a[i - 1] === b[j - 1]
+        ? dp[i - 1][j - 1]
+        : 1 + Math.min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]);
+    }
+  }
+  return dp[m][n];
+}
+
+function scorePronunciation(targetText, heardText, confidence) {
+  const t = cleanZh(targetText);
+  const h = cleanZh(heardText);
+  if (!h) {
+    return {
+      score: 0,
+      stars: "☆☆☆☆☆",
+      comment: "Suara Mandarin belum terdeteksi dengan jelas. Dekatkan mikrofon dan ucapkan dengan nada tegas.",
+      charHtml: ""
+    };
+  }
+
+  const dist = levenshtein(t, h);
+  const maxLen = Math.max(t.length, h.length, 1);
+  const charAccuracy = Math.max(0, 1 - dist / maxLen);
+  const confScore = typeof confidence === "number" && confidence > 0 ? confidence : 0.85;
+  let total = Math.round((charAccuracy * 0.78 + confScore * 0.22) * 100);
+  if (t === h && total < 92) total = Math.min(99, Math.round(90 + confScore * 9));
+  total = Math.max(15, Math.min(100, total));
+
+  const charHtml = [...t].map(ch => {
+    const hit = h.includes(ch);
+    return `<span class="inline-flex items-center justify-center w-8 h-8 rounded-lg font-serif font-bold text-base border ${
+      hit
+        ? "bg-emerald-50 dark:bg-emerald-950 border-emerald-300 text-emerald-800 dark:text-emerald-300"
+        : "bg-red-50 dark:bg-rose-950 border-red-300 text-cinnabar-600 dark:text-rose-300"
+    }">${esc(ch)}</span>`;
+  }).join("");
+
+  let stars = "★★★★★", comment = "Luar biasa! Nada dan artikulasi Anda sangat jelas, sudah sesuai standar komunikasi bisnis.";
+  if (total < 60) {
+    stars = "★★☆☆☆";
+    comment = "Beberapa karakter atau nada masih meleset (ditandai warna merah). Tekan ▶ Dengar untuk menyimak perbedaan nada lalu coba lagi.";
+  } else if (total < 80) {
+    stars = "★★★☆☆";
+    comment = "Sudah dapat dipahami, namun hembusan udara konsonan atau ketegasan nada 3 & 4 perlu dilatih sedikit lagi.";
+  } else if (total < 90) {
+    stars = "★★★★☆";
+    comment = "Pelafalan sudah bagus! Perhatikan nada netral (ringan) di akhir kata agar terdengar semakin alami.";
+  }
+  return { score: total, stars, comment, charHtml };
+}
+
+function runSpeechEval(targetZh, pyHint, btnEl) {
+  if (!SpeechRec) {
+    showToast("Browser Anda belum mendukung Web Speech API. Silakan gunakan Google Chrome atau Microsoft Edge.");
+    return;
+  }
+  const rec = new SpeechRec();
+  rec.lang = "zh-CN";
+  rec.interimResults = false;
+  rec.maxAlternatives = 1;
+
+  if (btnEl) btnEl.classList.add("recording-pulse");
+  showToast(`🎙️ Silakan ucapkan: 「${targetZh}」…`);
+
+  rec.onresult = e => {
+    const res = e.results[0][0];
+    const heard = res.transcript;
+    const conf = res.confidence;
+    const evalRes = scorePronunciation(targetZh, heard, conf);
+
+    const modal = document.getElementById("speechModal");
+    const body = document.getElementById("speechModalBody");
+    body.innerHTML = `
+      <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700">
+        <div>
+          <div class="text-xs text-slate-500 dark:text-slate-400">Target Kalimat / Kata</div>
+          <div class="font-serif text-lg font-bold text-navy-900 dark:text-white">${esc(targetZh)}</div>
+          <div class="text-xs text-navy-700 dark:text-amber-300">${esc(pyHint || "")}</div>
+        </div>
+        <div class="text-right">
+          <div class="text-3xl font-extrabold ${evalRes.score >= 85 ? 'text-emerald-600' : evalRes.score >= 65 ? 'text-amber-500' : 'text-cinnabar-600'}">
+            ${evalRes.score}<span class="text-sm font-normal text-slate-400"> /100</span>
+          </div>
+          <div class="text-xs text-amber-500 tracking-wider">${evalRes.stars}</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">Analisis Per Karakter (Hijau = Tepat, Merah = Perlu Perbaikan Nada):</div>
+        <div class="flex flex-wrap gap-1.5">${evalRes.charHtml}</div>
+      </div>
+
+      <div class="p-3 rounded-xl bg-blue-50/80 dark:bg-navy-800/80 border border-blue-100 dark:border-slate-700 text-xs space-y-1">
+        <div><strong class="text-navy-900 dark:text-white">Terdengar oleh sistem:</strong> <span class="font-serif text-sm text-navy-800 dark:text-amber-300">「${esc(heard)}」</span></div>
+        <div class="text-slate-600 dark:text-slate-300 leading-relaxed"><strong>Saran Pelatih:</strong> ${esc(evalRes.comment)}</div>
+      </div>
+
+      <div class="flex gap-2 pt-1">
+        <button data-tts="${esc(targetZh)}" class="flex-1 py-2 rounded-xl bg-slate-100 dark:bg-navy-800 hover:bg-slate-200 text-navy-900 dark:text-white text-xs font-semibold">▶ Dengar Contoh</button>
+        <button id="retryEvalBtn" class="flex-1 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold">🎤 Ulangi Tes</button>
+      </div>
+    `;
+    modal.classList.remove("hidden");
+    document.getElementById("retryEvalBtn").onclick = () => {
+      modal.classList.add("hidden");
+      runSpeechEval(targetZh, pyHint, btnEl);
+    };
+  };
+
+  rec.onerror = err => {
+    showToast("Suara tidak terdeteksi (" + err.error + "). Pastikan izin mikrofon aktif lalu coba lagi.");
+  };
+  rec.onend = () => {
+    if (btnEl) btnEl.classList.remove("recording-pulse");
+  };
+
+  try { rec.start(); } catch { if (btnEl) btnEl.classList.remove("recording-pulse"); }
+}
+
+// Latihan Berpasangan (Roleplay A / B)
+let activeRoleplay = null;
+
+function stopRoleplay() {
+  if (!activeRoleplay) return;
+  const { id, rec } = activeRoleplay;
+  if (rec) { try { rec.abort(); } catch {} }
+  window.speechSynthesis.cancel();
+  const bar = document.getElementById("rp-bar-" + id);
+  if (bar) bar.classList.add("hidden");
+  document.querySelectorAll(`[id^="rp-line-${id}-"]`).forEach(el => {
+    el.classList.remove("bg-amber-50", "dark:bg-gold-900/30", "bg-emerald-50/70");
+  });
+  activeRoleplay = null;
+}
+
+function startRoleplay(dialogId, myRole) {
+  stopRoleplay();
+  const block = document.querySelector(`[data-dialog-id="${dialogId}"]`);
+  if (!block) return;
+
+  const lineEls = [...block.querySelectorAll(`[id^="rp-line-${dialogId}-"]`)];
+  const lines = lineEls.map(el => {
+    const role = el.querySelector("span").textContent.trim();
+    const zh = el.querySelector(".font-serif").textContent.trim();
+    return { el, role, zh };
+  });
+
+  const bar = document.getElementById("rp-bar-" + dialogId);
+  const statusEl = document.getElementById("rp-status-" + dialogId);
+  bar.classList.remove("hidden");
+
+  activeRoleplay = { id: dialogId, myRole, step: 0, lines, rec: null };
+
+  function nextTurn() {
+    if (!activeRoleplay || activeRoleplay.id !== dialogId) return;
+    const { step, lines, myRole } = activeRoleplay;
+    lines.forEach(l => l.el.classList.remove("bg-amber-50", "dark:bg-gold-900/30"));
+
+    if (step >= lines.length) {
+      statusEl.innerHTML = `🎉 <strong>Latihan Berpasangan Selesai!</strong> Silakan tukar peran (Peran A / Peran B) untuk melatih kedua sisi dialog.`;
+      return;
+    }
+
+    const cur = lines[step];
+    cur.el.classList.add("bg-amber-50", "dark:bg-gold-900/30");
+
+    if (cur.role !== myRole) {
+      statusEl.innerHTML = `🔊 Lawan bicara (Peran ${cur.role}) berkata: <strong class="font-serif">「${esc(cur.zh)}」</strong>`;
+      speakChinese(cur.zh, () => {
+        if (!activeRoleplay || activeRoleplay.id !== dialogId) return;
+        activeRoleplay.step++;
+        setTimeout(nextTurn, 450);
+      });
+    } else {
+      if (!SpeechRec) {
+        statusEl.innerHTML = `🗣️ Giliran Anda (Peran ${myRole}): <strong class="font-serif">「${esc(cur.zh)}」</strong> (Otomatis lanjut dalam 3 detik…)`;
+        setTimeout(() => {
+          if (!activeRoleplay || activeRoleplay.id !== dialogId) return;
+          cur.el.classList.add("bg-emerald-50/70");
+          activeRoleplay.step++;
+          nextTurn();
+        }, 3000);
+        return;
+      }
+
+      statusEl.innerHTML = `🎤 <strong>Giliran Anda (Peran ${myRole}), ucapkan:</strong> <span class="font-serif text-cinnabar-600 dark:text-rose-400 font-bold">「${esc(cur.zh)}」</span>`;
+      const rec = new SpeechRec();
+      rec.lang = "zh-CN";
+      rec.interimResults = false;
+      activeRoleplay.rec = rec;
+
+      rec.onresult = e => {
+        const heard = e.results[0][0].transcript;
+        const sc = scorePronunciation(cur.zh, heard, e.results[0][0].confidence);
+        cur.el.classList.add("bg-emerald-50/70");
+        statusEl.innerHTML = `✅ Terdeteksi 「${esc(heard)}」 · Skor <strong>${sc.score}</strong>, lanjut ke baris berikutnya…`;
+        activeRoleplay.step++;
+        setTimeout(nextTurn, 950);
+      };
+      rec.onerror = () => {
+        statusEl.innerHTML = `⚠️ Suara belum jelas. Ucapkan lagi atau klik <button data-rp-skip="${dialogId}" class="underline font-bold ml-1">Lewati baris ini</button>`;
+      };
+      try { rec.start(); } catch {}
+    }
+  }
+
+  nextTurn();
+}
+
+// Mesin Input Pinyin + Angka Nada (1–5) ke Aksara Hanzi
+function lookupPinyinCandidates(rawInput) {
+  const val = rawInput.trim().toLowerCase().replace(/ü/g, "v");
+  if (!val) return [];
+
+  const match = val.match(/([a-zv]+[1-5](?:\s+[a-zv]+[1-5])*)$/);
+  if (!match) return [];
+  const query = match[1].replace(/\s+/g, " ");
+
+  const results = [];
+  if (PINYIN_DICT[query]) {
+    results.push(...PINYIN_DICT[query].map(w => ({ word: w, matched: match[1] })));
+  }
+  for (const [key, words] of Object.entries(PINYIN_DICT)) {
+    if (key !== query && key.startsWith(query)) {
+      for (const w of words) {
+        if (!results.some(r => r.word === w)) {
+          results.push({ word: w, matched: match[1] });
+        }
+      }
+    }
+  }
+  return results.slice(0, 9);
+}
+
+function updateImeCandidates(inputEl) {
+  const candBox = document.getElementById("cand-" + inputEl.id);
+  if (!candBox) return;
+
+  const list = lookupPinyinCandidates(inputEl.value);
+  if (!list.length) {
+    candBox.classList.add("hidden");
+    candBox.innerHTML = "";
+    return;
+  }
+
+  candBox.classList.remove("hidden");
+  candBox.innerHTML = `
+    <span class="text-[11px] text-slate-400 mr-1">Pilih Hanzi (tekan 1–${list.length}):</span>
+    ${list.map((item, idx) => `
+      <button
+        type="button"
+        data-ime-pick="${esc(item.word)}"
+        data-ime-raw="${esc(item.matched)}"
+        data-ime-target="${inputEl.id}"
+        class="px-2 py-0.5 rounded bg-amber-50 dark:bg-navy-800 hover:bg-navy-800 hover:text-white border border-amber-300 dark:border-gold-600 font-serif font-bold text-navy-900 dark:text-white transition"
+      >
+        <span class="font-sans text-[10px] opacity-60 mr-0.5">${idx + 1}.</span>${esc(item.word)}
+      </button>
+    `).join("")}
+  `;
+}
+
+function commitImeCandidate(inputEl, word, rawMatched) {
+  const idx = inputEl.value.toLowerCase().lastIndexOf(rawMatched.toLowerCase());
+  if (idx !== -1) {
+    inputEl.value = inputEl.value.slice(0, idx) + word;
+  } else {
+    inputEl.value += word;
+  }
+  const candBox = document.getElementById("cand-" + inputEl.id);
+  if (candBox) candBox.classList.add("hidden");
+
+  if (inputEl.dataset.saveNote) {
+    localStorage.setItem("bct_note_" + inputEl.dataset.saveNote, inputEl.value);
+  }
+  inputEl.focus();
+}
+
+/* ============================================================================
+   5. EVENT LISTENERS GLOBAL
+   ============================================================================ */
+
+document.addEventListener("input", e => {
+  const inp = e.target;
+  if (inp.matches("[data-py-ime]")) updateImeCandidates(inp);
+  if (inp.matches("[data-save-note]")) {
+    localStorage.setItem("bct_note_" + inp.dataset.saveNote, inp.value);
+  }
+  if (inp.matches("[data-step-note-id]")) {
+    const id = inp.dataset.stepNoteId;
+    saveStepNote(id, inp.value);
+    const st = document.getElementById("note-saved-" + id);
+    if (st) st.textContent = "✓ Tersimpan otomatis";
+  }
+});
+
+document.addEventListener("keydown", e => {
+  const inp = document.activeElement;
+  if (!inp || !inp.matches("[data-py-ime]")) return;
+  if (e.key >= "1" && e.key <= "9") {
+    const candBox = document.getElementById("cand-" + inp.id);
+    if (candBox && !candBox.classList.contains("hidden")) {
+      const btns = candBox.querySelectorAll("[data-ime-pick]");
+      const choice = btns[Number(e.key) - 1];
+      if (choice) {
+        e.preventDefault();
+        commitImeCandidate(inp, choice.dataset.imePick, choice.dataset.imeRaw);
+      }
+    }
+  }
+});
+
+document.addEventListener("click", e => {
+  const btn = e.target.closest("button");
+  if (!btn) return;
+
+  // Navigasi Tab
+  if (btn.dataset.nav) {
+    stopRoleplay();
+    currentTab = btn.dataset.nav;
+    renderApp();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
+
+  // Pilihan Kandidat Hanzi IME
+  if (btn.dataset.imePick) {
+    const inp = document.getElementById(btn.dataset.imeTarget);
+    if (inp) commitImeCandidate(inp, btn.dataset.imePick, btn.dataset.imeRaw);
+    return;
+  }
+
+  // Cek Jawaban Latihan Substitusi
+  if (btn.dataset.checkInput) {
+    const id = btn.dataset.checkInput;
+    const inp = document.getElementById(id);
+    const resEl = document.getElementById("res-" + id);
+    const val = cleanZh(inp.value);
+    const validList = (inp.dataset.answers || "").split("|").map(cleanZh);
+    if (!val) {
+      resEl.innerHTML = `<span class="text-amber-700 dark:text-amber-300">⚠️ Ketik pinyin + angka nada (1–5) lalu pilih aksara Hanzi terlebih dahulu.</span>`;
+    } else if (validList.includes(val)) {
+      resEl.innerHTML = `<span class="text-emerald-700 dark:text-emerald-400">✅ Benar sekali! 「${esc(inp.value)}」 sesuai dengan ungkapan bisnis Mandarin.</span>`;
+    } else {
+      resEl.innerHTML = `<span class="text-cinnabar-600 dark:text-rose-400">❌ Coba lagi. Pilihan jawaban yang tepat: 【${esc(inp.dataset.answers.replace(/\|/g, " / "))}】</span>`;
+    }
+    return;
+  }
+
+  // TTS & Evaluasi Pelafalan
+  if (btn.dataset.tts) { speakChinese(btn.dataset.tts); return; }
+  if (btn.dataset.eval) { runSpeechEval(btn.dataset.eval, btn.dataset.py, btn); return; }
+
+  // Latihan Berpasangan (Roleplay)
+  if (btn.dataset.roleplayStart) { startRoleplay(btn.dataset.roleplayStart, btn.dataset.myrole); return; }
+  if (btn.dataset.roleplayStop) { stopRoleplay(); return; }
+  if (btn.dataset.rpSkip && activeRoleplay) {
+    activeRoleplay.step++;
+    const { id, myRole, lines } = activeRoleplay;
+    if (activeRoleplay.step < lines.length) startRoleplay(id, myRole);
+    else stopRoleplay();
+    return;
+  }
+
+  // Kuis Pilihan Ganda
+  if (btn.dataset.quizQ !== undefined) {
+    const qi = btn.dataset.quizQ;
+    const oi = Number(btn.dataset.quizO);
+    const ans = Number(btn.dataset.quizAns);
+    const fb = document.getElementById("quiz-fb-" + qi);
+    fb.innerHTML = oi === ans
+      ? `<span class="text-emerald-300">✓ Benar! Jawaban Anda tepat.</span>`
+      : `<span class="text-rose-300">✗ Belum tepat, silakan coba pilihan lain.</span>`;
+    return;
+  }
+
+  // Tombol Catatan Cepat per Langkah
+  if (btn.dataset.openNote) {
+    const id = btn.dataset.openNote;
+    const box = document.getElementById("tool-box-" + id);
+    const existing = getStoredStepNotes()[id] || "";
+    box.innerHTML = `
+      <div class="p-3 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700 space-y-1.5">
+        <textarea data-step-note-id="${esc(id)}" rows="2" placeholder="Tulis catatan belajar Anda untuk bagian ini…" class="w-full p-2.5 rounded-lg bg-white dark:bg-navy-950 border border-slate-300 dark:border-slate-600 text-xs sm:text-sm outline-none">${esc(existing)}</textarea>
+        <div class="flex items-center justify-between text-[11px] text-slate-500">
+          <span id="note-saved-${esc(id)}">${existing ? "✓ Tersimpan di perangkat ini" : "Ketik untuk menyimpan otomatis"}</span>
+          <button type="button" onclick="this.closest('#tool-box-${esc(id)}').innerHTML=''" class="underline">Tutup</button>
+        </div>
+      </div>
+    `;
+    box.querySelector("textarea").focus();
+    return;
+  }
+
+  // Tombol Tanya Guru Cepat per Langkah
+  if (btn.dataset.openAsk) {
+    const id = btn.dataset.openAsk;
+    const title = btn.dataset.blockTitle || id;
+    const box = document.getElementById("tool-box-" + id);
+    box.innerHTML = `
+      <div class="p-3 rounded-xl bg-amber-50/80 dark:bg-gold-900/30 border border-amber-200 dark:border-gold-700 space-y-2">
+        <div class="text-xs font-bold text-amber-950 dark:text-amber-200">❓ Tanya Guru tentang: ${esc(title)}</div>
+        <textarea id="ask-txt-${esc(id)}" rows="2" placeholder="Tulis pertanyaan Anda di sini…" class="w-full p-2.5 rounded-lg bg-white dark:bg-navy-950 border border-amber-300 dark:border-gold-700 text-xs sm:text-sm outline-none"></textarea>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-submit-step-ask="${esc(id)}" data-ask-ctx="${esc(title)}" class="px-3 py-1.5 rounded-lg bg-navy-900 text-white text-xs font-semibold">Simpan & Salin</button>
+          <button type="button" data-wa-step-ask="${esc(id)}" data-ask-ctx="${esc(title)}" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold">📲 Kirim ke WhatsApp</button>
+          <button type="button" onclick="this.closest('#tool-box-${esc(id)}').innerHTML=''" class="text-xs text-slate-500 underline ml-auto">Tutup</button>
+        </div>
+      </div>
+    `;
+    box.querySelector("textarea").focus();
+    return;
+  }
+
+  // Submit Tanya Guru dari Langkah
+  if (btn.dataset.submitStepAsk) {
+    const id = btn.dataset.submitStepAsk;
+    const ctx = btn.dataset.askCtx;
+    const ta = document.getElementById("ask-txt-" + id);
+    const val = ta ? ta.value.trim() : "";
+    if (!val) { showToast("⚠️ Tuliskan pertanyaan Anda terlebih dahulu."); return; }
+    addStoredQuestion(ctx, val);
+    copyTextSafe(`[Pertanyaan Mandarin · ${ctx}]\n${val}`);
+    ta.value = "";
+    return;
+  }
+
+  if (btn.dataset.waStepAsk) {
+    const id = btn.dataset.waStepAsk;
+    const ctx = btn.dataset.askCtx;
+    const ta = document.getElementById("ask-txt-" + id);
+    const val = ta ? ta.value.trim() : "";
+    if (!val) { showToast("⚠️ Tuliskan pertanyaan Anda terlebih dahulu."); return; }
+    addStoredQuestion(ctx, val);
+    openWhatsAppWithText(`Halo Guru, saya ingin bertanya tentang [${ctx}]:\n${val}`);
+    return;
+  }
+
+  // Halaman Catatan & Tanya Guru
+  if (btn.id === "btnSendGeneralAsk") {
+    const ta = document.getElementById("generalAskInput");
+    const val = ta.value.trim();
+    if (!val) { showToast("⚠️ Tuliskan pertanyaan Anda terlebih dahulu."); return; }
+    addStoredQuestion("Pertanyaan Umum · Pelajaran 1–3", val);
+    copyTextSafe(`[Pertanyaan Mandarin · Pelajaran 1–3]\n${val}`);
+    ta.value = "";
+    renderApp();
+    return;
+  }
+
+  if (btn.id === "btnShareWaGeneral") {
+    const ta = document.getElementById("generalAskInput");
+    const val = ta.value.trim();
+    if (!val) { showToast("⚠️ Tuliskan pertanyaan Anda terlebih dahulu."); return; }
+    addStoredQuestion("Pertanyaan Umum · Pelajaran 1–3", val);
+    openWhatsAppWithText(`Halo Guru, saya ingin bertanya tentang Bahasa Mandarin Bisnis (Pelajaran 1–3):\n${val}`);
+    ta.value = "";
+    renderApp();
+    return;
+  }
+
+  if (btn.dataset.copyQ !== undefined) {
+    const q = getStoredQuestions()[Number(btn.dataset.copyQ)];
+    if (q) copyTextSafe(`[${q.context}] ${q.text}`);
+    return;
+  }
+  if (btn.dataset.waQ !== undefined) {
+    const q = getStoredQuestions()[Number(btn.dataset.waQ)];
+    if (q) openWhatsAppWithText(`Halo Guru, saya ingin bertanya tentang [${q.context}]:\n${q.text}`);
+    return;
+  }
+  if (btn.dataset.delQ !== undefined) {
+    const list = getStoredQuestions();
+    list.splice(Number(btn.dataset.delQ), 1);
+    localStorage.setItem("bct_questions", JSON.stringify(list));
+    renderApp();
+    return;
+  }
+
+  if (btn.id === "btnCopyAllNotes") {
+    const entries = Object.entries(getStoredStepNotes()).filter(([, v]) => v && v.trim());
+    if (!entries.length) { showToast("Belum ada catatan untuk disalin."); return; }
+    const formatted = entries.map(([id, text]) => `• ${resolveBlockTitle(id)}:\n  ${text}`).join("\n\n");
+    copyTextSafe(formatted);
+    return;
+  }
+
+  // Kontrol Bar Atas
+  if (btn.id === "btnTogglePy") {
+    document.body.classList.toggle("hide-py");
+    btn.textContent = document.body.classList.contains("hide-py") ? "👁 Tampilkan Pinyin" : "👁 Sembunyikan Pinyin";
+  } else if (btn.id === "btnToggleTr") {
+    document.body.classList.toggle("hide-tr");
+    btn.textContent = document.body.classList.contains("hide-tr") ? "🌐 Tampilkan Arti" : "🌐 Sembunyikan Arti";
+  } else if (btn.id === "btnToggleTheme") {
+    document.documentElement.classList.toggle("dark");
+    btn.textContent = document.documentElement.classList.contains("dark") ? "☀️ Mode Terang" : "🌙 Mode Gelap";
+  } else if (btn.id === "closeSpeechModal") {
+    document.getElementById("speechModal").classList.add("hidden");
+  }
+});
+
+document.addEventListener("change", e => {
+  const cb = e.target;
+  if (cb.matches("[data-check-save]")) {
+    const sid = cb.dataset.checkSave;
+    const idx = cb.dataset.checkIdx;
+    const saved = JSON.parse(localStorage.getItem("bct_checks_" + sid) || "{}");
+    saved[idx] = cb.checked;
+    localStorage.setItem("bct_checks_" + sid, JSON.stringify(saved));
+  }
+});
+
+window.onload = () => {
+  renderApp();
+};
+</script>
+</body>
+</html>
