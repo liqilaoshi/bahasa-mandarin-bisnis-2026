@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>商务汉语综合课 · Pelajaran 1–3</title>
+<title>商务汉语综合课 · Pelajaran 1–3 (Edisi Siswa)</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700&display=swap">
 <script>
@@ -113,6 +113,126 @@ tailwind.config = {
 </div>
 
 <script>
+const TEACHER_AUDIO_MAP = {
+  "L1-W01": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/L1-W01.mp3",
+  "L1-W02": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/L1-W02.mp3",
+  "L1-W03": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/L1-W03.mp3",
+  "L1-W04": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/L1-W04.mp3",
+  "L1-W05": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/L1-W05.mp3",
+  "L1-W06": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/L1-W06.mp3",
+  "L1-W07": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/L1-W07.mp3",
+  "L1-W08": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/L1-W08.mp3",
+  "L1-W09": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/L1-W09.mp3",
+  "L1-W10": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/L1-W10.mp3",
+  "L1-W11": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/L1-W11.mp3",
+  "L2-W01": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/L2-W01.mp3",
+  "L2-W02": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/L2-W02.mp3",
+  "L2-W03": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/L2-W03.mp3",
+  "L2-W04": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/L2-W04.mp3",
+  "L2-W05": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/L2-W05.mp3",
+  "L2-W06": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/L2-W06.mp3",
+  "L2-W07": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/L2-W07.mp3",
+  "L2-W08": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/L2-W08.mp3",
+  "L2-W09": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/L2-W09.mp3",
+  "L2-W10": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/L2-W10.mp3",
+  "L2-W11": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/L2-W11.mp3",
+  "L3-W01": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/L3-W01.mp3",
+  "L3-W02": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/L3-W02.mp3",
+  "L3-W03": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/L3-W03.mp3",
+  "L3-W04": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/L3-W04.mp3",
+  "L3-W05": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/L3-W05.mp3",
+  "L3-W06": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/L3-W06.mp3",
+  "L3-W07": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/L3-W07.mp3",
+  "L3-W08": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/L3-W08.mp3",
+  "L3-W09": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/L3-W09.mp3",
+  "L3-W10": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/L3-W10.mp3",
+  "L3-W11": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/L3-W11.mp3",
+  "L3-W12": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/L3-W12.mp3",
+  "L3-W13": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/L3-W13.mp3",
+  "L3-W14": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/L3-W14.mp3",
+  "L3-W15": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/L3-W15.mp3",
+  "L3-W16": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/L3-W16.mp3",
+  "L3-W17": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/L3-W17.mp3",
+  "L3-W18": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/L3-W18.mp3",
+  "P1-01": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/P1-01.mp3",
+  "P1-02": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/P1-02.mp3",
+  "P1-03": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/P1-03.mp3",
+  "P1-04": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/P1-04.mp3",
+  "P1-05": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/P1-05.mp3",
+  "P1-06": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/P1-06.mp3",
+  "P1-07": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/P1-07.mp3",
+  "P1-08": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/P1-08.mp3",
+  "P1-008": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/P1-008.mp3",
+  "P1-09": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/P1-09.mp3",
+  "P2-01": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/P2-01.mp3",
+  "P2-02": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/P2-02.mp3",
+  "P2-03": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/P2-03.mp3",
+  "P2-04": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/P2-04.mp3",
+  "P2-05": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/P2-05.mp3",
+  "P2-06": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/P2-06.mp3",
+  "P2-07": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/P2-07.mp3",
+  "P2-08": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/P2-08.mp3",
+  "P2-09": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/P2-09.mp3",
+  "P2-10": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/P2-10.mp3",
+  "P2-11": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/P2-11.mp3",
+  "P2-12": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/P2-12.mp3",
+  "P2-13": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/P2-13.mp3",
+  "P3-01": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/P3-01.mp3",
+  "P3-02": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/P3-02.mp3",
+  "P3-03": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/P3-03.mp3",
+  "P3-04": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/P3-04.mp3",
+  "P3-05": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/P3-05.mp3",
+  "P3-06": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/P3-06.mp3",
+  "P3-07": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/P3-07.mp3",
+  "P3-08": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/P3-08.mp3",
+  "P3-09": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/P3-09.mp3",
+  "P3-10": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/P3-10.mp3",
+  "P3-11": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/P3-11.mp3",
+  "P3-12": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/P3-12.mp3",
+  "P3-13": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/P3-13.mp3",
+  "P3-14": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/P3-14.mp3",
+  "P3-15": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/P3-15.mp3",
+  "P3-16": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/P3-16.mp3",
+  "P4-01": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/P4-01.mp3",
+  "P4-02": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/P4-02.mp3",
+  "P4-03": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/P4-03.mp3",
+  "P4-04": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/P4-04.mp3",
+  "P4-05": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/P4-05.mp3",
+  "P4-06": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/P4-06.mp3",
+  "P4-07": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/P4-07.mp3",
+  "P4-08": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/P4-08.mp3",
+  "PY-01": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/PY-01.mp3",
+  "PY-02": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/PY-02.mp3",
+  "PY-03": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/PY-03.mp3",
+  "PY-04": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/PY-04.mp3",
+  "PY-05": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/PY-05.mp3",
+  "PY-06": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/PY-06.mp3",
+  "PY-07": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/PY-07.mp3",
+  "PY-08": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/PY-08.mp3",
+  "PY-09": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/PY-09.mp3",
+  "PY-10": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/PY-10.mp3",
+  "PY-11": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/PY-11.mp3",
+  "PY-12": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/PY-12.mp3",
+  "PY-13": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/PY-13.mp3",
+  "PY-14": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/PY-14.mp3",
+  "PY-15": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/PY-15.mp3",
+  "PY-16": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/PY-16.mp3",
+  "PY-17": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/PY-17.mp3",
+  "PY-18": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/PY-18.mp3",
+  "PY-19": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/PY-19.mp3",
+  "PY-20": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/PY-20.mp3",
+  "PY-21": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/PY-21.mp3",
+  "PY-22": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/PY-22.mp3",
+  "PY-23": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/PY-23.mp3",
+  "PY-24": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/PY-24.mp3",
+  "PY-25": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/PY-25.mp3",
+  "PY-26": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/PY-26.mp3",
+  "PY-27": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/PY-27.mp3",
+  "PY-28": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/PY-28.mp3",
+  "PY-29": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/PY-29.mp3",
+  "PY-30": "https://liqilaoshi.github.io/bahasa-mandarin-bisnis-2026/PY-30.mp3"
+};
+
 /* ============================================================================
    1. DATA MATERI: Daftar Isi 20 Pelajaran, Kosakata P1–P3, Kamus Pinyin Angka
    ============================================================================ */
@@ -145,58 +265,58 @@ const BOOK_TOC = [
 
 // Kosakata Pelajaran 1 (Buku Hal. 003)
 const WORDS_L1 = [
-  { zh: "你", py: "nǐ", pos: "pron.", id: "kamu", pg: "Hal. 003", tip: "Nada 3: turun lalu naik. Dalam 'nǐ hǎo' dibaca 'ní hǎo' (nada 2 + 3)." },
-  { zh: "好", py: "hǎo", pos: "adj.", id: "baik", pg: "Hal. 003", tip: "Nada 3: bunyi h agak kasar dari belakang mulut." },
-  { zh: "早上", py: "zǎoshang", pos: "n.", id: "pagi", pg: "Hal. 003", tip: "z = 'ts' tanpa hembusan udara; shang = nada netral (ringan)." },
-  { zh: "下午", py: "xiàwǔ", pos: "n.", id: "siang / sore", pg: "Hal. 003", tip: "xià (nada 4 turun tegas), wǔ (nada 3)." },
-  { zh: "晚上", py: "wǎnshang", pos: "n.", id: "malam", pg: "Hal. 003", tip: "wǎn (nada 3), shang (nada netral)." },
-  { zh: "您", py: "nín", pos: "pron.", id: "Anda (sopan / hormat)", pg: "Hal. 003", tip: "Nada 2 naik. Dipakai untuk klien, tamu, atau atasan." },
-  { zh: "先生", py: "xiānsheng", pos: "n.", id: "Bapak, Tuan", pg: "Hal. 003", tip: "Urutan Mandarin: Marga + Sapaan (Contoh: Lǐ xiānsheng = Pak Li)." },
-  { zh: "小姐", py: "xiǎojiě", pos: "n.", id: "Nona", pg: "Hal. 003", tip: "Dua nada 3 bertemu: 'xiǎo' dibaca naik seperti nada 2 (xiáo)." },
-  { zh: "女士", py: "nǚshì", pos: "n.", id: "Ibu, Nyonya", pg: "Hal. 003", tip: "ü = ucapkan bunyi 'i' dengan posisi bibir bulat." },
-  { zh: "朋友", py: "péngyou", pos: "n.", id: "teman", pg: "Hal. 003", tip: "p diucapkan dengan hembusan udara kuat; you = nada netral." },
-  { zh: "们", py: "men", pos: "suf.", id: "penanda jamak (khusus orang)", pg: "Hal. 003", tip: "Nada netral, hanya ditempelkan setelah kata ganti/benda orang." }
+  { audioId: "L1-W01", zh: "你", py: "nǐ", pos: "pron.", id: "kamu", pg: "Hal. 003", tip: "Nada 3: turun lalu naik. Dalam 'nǐ hǎo' dibaca 'ní hǎo' (nada 2 + 3)." },
+  { audioId: "L1-W02", zh: "好", py: "hǎo", pos: "adj.", id: "baik", pg: "Hal. 003", tip: "Nada 3: bunyi h agak kasar dari belakang mulut." },
+  { audioId: "L1-W03", zh: "早上", py: "zǎoshang", pos: "n.", id: "pagi", pg: "Hal. 003", tip: "z = 'ts' tanpa hembusan udara; shang = nada netral (ringan)." },
+  { audioId: "L1-W04", zh: "下午", py: "xiàwǔ", pos: "n.", id: "siang / sore", pg: "Hal. 003", tip: "xià (nada 4 turun tegas), wǔ (nada 3)." },
+  { audioId: "L1-W05", zh: "晚上", py: "wǎnshang", pos: "n.", id: "malam", pg: "Hal. 003", tip: "wǎn (nada 3), shang (nada netral)." },
+  { audioId: "L1-W06", zh: "您", py: "nín", pos: "pron.", id: "Anda (sopan / hormat)", pg: "Hal. 003", tip: "Nada 2 naik. Dipakai untuk klien, tamu, atau atasan." },
+  { audioId: "L1-W07", zh: "先生", py: "xiānsheng", pos: "n.", id: "Bapak, Tuan", pg: "Hal. 003", tip: "Urutan Mandarin: Marga + Sapaan (Contoh: Lǐ xiānsheng = Pak Li)." },
+  { audioId: "L1-W08", zh: "小姐", py: "xiǎojiě", pos: "n.", id: "Nona", pg: "Hal. 003", tip: "Dua nada 3 bertemu: 'xiǎo' dibaca naik seperti nada 2 (xiáo)." },
+  { audioId: "L1-W09", zh: "女士", py: "nǚshì", pos: "n.", id: "Ibu, Nyonya", pg: "Hal. 003", tip: "ü = ucapkan bunyi 'i' dengan posisi bibir bulat." },
+  { audioId: "L1-W10", zh: "朋友", py: "péngyou", pos: "n.", id: "teman", pg: "Hal. 003", tip: "p diucapkan dengan hembusan udara kuat; you = nada netral." },
+  { audioId: "L1-W11", zh: "们", py: "men", pos: "suf.", id: "penanda jamak (khusus orang)", pg: "Hal. 003", tip: "Nada netral, hanya ditempelkan setelah kata ganti/benda orang." }
 ];
 
 // Kosakata Pelajaran 2 (Buku Hal. 007)
 const WORDS_L2 = [
-  { zh: "欢迎", py: "huānyíng", pos: "v.", id: "selamat datang", pg: "Hal. 007", tip: "Nada 1 (datar tinggi) + Nada 2 (naik)." },
-  { zh: "谢谢", py: "xièxie", pos: "v.", id: "terima kasih", pg: "Hal. 007", tip: "x = antara s dan sy; xie kedua dibaca ringan (netral)." },
-  { zh: "请", py: "qǐng", pos: "v.", id: "silakan", pg: "Hal. 007", tip: "q = seperti 'c' (cari) ditambah hembusan udara kuat." },
-  { zh: "进", py: "jìn", pos: "v.", id: "masuk", pg: "Hal. 007", tip: "j = mirip 'c' (cari) tanpa hembusan, nada 4 turun tegas." },
-  { zh: "坐", py: "zuò", pos: "v.", id: "duduk", pg: "Hal. 007", tip: "z = 'ts' tanpa hembusan, bibir membulat pada uo." },
-  { zh: "很", py: "hěn", pos: "adv.", id: "sangat", pg: "Hal. 007", tip: "Sebelum nada 1 ('gāo'), 'hěn' dibaca setengah nada 3 (turun saja)." },
-  { zh: "高兴", py: "gāoxìng", pos: "adj.", id: "senang", pg: "Hal. 007", tip: "gāo (nada 1), xìng (nada 4, akhiran dengung -ng)." },
-  { zh: "认识", py: "rènshi", pos: "v.", id: "kenal, berkenalan", pg: "Hal. 007", tip: "r = lidah ditarik ke belakang, JANGAN digetarkan seperti r Indonesia." },
-  { zh: "来", py: "lái", pos: "v.", id: "datang", pg: "Hal. 007", tip: "Nada 2 naik tegas." },
-  { zh: "我们", py: "wǒmen", pos: "pron.", id: "kami, kita", pg: "Hal. 007", tip: "wǒ (nada 3), men (nada netral)." },
-  { zh: "公司", py: "gōngsī", pos: "n.", id: "perusahaan", pg: "Hal. 007", tip: "Dua nada 1 berturut-turut: pertahankan nada tinggi dan rata." }
+  { audioId: "L2-W01", zh: "欢迎", py: "huānyíng", pos: "v.", id: "selamat datang", pg: "Hal. 007", tip: "Nada 1 (datar tinggi) + Nada 2 (naik)." },
+  { audioId: "L2-W02", zh: "谢谢", py: "xièxie", pos: "v.", id: "terima kasih", pg: "Hal. 007", tip: "x = antara s dan sy; xie kedua dibaca ringan (netral)." },
+  { audioId: "L2-W03", zh: "请", py: "qǐng", pos: "v.", id: "silakan", pg: "Hal. 007", tip: "q = seperti 'c' (cari) ditambah hembusan udara kuat." },
+  { audioId: "L2-W04", zh: "进", py: "jìn", pos: "v.", id: "masuk", pg: "Hal. 007", tip: "j = mirip 'c' (cari) tanpa hembusan, nada 4 turun tegas." },
+  { audioId: "L2-W05", zh: "坐", py: "zuò", pos: "v.", id: "duduk", pg: "Hal. 007", tip: "z = 'ts' tanpa hembusan, bibir membulat pada uo." },
+  { audioId: "L2-W06", zh: "很", py: "hěn", pos: "adv.", id: "sangat", pg: "Hal. 007", tip: "Sebelum nada 1 ('gāo'), 'hěn' dibaca setengah nada 3 (turun saja)." },
+  { audioId: "L2-W07", zh: "高兴", py: "gāoxìng", pos: "adj.", id: "senang", pg: "Hal. 007", tip: "gāo (nada 1), xìng (nada 4, akhiran dengung -ng)." },
+  { audioId: "L2-W08", zh: "认识", py: "rènshi", pos: "v.", id: "kenal, berkenalan", pg: "Hal. 007", tip: "r = lidah ditarik ke belakang, JANGAN digetarkan seperti r Indonesia." },
+  { audioId: "L2-W09", zh: "来", py: "lái", pos: "v.", id: "datang", pg: "Hal. 007", tip: "Nada 2 naik tegas." },
+  { audioId: "L2-W10", zh: "我们", py: "wǒmen", pos: "pron.", id: "kami, kita", pg: "Hal. 007", tip: "wǒ (nada 3), men (nada netral)." },
+  { audioId: "L2-W11", zh: "公司", py: "gōngsī", pos: "n.", id: "perusahaan", pg: "Hal. 007", tip: "Dua nada 1 berturut-turut: pertahankan nada tinggi dan rata." }
 ];
 
 // Kosakata Pelajaran 3 — Bagian 1 (Buku Hal. 013)
 const WORDS_L3_A = [
-  { zh: "贵", py: "guì", pos: "adj.", id: "terhormat (sopan untuk bertanya)", pg: "Hal. 013", tip: "ui = uei, tanda nada di huruf i. Frasa wajib: Nín guìxìng? (Siapa marga Anda?)" },
-  { zh: "姓", py: "xìng", pos: "n./v.", id: "marga / bermarga", pg: "Hal. 013", tip: "Nada 4 turun tegas. Saat menjawab marga sendiri, JANGAN pakai 'guì' (cukup: Wǒ xìng...)." },
-  { zh: "我", py: "wǒ", pos: "pron.", id: "saya, aku", pg: "Hal. 013", tip: "Nada 3." },
-  { zh: "叫", py: "jiào", pos: "v.", id: "dipanggil, bernama", pg: "Hal. 013", tip: "j tanpa hembusan, nada 4. Dipakai untuk menyebut nama lengkap." },
-  { zh: "也", py: "yě", pos: "adv.", id: "juga", pg: "Hal. 013", tip: "Nada 3. Frasa akrab: Wǒ yě shì (Saya juga)." },
-  { zh: "是", py: "shì", pos: "v.", id: "adalah", pg: "Hal. 013", tip: "sh = mirip 'sy' dengan ujung lidah ditarik ke belakang." },
-  { zh: "这", py: "zhè", pos: "pron.", id: "ini", pg: "Hal. 013", tip: "zh = lidah ditarik ke belakang; e = mirip e pepet (emas) di belakang mulut." },
-  { zh: "的", py: "de", pos: "part.", id: "milik / penanda kepemilikan", pg: "Hal. 013", tip: "Nada netral, pendek & ringan: wǒ de míngpiàn (kartu nama saya)." },
-  { zh: "名片", py: "míngpiàn", pos: "n.", id: "kartu nama", pg: "Hal. 013", tip: "míng (nada 2 dengung -ng), piàn (nada 4 akhiran -n)." }
+  { audioId: "L3-W01", zh: "贵", py: "guì", pos: "adj.", id: "terhormat (sopan untuk bertanya)", pg: "Hal. 013", tip: "ui = uei, tanda nada di huruf i. Frasa wajib: Nín guìxìng? (Siapa marga Anda?)" },
+  { audioId: "L3-W02", zh: "姓", py: "xìng", pos: "n./v.", id: "marga / bermarga", pg: "Hal. 013", tip: "Nada 4 turun tegas. Saat menjawab marga sendiri, JANGAN pakai 'guì' (cukup: Wǒ xìng...)." },
+  { audioId: "L3-W03", zh: "我", py: "wǒ", pos: "pron.", id: "saya, aku", pg: "Hal. 013", tip: "Nada 3." },
+  { audioId: "L3-W04", zh: "叫", py: "jiào", pos: "v.", id: "dipanggil, bernama", pg: "Hal. 013", tip: "j tanpa hembusan, nada 4. Dipakai untuk menyebut nama lengkap." },
+  { audioId: "L3-W05", zh: "也", py: "yě", pos: "adv.", id: "juga", pg: "Hal. 013", tip: "Nada 3. Frasa akrab: Wǒ yě shì (Saya juga)." },
+  { audioId: "L3-W06", zh: "是", py: "shì", pos: "v.", id: "adalah", pg: "Hal. 013", tip: "sh = mirip 'sy' dengan ujung lidah ditarik ke belakang." },
+  { audioId: "L3-W07", zh: "这", py: "zhè", pos: "pron.", id: "ini", pg: "Hal. 013", tip: "zh = lidah ditarik ke belakang; e = mirip e pepet (emas) di belakang mulut." },
+  { audioId: "L3-W08", zh: "的", py: "de", pos: "part.", id: "milik / penanda kepemilikan", pg: "Hal. 013", tip: "Nada netral, pendek & ringan: wǒ de míngpiàn (kartu nama saya)." },
+  { audioId: "L3-W09", zh: "名片", py: "míngpiàn", pos: "n.", id: "kartu nama", pg: "Hal. 013", tip: "míng (nada 2 dengung -ng), piàn (nada 4 akhiran -n)." }
 ];
 
 // Kosakata Pelajaran 3 — Bagian 2 (Buku Hal. 013)
 const WORDS_L3_B = [
-  { zh: "这儿", py: "zhèr", pos: "pron.", id: "di sini", pg: "Hal. 013", tip: "Akhiran -r: tarik ujung lidah ke atas saat mengakhiri bunyi zhè." },
-  { zh: "经理", py: "jīnglǐ", pos: "n.", id: "manajer", pg: "Hal. 013", tip: "jīng (nada 1 dengung -ng), lǐ (nada 3)." },
-  { zh: "在", py: "zài", pos: "prep./v.", id: "di / berada", pg: "Hal. 013", tip: "z = 'ts' tanpa hembusan, nada 4." },
-  { zh: "银行", py: "yínháng", pos: "n.", id: "bank", pg: "Hal. 013", tip: "Dua nada 2 naik: yín + háng (perhatikan: dibaca háng, bukan xíng)." },
-  { zh: "工作", py: "gōngzuò", pos: "v.", id: "bekerja", pg: "Hal. 013", tip: "Urutan tempat kerja: zài + tempat + gōngzuò (bekerja di...)." },
-  { zh: "介绍", py: "jièshào", pos: "v.", id: "memperkenalkan", pg: "Hal. 013", tip: "Dua nada 4 turun tegas: jiè + shào." },
-  { zh: "一下", py: "yíxià", pos: "nm.", id: "sebentar / sekali (memperhalus)", pg: "Hal. 013", tip: "'yī' sebelum nada 4 ('xià') berubah baca menjadi nada 2: yíxià." },
-  { zh: "位", py: "wèi", pos: "mw.", id: "orang (kata bantu sopan)", pg: "Hal. 013", tip: "Nada 4. Gunakan 'zhè wèi' (beliau ini) untuk menghormati tamu/rekan." },
-  { zh: "那", py: "nà", pos: "pron.", id: "itu", pg: "Hal. 013", tip: "Nada 4 turun tegas." }
+  { audioId: "L3-W10", zh: "这儿", py: "zhèr", pos: "pron.", id: "di sini", pg: "Hal. 013", tip: "Akhiran -r: tarik ujung lidah ke atas saat mengakhiri bunyi zhè." },
+  { audioId: "L3-W11", zh: "经理", py: "jīnglǐ", pos: "n.", id: "manajer", pg: "Hal. 013", tip: "jīng (nada 1 dengung -ng), lǐ (nada 3)." },
+  { audioId: "L3-W12", zh: "在", py: "zài", pos: "prep./v.", id: "di / berada", pg: "Hal. 013", tip: "z = 'ts' tanpa hembusan, nada 4." },
+  { audioId: "L3-W13", zh: "银行", py: "yínháng", pos: "n.", id: "bank", pg: "Hal. 013", tip: "Dua nada 2 naik: yín + háng (perhatikan: dibaca háng, bukan xíng)." },
+  { audioId: "L3-W14", zh: "工作", py: "gōngzuò", pos: "v.", id: "bekerja", pg: "Hal. 013", tip: "Urutan tempat kerja: zài + tempat + gōngzuò (bekerja di...)." },
+  { audioId: "L3-W15", zh: "介绍", py: "jièshào", pos: "v.", id: "memperkenalkan", pg: "Hal. 013", tip: "Dua nada 4 turun tegas: jiè + shào." },
+  { audioId: "L3-W16", zh: "一下", py: "yíxià", pos: "nm.", id: "sebentar / sekali (memperhalus)", pg: "Hal. 013", tip: "'yī' sebelum nada 4 ('xià') berubah baca menjadi nada 2: yíxià." },
+  { audioId: "L3-W17", zh: "位", py: "wèi", pos: "mw.", id: "orang (kata bantu sopan)", pg: "Hal. 013", tip: "Nada 4. Gunakan 'zhè wèi' (beliau ini) untuk menghormati tamu/rekan." },
+  { audioId: "L3-W18", zh: "那", py: "nà", pos: "pron.", id: "itu", pg: "Hal. 013", tip: "Nada 4 turun tegas." }
 ];
 
 // Kamus Pinyin + Angka Nada (1–5) ke Aksara Hanzi (Tanpa perlu keyboard Mandarin bawaan HP/Laptop)
@@ -334,7 +454,7 @@ const PINYIN_DICT = {
   "li3 xiao3 jie3": ["李小姐"]
 };
 
-// 4 Pertemuan Efektif (4 × 60 Menit)
+// 4 Pertemuan Efektif (4 × 60 Menit, mengikuti alur baku 6 langkah)
 const SESSIONS = [
   {
     id: "s1",
@@ -352,12 +472,12 @@ const SESSIONS = [
           </p>
           <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
             ${[
-              ["mā 妈", "妈", "Nada 1 · Tinggi & rata", "ibu"],
-              ["má 麻", "麻", "Nada 2 · Naik (seperti bertanya 'Hah?')", "rami"],
-              ["mǎ 马", "马", "Nada 3 · Rendah lalu naik", "kuda"],
-              ["mà 骂", "骂", "Nada 4 · Turun tegas & pendek", "memarahi"],
-              ["ma 吗", "吗", "Nada netral · Ringan & singkat", "partikel tanya"]
-            ].map(([lbl, ch, desc, tr]) => `
+              ["mā 妈", "妈", "PY-01", "Nada 1 · Tinggi & rata", "ibu"],
+              ["má 麻", "麻", "PY-02", "Nada 2 · Naik (seperti bertanya 'Hah?')", "rami"],
+              ["mǎ 马", "马", "PY-03", "Nada 3 · Rendah lalu naik", "kuda"],
+              ["mà 骂", "骂", "PY-04", "Nada 4 · Turun tegas & pendek", "memarahi"],
+              ["ma 吗", "吗", "PY-05", "Nada netral · Ringan & singkat", "partikel tanya"]
+            ].map(([lbl, ch, audioId, desc, tr]) => `
               <div class="p-3 rounded-xl bg-slate-50 dark:bg-navy-800/80 border border-slate-200 dark:border-slate-700 flex flex-col justify-between gap-2">
                 <div>
                   <div class="font-serif text-lg font-bold text-navy-900 dark:text-white">${lbl}</div>
@@ -365,7 +485,7 @@ const SESSIONS = [
                   <div class="tr-text text-xs text-gold-800 dark:text-amber-300 font-medium mt-1">${tr}</div>
                 </div>
                 <div class="flex gap-1.5">
-                  <button data-tts="${ch}" class="flex-1 py-1.5 px-2 rounded-lg bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-600 hover:border-gold-500 text-xs font-medium">▶ Dengar</button>
+                  <button data-tts="${ch}" data-audio="${audioId}" class="flex-1 py-1.5 px-2 rounded-lg bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-600 hover:border-gold-500 text-xs font-medium">▶ Dengar</button>
                   <button data-eval="${ch}" data-py="${lbl}" class="flex-1 py-1.5 px-2 rounded-lg bg-navy-800 text-white hover:bg-navy-700 text-xs font-medium">🎤 Tes</button>
                 </div>
               </div>
@@ -384,14 +504,14 @@ const SESSIONS = [
         num: 3, id: "p1_s3", min: "22–38 Menit", title: "Dialog & Teks", subTitle: "Latihan Berpasangan & Pidato Pembuka", pages: ["Hal. 002 Dialog 1–5", "Hal. 003 Teks"],
         body: `
           ${renderDialogueBlock("d1_1", "Dialog 1–4: Sapaan Waktu & Bentuk Hormat", "Buku Hal. 002", [
-            { role: "A", name: "Klien (客户)", zh: "你好！", py: "Nǐ hǎo!", tr: "Halo!" },
-            { role: "B", name: "Anda (我)", zh: "您好！", py: "Nín hǎo!", tr: "Halo! (bentuk hormat)" },
-            { role: "A", name: "Klien (客户)", zh: "早上好！", py: "Zǎoshang hǎo!", tr: "Selamat pagi!" },
-            { role: "B", name: "Anda (我)", zh: "下午好！晚上好！", py: "Xiàwǔ hǎo! Wǎnshang hǎo!", tr: "Selamat siang/sore! Selamat malam!" }
+            { audioId: "P1-01", role: "A", name: "Klien (客户)", zh: "你好！", py: "Nǐ hǎo!", tr: "Halo!" },
+            { audioId: "P1-02", role: "B", name: "Anda (我)", zh: "您好！", py: "Nín hǎo!", tr: "Halo! (bentuk hormat)" },
+            { audioId: "P1-03", role: "A", name: "Klien (客户)", zh: "早上好！", py: "Zǎoshang hǎo!", tr: "Selamat pagi!" },
+            { audioId: "P1-04", role: "B", name: "Anda (我)", zh: "下午好！晚上好！", py: "Xiàwǔ hǎo! Wǎnshang hǎo!", tr: "Selamat siang/sore! Selamat malam!" }
           ])}
           ${renderDialogueBlock("d1_2", "Dialog 5: Sapaan Formal (Marga + Gelar)", "Buku Hal. 002", [
-            { role: "A", name: "Pak Wang (王先生)", zh: "李先生，你好！", py: "Lǐ xiānsheng, nǐ hǎo!", tr: "Pak Li, halo!" },
-            { role: "B", name: "Pak Li (李先生)", zh: "王先生，您好！", py: "Wáng xiānsheng, nín hǎo!", tr: "Pak Wang, halo!" }
+            { audioId: "P1-05", role: "A", name: "Pak Wang (王先生)", zh: "李先生，你好！", py: "Lǐ xiānsheng, nǐ hǎo!", tr: "Pak Li, halo!" },
+            { audioId: "P1-06", role: "B", name: "Pak Li (李先生)", zh: "王先生，您好！", py: "Wáng xiānsheng, nín hǎo!", tr: "Pak Wang, halo!" }
           ])}
           <div class="mt-4 p-4 rounded-xl bg-slate-50 dark:bg-navy-800/70 border border-slate-200 dark:border-slate-700">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
@@ -402,7 +522,7 @@ const SESSIONS = [
             <p class="py-text text-sm text-navy-700 dark:text-amber-300 font-medium mt-0.5">Nǚshìmen, xiānshengmen!</p>
             <p class="tr-text text-xs text-slate-600 dark:text-slate-300 mt-0.5">Ibu-ibu dan Bapak-bapak sekalian! / Ladies and gentlemen!</p>
             <div class="flex flex-wrap gap-2 mt-3">
-              <button data-tts="女士们，先生们！" class="px-3 py-1.5 rounded-lg bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-600 text-xs font-medium hover:border-gold-500">▶ Dengar Contoh</button>
+              <button data-tts="女士们，先生们！" data-audio="P1-07" class="px-3 py-1.5 rounded-lg bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-600 text-xs font-medium hover:border-gold-500">▶ Dengar Contoh</button>
               <button data-eval="女士们，先生们！" data-py="Nǚshìmen, xiānshengmen!" class="px-3 py-1.5 rounded-lg bg-navy-800 text-white text-xs font-medium hover:bg-navy-700">🎤 Tes Lafal & Skor</button>
             </div>
           </div>
@@ -433,7 +553,7 @@ const SESSIONS = [
           "Hal. 004 Latihan 2–3",
           "Simulasi: Pertemuan Pertama & Pembukaan Jamuan Malam",
           "<strong>Situasi A (Latihan 2):</strong> Pukul 09.00 pagi di lobi kantor, Anda bertemu klien baru bernama Ibu Li (李女士 · Lǐ nǚshì). Berikan sapaan pagi yang sopan.<br><strong>Situasi B (Latihan 3):</strong> Malam hari di acara jamuan bisnis perusahaan, Anda bertugas membuka acara di depan para tamu undangan.",
-          ["早上好！", "李女士，您好！", "女士们，先生们，晚上好！"],
+          [{ zh: "早上好！", audioId: "P1-008" }, { zh: "李女士，您好！", audioId: "P1-08" }, { zh: "女士们，先生们，晚上好！", audioId: "P1-09" }],
           "s1_scene"
         )
       },
@@ -464,10 +584,10 @@ const SESSIONS = [
           </p>
           <div class="grid sm:grid-cols-3 gap-3">
             ${[
-              ["z / c / s (Ujung lidah rata)", "早 zǎo · 坐 zuò", "z = 'ts' tanpa hembusan; c = 'ts' + hembusan kuat (BUKAN huruf c dalam bahasa Indonesia).", "坐"],
-              ["j / q / x (Permukaan lidah)", "进 jìn · 请 qǐng · 谢 xiè", "Ujung lidah di bawah: j tanpa hembusan, q dengan hembusan kuat, x antara s dan sy.", "请"],
-              ["r (Lidah ditarik ke belakang)", "认识 rènshi", "Lidah ditarik ke belakang namun TIDAK digetarkan seperti huruf r bahasa Indonesia.", "认识"]
-            ].map(([title, ex, note, word]) => `
+              ["z / c / s (Ujung lidah rata)", "早 zǎo · 坐 zuò", "z = 'ts' tanpa hembusan; c = 'ts' + hembusan kuat (BUKAN huruf c dalam bahasa Indonesia).", "坐", "PY-28"],
+              ["j / q / x (Permukaan lidah)", "进 jìn · 请 qǐng · 谢 xiè", "Ujung lidah di bawah: j tanpa hembusan, q dengan hembusan kuat, x antara s dan sy.", "请", "PY-11"],
+              ["r (Lidah ditarik ke belakang)", "认 rèn", "Lidah ditarik ke belakang namun TIDAK digetarkan seperti huruf r bahasa Indonesia.", "认", "PY-19"]
+            ].map(([title, ex, note, word, audioId]) => `
               <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-navy-800/80 border border-slate-200 dark:border-slate-700 flex flex-col justify-between gap-2">
                 <div>
                   <div class="font-bold text-navy-900 dark:text-white text-sm">${title}</div>
@@ -475,7 +595,7 @@ const SESSIONS = [
                   <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">${note}</p>
                 </div>
                 <div class="flex gap-2 pt-1">
-                  <button data-tts="${word}" class="flex-1 py-1.5 rounded-lg bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-600 text-xs font-medium">▶ Dengar 「${word}」</button>
+                  <button data-tts="${word}" data-audio="${audioId}" class="flex-1 py-1.5 rounded-lg bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-600 text-xs font-medium">▶ Dengar 「${word}」</button>
                   <button data-eval="${word}" data-py="${ex}" class="flex-1 py-1.5 rounded-lg bg-navy-800 text-white text-xs font-medium">🎤 Tes</button>
                 </div>
               </div>
@@ -491,16 +611,16 @@ const SESSIONS = [
         num: 3, id: "p2_s3", min: "22–38 Menit", title: "Dialog & Teks", subTitle: "Dialog 1–5 & Sambutan Kantor", pages: ["Hal. 005 Dialog 1–3", "Hal. 006 Dialog 3–5", "Hal. 007 Teks"],
         body: `
           ${renderDialogueBlock("d2_1", "Dialog 1–3: Menyambut di Pintu & Mempersilakan Duduk", "Buku Hal. 005–006", [
-            { role: "A", name: "Tuan Rumah (接待员)", zh: "欢迎！", py: "Huānyíng!", tr: "Selamat datang!" },
-            { role: "A", name: "Tuan Rumah (接待员)", zh: "请进！", py: "Qǐng jìn!", tr: "Silakan masuk!" },
-            { role: "B", name: "Tamu (客户)", zh: "谢谢您！", py: "Xièxie nín!", tr: "Terima kasih!" },
-            { role: "A", name: "Tuan Rumah (接待员)", zh: "请坐。", py: "Qǐng zuò.", tr: "Silakan duduk." },
-            { role: "B", name: "Tamu (客户)", zh: "谢谢！", py: "Xièxie!", tr: "Terima kasih!" }
+            { audioId: "P2-01", role: "A", name: "Tuan Rumah (接待员)", zh: "欢迎！", py: "Huānyíng!", tr: "Selamat datang!" },
+            { audioId: "P2-02", role: "A", name: "Tuan Rumah (接待员)", zh: "请进！", py: "Qǐng jìn!", tr: "Silakan masuk!" },
+            { audioId: "P2-03", role: "B", name: "Tamu (客户)", zh: "谢谢您！", py: "Xièxie nín!", tr: "Terima kasih!" },
+            { audioId: "P2-04", role: "A", name: "Tuan Rumah (接待员)", zh: "请坐。", py: "Qǐng zuò.", tr: "Silakan duduk." },
+            { audioId: "P2-05", role: "B", name: "Tamu (客户)", zh: "谢谢！", py: "Xièxie!", tr: "Terima kasih!" }
           ])}
           ${renderDialogueBlock("d2_2", "Dialog 4–5: Perkenalan Awal & Menyambut di Perusahaan", "Buku Hal. 006", [
-            { role: "A", name: "Tuan Rumah (主人)", zh: "您好！很高兴认识您。", py: "Nín hǎo! Hěn gāoxìng rènshi nín.", tr: "Halo! Senang berkenalan dengan Anda." },
-            { role: "B", name: "Tamu (访客)", zh: "很高兴认识您。", py: "Hěn gāoxìng rènshi nín.", tr: "Senang berkenalan dengan Anda." },
-            { role: "A", name: "Tuan Rumah (主人)", zh: "欢迎您来我们公司。", py: "Huānyíng nín lái wǒmen gōngsī.", tr: "Selamat datang di perusahaan kami." }
+            { audioId: "P2-06", role: "A", name: "Tuan Rumah (主人)", zh: "您好！很高兴认识您。", py: "Nín hǎo! Hěn gāoxìng rènshi nín.", tr: "Halo! Senang berkenalan dengan Anda." },
+            { audioId: "P2-07", role: "B", name: "Tamu (访客)", zh: "很高兴认识您。", py: "Hěn gāoxìng rènshi nín.", tr: "Senang berkenalan dengan Anda." },
+            { audioId: "P2-08", role: "A", name: "Tuan Rumah (主人)", zh: "欢迎您来我们公司。", py: "Huānyíng nín lái wǒmen gōngsī.", tr: "Selamat datang di perusahaan kami." }
           ])}
           <div class="mt-4 p-4 rounded-xl bg-slate-50 dark:bg-navy-800/70 border border-slate-200 dark:border-slate-700">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
@@ -517,7 +637,7 @@ const SESSIONS = [
               Halo! Senang berkenalan dengan Anda. Selamat datang di perusahaan kami. Silakan masuk, silakan duduk!
             </p>
             <div class="flex flex-wrap gap-2 mt-3">
-              <button data-tts="您好！很高兴认识您。欢迎您来我们公司。请进，请坐！" class="px-3 py-1.5 rounded-lg bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-600 text-xs font-medium hover:border-gold-500">▶ Dengar Contoh</button>
+              <button data-tts="您好！很高兴认识您。欢迎您来我们公司。请进，请坐！" data-audio="P2-09" class="px-3 py-1.5 rounded-lg bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-600 text-xs font-medium hover:border-gold-500">▶ Dengar Contoh</button>
               <button data-eval="您好很高兴认识您欢迎您来我们公司请进请坐" data-py="Nín hǎo! Hěn gāoxìng rènshi nín. Huānyíng nín lái wǒmen gōngsī. Qǐng jìn, qǐng zuò!" class="px-3 py-1.5 rounded-lg bg-navy-800 text-white text-xs font-medium hover:bg-navy-700">🎤 Tes Lafal & Skor</button>
             </div>
           </div>
@@ -555,7 +675,7 @@ const SESSIONS = [
           "Hal. 009 Latihan 3",
           "Simulasi: Menyambut Mitra Bisnis Pertama Kali di Kantor",
           "<strong>Skenario:</strong> Pagi hari, klien baru bernama Ibu Chen (陈女士 · Chén nǚshì) berkunjung pertama kali ke kantor Anda. Perhatikan gambar situasi dan praktikkan alur penyambutan lengkap: sapaan pagi → selamat datang di perusahaan kami → silakan masuk → silakan duduk → senang berkenalan.",
-          ["早上好，陈女士！", "欢迎您来我们公司！", "请进，请坐。", "很高兴认识您！"],
+          [{ zh: "早上好，陈女士！", audioId: "P2-10" }, { zh: "欢迎您来我们公司！", audioId: "P2-11" }, { zh: "请进，请坐。", audioId: "P2-12" }, { zh: "很高兴认识您！", audioId: "P2-13" }],
           "s2_scene"
         )
       },
@@ -584,15 +704,15 @@ const SESSIONS = [
           <p class="text-slate-700 dark:text-slate-300 text-sm mb-3">Uji refleks Anda! Bagaimana Anda merespons situasi berikut dalam bahasa Mandarin?</p>
           <div class="grid sm:grid-cols-3 gap-3">
             ${[
-              ["Menyambut klien di lobi pada siang/sore hari", "下午好！欢迎您来我们公司。", "Xiàwǔ hǎo! Huānyíng nín lái wǒmen gōngsī."],
-              ["Mempersilakan tamu masuk & duduk di ruang rapat", "请进！请坐。", "Qǐng jìn! Qǐng zuò."],
-              ["Berjabat tangan saat pertama kali bertemu", "您好！很高兴认识您。", "Nín hǎo! Hěn gāoxìng rènshi nín."]
-            ].map(([q, a, p]) => `
+              ["Menyambut klien di lobi pada siang/sore hari", "下午好！欢迎您来我们公司。", "Xiàwǔ hǎo! Huānyíng nín lái wǒmen gōngsī.", "P3-01"],
+              ["Mempersilakan tamu masuk & duduk di ruang rapat", "请进！请坐。", "Qǐng jìn! Qǐng zuò.", "P3-02"],
+              ["Berjabat tangan saat pertama kali bertemu", "您好！很高兴认识您。", "Nín hǎo! Hěn gāoxìng rènshi nín.", "P2-06"]
+            ].map(([q, a, p, audioId]) => `
               <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-navy-800/80 border border-slate-200 dark:border-slate-700">
                 <div class="text-xs font-semibold text-gold-800 dark:text-amber-300 mb-1">📌 ${q}</div>
                 <div class="font-serif font-bold text-navy-900 dark:text-white">${a}</div>
                 <div class="py-text text-xs text-navy-700 dark:text-slate-300 mt-0.5">${p}</div>
-                <button data-tts="${a}" class="mt-2 px-2.5 py-1 rounded-lg bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-600 text-xs font-medium">▶ Dengar Jawaban</button>
+                <button data-tts="${a}" data-audio="${audioId}" class="mt-2 px-2.5 py-1 rounded-lg bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-600 text-xs font-medium">▶ Dengar Jawaban</button>
               </div>
             `).join("")}
           </div>
@@ -606,27 +726,27 @@ const SESSIONS = [
         num: 3, id: "p3_s3", min: "22–40 Menit", title: "Dialog 1–4", subTitle: "Menanyakan Marga, Nama Lengkap & Tukar Kartu Nama", pages: ["Hal. 010 Dialog 1–2", "Hal. 011 Dialog 3–4"],
         body: `
           ${renderDialogueBlock("d3_1", "Dialog 1: Bertanya Marga Secara Hormat", "Buku Hal. 010", [
-            { role: "A", name: "Pak Wang (王先生)", zh: "您好，您贵姓？", py: "Nín hǎo, nín guìxìng?", tr: "Halo, siapa marga Anda? (hormat)" },
-            { role: "B", name: "Bu Li (李女士)", zh: "我姓李，您贵姓？", py: "Wǒ xìng Lǐ, nín guìxìng?", tr: "Marga saya Li, siapa marga Anda?" },
-            { role: "A", name: "Pak Wang (王先生)", zh: "我姓王。", py: "Wǒ xìng Wáng.", tr: "Marga saya Wang." }
+            { audioId: "P3-03", role: "A", name: "Pak Wang (王先生)", zh: "您好，您贵姓？", py: "Nín hǎo, nín guìxìng?", tr: "Halo, siapa marga Anda? (hormat)" },
+            { audioId: "P3-04", role: "B", name: "Bu Li (李女士)", zh: "我姓李，您贵姓？", py: "Wǒ xìng Lǐ, nín guìxìng?", tr: "Marga saya Li, siapa marga Anda?" },
+            { audioId: "P3-05", role: "A", name: "Pak Wang (王先生)", zh: "我姓王。", py: "Wǒ xìng Wáng.", tr: "Marga saya Wang." }
           ])}
           ${renderDialogueBlock("d3_2", "Dialog 2: Menyebutkan Nama Lengkap & 'Saya Juga'", "Buku Hal. 010", [
-            { role: "A", name: "Wang Tian (王天)", zh: "您好，您贵姓？", py: "Nín hǎo, nín guìxìng?", tr: "Halo, siapa marga Anda?" },
-            { role: "B", name: "Li Xiaoming (李小明)", zh: "我姓李，叫李小明，您贵姓？", py: "Wǒ xìng Lǐ, jiào Lǐ Xiǎomíng, nín guìxìng?", tr: "Marga saya Li, nama saya Li Xiaoming, siapa marga Anda?" },
-            { role: "A", name: "Wang Tian (王天)", zh: "我姓王，叫王天，很高兴认识您。", py: "Wǒ xìng Wáng, jiào Wáng Tiān, hěn gāoxìng rènshi nín.", tr: "Marga saya Wang, nama saya Wang Tian, senang berkenalan dengan Anda." },
-            { role: "B", name: "Li Xiaoming (李小明)", zh: "我也是，很高兴认识您。", py: "Wǒ yě shì, hěn gāoxìng rènshi nín.", tr: "Saya juga, senang berkenalan dengan Anda." }
+            { audioId: "P3-03", role: "A", name: "Wang Tian (王天)", zh: "您好，您贵姓？", py: "Nín hǎo, nín guìxìng?", tr: "Halo, siapa marga Anda?" },
+            { audioId: "P3-06", role: "B", name: "Li Xiaoming (李小明)", zh: "我姓李，叫李小明，您贵姓？", py: "Wǒ xìng Lǐ, jiào Lǐ Xiǎomíng, nín guìxìng?", tr: "Marga saya Li, nama saya Li Xiaoming, siapa marga Anda?" },
+            { audioId: "P3-07", role: "A", name: "Wang Tian (王天)", zh: "我姓王，叫王天，很高兴认识您。", py: "Wǒ xìng Wáng, jiào Wáng Tiān, hěn gāoxìng rènshi nín.", tr: "Marga saya Wang, nama saya Wang Tian, senang berkenalan dengan Anda." },
+            { audioId: "P3-08", role: "B", name: "Li Xiaoming (李小明)", zh: "我也是，很高兴认识您。", py: "Wǒ yě shì, hěn gāoxìng rènshi nín.", tr: "Saya juga, senang berkenalan dengan Anda." }
           ])}
           ${renderDialogueBlock("d3_3", "Dialog 3: Bertukar Kartu Nama Bisnis", "Buku Hal. 011", [
-            { role: "A", name: "Wang Huan (王欢)", zh: "李先生，你好，我是王欢。", py: "Lǐ xiānsheng, nǐ hǎo, wǒ shì Wáng Huān.", tr: "Pak Li, halo, saya Wang Huan." },
-            { role: "B", name: "Pak Li (李先生)", zh: "王小姐，你好，这是我的名片。", py: "Wáng xiǎojiě, nǐ hǎo, zhè shì wǒ de míngpiàn.", tr: "Nona Wang, halo, ini kartu nama saya." },
-            { role: "A", name: "Wang Huan (王欢)", zh: "谢谢，这是我的名片，很高兴认识你。", py: "Xièxie, zhè shì wǒ de míngpiàn, hěn gāoxìng rènshi nǐ.", tr: "Terima kasih, ini kartu nama saya, senang berkenalan denganmu." },
-            { role: "B", name: "Pak Li (李先生)", zh: "我也是，很高兴认识您。", py: "Wǒ yě shì, hěn gāoxìng rènshi nín.", tr: "Saya juga, senang berkenalan dengan Anda." }
+            { audioId: "P3-09", role: "A", name: "Wang Huan (王欢)", zh: "李先生，你好，我是王欢。", py: "Lǐ xiānsheng, nǐ hǎo, wǒ shì Wáng Huān.", tr: "Pak Li, halo, saya Wang Huan." },
+            { audioId: "P3-10", role: "B", name: "Pak Li (李先生)", zh: "王小姐，你好，这是我的名片。", py: "Wáng xiǎojiě, nǐ hǎo, zhè shì wǒ de míngpiàn.", tr: "Nona Wang, halo, ini kartu nama saya." },
+            { audioId: "P3-11", role: "A", name: "Wang Huan (王欢)", zh: "谢谢，这是我的名片，很高兴认识你。", py: "Xièxie, zhè shì wǒ de míngpiàn, hěn gāoxìng rènshi nǐ.", tr: "Terima kasih, ini kartu nama saya, senang berkenalan denganmu." },
+            { audioId: "P3-08", role: "B", name: "Pak Li (李先生)", zh: "我也是，很高兴认识您。", py: "Wǒ yě shì, hěn gāoxìng rènshi nín.", tr: "Saya juga, senang berkenalan dengan Anda." }
           ])}
           ${renderDialogueBlock("d3_4", "Dialog 4: Memperkenalkan Jabatan Manajer", "Buku Hal. 011", [
-            { role: "A", name: "Manajer Wang (王经理)", zh: "欢迎你，李女士。我是这儿的经理，我姓王。", py: "Huānyíng nǐ, Lǐ nǚshì. Wǒ shì zhèr de jīnglǐ, wǒ xìng Wáng.", tr: "Selamat datang, Bu Li. Saya manajer di sini, marga saya Wang." },
-            { role: "B", name: "Bu Li (李女士)", zh: "王经理，你好，这是我的名片。", py: "Wáng jīnglǐ, nǐ hǎo, zhè shì wǒ de míngpiàn.", tr: "Manajer Wang, halo, ini kartu nama saya." },
-            { role: "A", name: "Manajer Wang (王经理)", zh: "谢谢，这是我的名片，很高兴认识您。", py: "Xièxie, zhè shì wǒ de míngpiàn, hěn gāoxìng rènshi nín.", tr: "Terima kasih, ini kartu nama saya, senang berkenalan dengan Anda." },
-            { role: "B", name: "Bu Li (李女士)", zh: "我也是，很高兴认识您。", py: "Wǒ yě shì, hěn gāoxìng rènshi nín.", tr: "Saya juga, senang berkenalan dengan Anda." }
+            { audioId: "P3-12", role: "A", name: "Manajer Wang (王经理)", zh: "欢迎你，李女士。我是这儿的经理，我姓王。", py: "Huānyíng nǐ, Lǐ nǚshì. Wǒ shì zhèr de jīnglǐ, wǒ xìng Wáng.", tr: "Selamat datang, Bu Li. Saya manajer di sini, marga saya Wang." },
+            { audioId: "P3-13", role: "B", name: "Bu Li (李女士)", zh: "王经理，你好，这是我的名片。", py: "Wáng jīnglǐ, nǐ hǎo, zhè shì wǒ de míngpiàn.", tr: "Manajer Wang, halo, ini kartu nama saya." },
+            { audioId: "P3-14", role: "A", name: "Manajer Wang (王经理)", zh: "谢谢，这是我的名片，很高兴认识您。", py: "Xièxie, zhè shì wǒ de míngpiàn, hěn gāoxìng rènshi nín.", tr: "Terima kasih, ini kartu nama saya, senang berkenalan dengan Anda." },
+            { audioId: "P3-08", role: "B", name: "Bu Li (李女士)", zh: "我也是，很高兴认识您。", py: "Wǒ yě shì, hěn gāoxìng rènshi nín.", tr: "Saya juga, senang berkenalan dengan Anda." }
           ])}
         `
       },
@@ -655,7 +775,7 @@ const SESSIONS = [
           "Hal. 011 · Hal. 015 Latihan 2a",
           "Simulasi: Saling Bertanya Nama & Bertukar Kartu Nama",
           "<strong>Skenario:</strong> Pak Wang dan Nona Li bertemu untuk pertama kalinya sebelum rapat bisnis. Praktikkan alur komunikasi berikut: saling menyapa → menanyakan marga & nama lengkap → menyerahkan kartu nama (<em>这是我的名片</em>) → merespons dengan sopan (<em>很高兴认识您 / 我也是</em>).",
-          ["您好，您贵姓？", "我姓李，叫李小明。", "这是我的名片。", "很高兴认识您！", "我也是，很高兴认识您。"],
+          [{ zh: "您好，您贵姓？", audioId: "P3-03" }, { zh: "我姓李，叫李小明。", audioId: "P3-15" }, { zh: "这是我的名片。", audioId: "P3-16" }, { zh: "很高兴认识您！", audioId: "P2-13" }, { zh: "我也是，很高兴认识您。", audioId: "P3-08" }],
           "s3_scene"
         )
       },
@@ -689,7 +809,7 @@ const SESSIONS = [
               <div class="tr-text text-xs text-slate-600 dark:text-slate-300 mt-0.5">Halo! Marga saya Wang, nama saya Wang Jin, saya manajer di sini. Ini kartu nama saya.</div>
             </div>
             <div class="flex gap-2 shrink-0">
-              <button data-tts="您好！我姓王，叫王进，是这儿的经理。这是我的名片。" class="px-3 py-2 rounded-lg bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-600 text-xs font-medium">▶ Dengar</button>
+              <button data-tts="您好！我姓王，叫王进，是这儿的经理。这是我的名片。" data-audio="P4-01" class="px-3 py-2 rounded-lg bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-600 text-xs font-medium">▶ Dengar</button>
               <button data-eval="您好我姓王叫王进是这儿的经理这是我的名片" data-py="Nín hǎo! Wǒ xìng Wáng, jiào Wáng Jìn..." class="px-3 py-2 rounded-lg bg-navy-800 text-white text-xs font-medium">🎤 Tes Lafal</button>
             </div>
           </div>
@@ -703,11 +823,11 @@ const SESSIONS = [
         num: 3, id: "p4_s3", min: "20–36 Menit", title: "Dialog 5 & Teks Pendek", subTitle: "Memperkenalkan Kolega & Tempat Kerja", pages: ["Hal. 011–012 Dialog 5", "Hal. 012 Teks"],
         body: `
           ${renderDialogueBlock("d4_1", "Dialog 5: Tamu Berkunjung & Bertukar Kartu Nama dengan Manajer", "Buku Hal. 011–012", [
-            { role: "A", name: "Wang Jin (王进)", zh: "李经理，你好，我是王进。", py: "Lǐ jīnglǐ, nǐ hǎo, wǒ shì Wáng Jìn.", tr: "Manajer Li, halo, saya Wang Jin." },
-            { role: "B", name: "Manajer Li (李经理)", zh: "你好，王先生，欢迎你来我们公司。", py: "Nǐ hǎo, Wáng xiānsheng, huānyíng nǐ lái wǒmen gōngsī.", tr: "Halo, Pak Wang, selamat datang di perusahaan kami." },
-            { role: "A", name: "Wang Jin (王进)", zh: "谢谢，这是我的名片。", py: "Xièxie, zhè shì wǒ de míngpiàn.", tr: "Terima kasih, ini kartu nama saya." },
-            { role: "B", name: "Manajer Li (李经理)", zh: "这是我的名片，很高兴认识你！", py: "Zhè shì wǒ de míngpiàn, hěn gāoxìng rènshi nǐ!", tr: "Ini kartu nama saya, senang berkenalan denganmu!" },
-            { role: "A", name: "Wang Jin (王进)", zh: "我也是，很高兴认识您。", py: "Wǒ yě shì, hěn gāoxìng rènshi nín.", tr: "Saya juga, senang berkenalan dengan Anda." }
+            { audioId: "P4-02", role: "A", name: "Wang Jin (王进)", zh: "李经理，你好，我是王进。", py: "Lǐ jīnglǐ, nǐ hǎo, wǒ shì Wáng Jìn.", tr: "Manajer Li, halo, saya Wang Jin." },
+            { audioId: "P4-03", role: "B", name: "Manajer Li (李经理)", zh: "你好，王先生，欢迎你来我们公司。", py: "Nǐ hǎo, Wáng xiānsheng, huānyíng nǐ lái wǒmen gōngsī.", tr: "Halo, Pak Wang, selamat datang di perusahaan kami." },
+            { audioId: "P4-04", role: "A", name: "Wang Jin (王进)", zh: "谢谢，这是我的名片。", py: "Xièxie, zhè shì wǒ de míngpiàn.", tr: "Terima kasih, ini kartu nama saya." },
+            { audioId: "P4-05", role: "B", name: "Manajer Li (李经理)", zh: "这是我的名片，很高兴认识你！", py: "Zhè shì wǒ de míngpiàn, hěn gāoxìng rènshi nǐ!", tr: "Ini kartu nama saya, senang berkenalan denganmu!" },
+            { audioId: "P3-08", role: "A", name: "Wang Jin (王进)", zh: "我也是，很高兴认识您。", py: "Wǒ yě shì, hěn gāoxìng rènshi nín.", tr: "Saya juga, senang berkenalan dengan Anda." }
           ])}
           <div class="mt-4 p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-navy-800/70 border border-slate-200 dark:border-slate-700">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
@@ -724,7 +844,7 @@ const SESSIONS = [
               Halo semuanya. Marga saya Li, nama saya Li Hao, bekerja di bank. Senang berkenalan dengan kalian. Izinkan saya memperkenalkan: Ini Ibu Li, manajer bank kami. Itu Bapak Wang, juga bekerja di bank kami.
             </p>
             <div class="flex flex-wrap gap-2 mt-3">
-              <button data-tts="你们好，我姓李，叫李好，在银行工作。很高兴认识你们。我来介绍一下：这位是李女士，是我们银行的经理。那位是王先生，也在我们银行工作。" class="px-3 py-1.5 rounded-lg bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-600 text-xs font-medium hover:border-gold-500">▶ Dengar Teks Lengkap</button>
+              <button data-tts="你们好，我姓李，叫李好，在银行工作。很高兴认识你们。我来介绍一下：这位是李女士，是我们银行的经理。那位是王先生，也在我们银行工作。" data-audio="P4-06" class="px-3 py-1.5 rounded-lg bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-600 text-xs font-medium hover:border-gold-500">▶ Dengar Teks Lengkap</button>
               <button data-eval="你们好我姓李叫李好在银行工作很高兴认识你们我来介绍一下这位是李女士是我们银行的经理那位是王先生也在我们银行工作" data-py="Evaluasi Membaca Teks Pendek Hal. 012" class="px-3 py-1.5 rounded-lg bg-navy-800 text-white text-xs font-medium hover:bg-navy-700">🎤 Tes Lafal & Skor</button>
             </div>
           </div>
@@ -794,7 +914,7 @@ const SESSIONS = [
             "Hal. 016 Latihan 3–5",
             "Simulasi: Menyambut Tamu Rapat & Memperkenalkan Kolega",
             "Perhatikan gambar situasi penyambutan bisnis di bawah. Perankan tuan rumah yang memperkenalkan diri sendiri (marga, nama lengkap, tempat kerja), lalu memperkenalkan <strong>Manajer Wang Jin (王进经理)</strong> kepada tim Anda.",
-            ["大家好！我姓李，叫李好，在银行工作。", "我来介绍一下：这位是王进先生，是经理。", "欢迎您来我们公司！", "很高兴认识您！"],
+            [{ zh: "大家好！我姓李，叫李好，在银行工作。", audioId: "P4-07" }, { zh: "我来介绍一下：这位是王进先生，是经理。", audioId: "P4-08" }, { zh: "欢迎您来我们公司！", audioId: "P2-11" }, { zh: "很高兴认识您！", audioId: "P2-13" }],
             "s4_scene"
           )}
         `
@@ -863,7 +983,7 @@ function renderWordList(words) {
             <div class="text-[11px] text-amber-800 dark:text-amber-300/90 mt-1 leading-snug">💡 ${esc(w.tip)}</div>
           </div>
           <div class="flex flex-col sm:flex-row gap-1.5 shrink-0">
-            <button data-tts="${esc(w.zh)}" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-600 hover:border-gold-500 text-xs font-medium text-slate-700 dark:text-slate-200" title="Dengar">
+            <button data-tts="${esc(w.zh)}" ${w.audioId ? `data-audio="${esc(w.audioId)}"` : ""} class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-600 hover:border-gold-500 text-xs font-medium text-slate-700 dark:text-slate-200" title="Dengar">
               ▶
             </button>
             <button data-eval="${esc(w.zh)}" data-py="${esc(w.py)}" class="px-2.5 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 text-white text-xs font-medium" title="Tes Pelafalan">
@@ -903,7 +1023,7 @@ function renderDialogueBlock(id, title, pageTag, lines) {
 
       <div class="divide-y divide-slate-100 dark:divide-slate-800">
         ${lines.map((ln, idx) => `
-          <div id="rp-line-${id}-${idx}" class="p-3.5 sm:px-4 flex items-start sm:items-center justify-between gap-3 transition-colors">
+          <div id="rp-line-${id}-${idx}" ${ln.audioId ? `data-line-audio="${esc(ln.audioId)}"` : ""} class="p-3.5 sm:px-4 flex items-start sm:items-center justify-between gap-3 transition-colors">
             <div class="flex items-start gap-2.5 min-w-0">
               <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 ${ln.role === 'A' ? 'bg-navy-900 text-white' : 'bg-gold-500 text-white'}">
                 ${ln.role}
@@ -916,7 +1036,7 @@ function renderDialogueBlock(id, title, pageTag, lines) {
               </div>
             </div>
             <div class="flex gap-1.5 shrink-0">
-              <button data-tts="${esc(ln.zh)}" class="px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-navy-800 hover:bg-slate-100 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200" title="Dengar kalimat ini">▶</button>
+              <button data-tts="${esc(ln.zh)}" ${ln.audioId ? `data-audio="${esc(ln.audioId)}"` : ""} class="px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-navy-800 hover:bg-slate-100 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200" title="Dengar kalimat ini">▶</button>
               <button data-eval="${esc(ln.zh)}" data-py="${esc(ln.py)}" class="px-2.5 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 text-white text-xs font-medium" title="Tes pelafalan kalimat ini">🎤</button>
             </div>
           </div>
@@ -1002,15 +1122,19 @@ function renderScenarioTask(pageTag, title, descHtml, keyPhrases, noteKey) {
           <div>
             <div class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">💬 Frasa Kunci Rekomendasi (Dengar & Uji Lafal):</div>
             <div class="space-y-1.5">
-              ${keyPhrases.map(p => `
-                <div class="px-3 py-2 rounded-lg bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
-                  <span class="font-serif font-bold text-sm text-navy-900 dark:text-white">${esc(p)}</span>
-                  <div class="flex gap-1 shrink-0">
-                    <button data-tts="${esc(p)}" class="px-2 py-1 rounded bg-slate-100 dark:bg-navy-800 hover:bg-slate-200 text-xs">▶</button>
-                    <button data-eval="${esc(p)}" data-py="Latihan Kalimat Situasi" class="px-2 py-1 rounded bg-navy-800 text-white text-xs">🎤 Tes</button>
+              ${keyPhrases.map(item => {
+                const p = typeof item === "string" ? item : item.zh;
+                const audioId = typeof item === "string" ? null : item.audioId;
+                return `
+                  <div class="px-3 py-2 rounded-lg bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
+                    <span class="font-serif font-bold text-sm text-navy-900 dark:text-white">${esc(p)}</span>
+                    <div class="flex gap-1 shrink-0">
+                      <button data-tts="${esc(p)}" ${audioId ? `data-audio="${esc(audioId)}"` : ""} class="px-2 py-1 rounded bg-slate-100 dark:bg-navy-800 hover:bg-slate-200 text-xs">▶</button>
+                      <button data-eval="${esc(p)}" data-py="Latihan Kalimat Situasi" class="px-2 py-1 rounded bg-navy-800 text-white text-xs">🎤 Tes</button>
+                    </div>
                   </div>
-                </div>
-              `).join("")}
+                `;
+              }).join("")}
             </div>
           </div>
         </div>
@@ -1181,42 +1305,42 @@ function renderOverviewPage() {
 // Halaman Panduan Pinyin (Menggunakan Penjelasan Bahasa Indonesia Autentik dari HTML Asli + Evaluasi Suara)
 function renderPinyinRefPage() {
   const tones = [
-    ["1", "mā 妈", "tinggi dan rata · high, level", "妈"],
-    ["2", "má 麻", "naik, seperti bertanya “Hah?” · rising", "麻"],
-    ["3", "mǎ 马", "rendah, lalu sedikit naik · low, dipping", "马"],
-    ["4", "mà 骂", "turun tegas · sharp falling", "骂"],
-    ["netral", "ma 吗", "ringan, pendek · light, short", "吗"]
+    ["1", "mā 妈", "tinggi dan rata · high, level", "👩🏻‍🍼妈", "PY-01", "tone_1"],
+    ["2", "má 麻", "naik, seperti bertanya “Hah?” · rising", "🀄 麻", "PY-02", "tone_2"],
+    ["3", "mǎ 马", "rendah, lalu sedikit naik · low, dipping", "🐎马", "PY-03", "tone_3"],
+    ["4", "mà 骂", "turun tegas · sharp falling", "🤬骂", "PY-04", "tone_4"],
+    ["netral", "ma 吗", "ringan, pendek · light, short", "❓吗", "PY-05", "tone_5"]
   ];
 
   const initials = [
-    ["b d g", "mirip p, t, k Indonesia (tanpa hembusan)", "爸 bà", "爸"],
-    ["p t k", "p, t, k dengan hembusan udara kuat", "朋 péng", "朋"],
-    ["m f n l", "seperti bahasa Indonesia", "们 men", "们"],
-    ["h", "lebih kasar dari h, dari belakang mulut", "好 hǎo", "好"],
-    ["j", "mirip c (cari), bibir melebar, ujung lidah di bawah", "进 jìn", "进"],
-    ["q", "seperti j pinyin + hembusan", "请 qǐng", "请"],
-    ["x", "antara s dan sy", "谢 xiè", "谢"],
-    ["z", "“ts” tanpa hembusan", "早 zǎo", "早"],
-    ["c", "“ts” + hembusan. BUKAN c Indonesia", "词 cí", "词"],
-    ["s", "seperti s", "四 sì", "四"],
-    ["zh", "mirip c, lidah ditarik ke belakang", "这 zhè", "这"],
-    ["ch", "lidah ditarik ke belakang dengan hembusan", "吃 chī", "吃"],
-    ["sh", "mirip sy, lidah ditarik ke belakang", "上 shàng", "上"],
-    ["r", "lidah ditarik ke belakang, TIDAK digetarkan", "认 rèn", "认"],
-    ["y w", "seperti y dan w", "我 wǒ", "我"]
+    ["b d g", "mirip p, t, k Indonesia (tanpa hembusan)", "🧔🏻‍♂️爸 bà", "爸", "PY-06", "init_bdg"],
+    ["p t k", "p, t, k dengan hembusan udara kuat", "🧑🏻‍🤝‍🧑🏼朋 péng", "朋", "PY-07", "init_ptk"],
+    ["m f n l", "seperti bahasa Indonesia", "👨‍👩‍👧‍👦们 men", "们", "PY-08", "init_mfnl"],
+    ["h", "lebih kasar dari h, dari belakang mulut", "👍🏻好 hǎo", "好", "PY-09", "init_h"],
+    ["j", "mirip c (cari), bibir melebar, ujung lidah di bawah", "➡️🚪进 jìn", "进", "PY-10", "init_j"],
+    ["q", "seperti j pinyin + hembusan", "💁🏻请 qǐng", "请", "PY-11", "init_q"],
+    ["x", "antara s dan sy", "🙏🏻谢 xiè", "谢", "PY-12", "init_x"],
+    ["z", "“ts” tanpa hembusan", "🌅早 zǎo", "早", "PY-13", "init_z"],
+    ["c", "“ts” + hembusan. BUKAN c Indonesia", "㊗️㊙️词 cí", "词", "PY-14", "init_c"],
+    ["s", "seperti s", "4️⃣四 sì", "四", "PY-15", "init_s"],
+    ["zh", "mirip c, lidah ditarik ke belakang", "📍这 zhè", "这", "PY-16", "init_zh"],
+    ["ch", "lidah ditarik ke belakang dengan hembusan", "🍴吃 chī", "吃", "PY-17", "init_ch"],
+    ["sh", "mirip sy, lidah ditarik ke belakang", "⬆️上 shàng", "上", "PY-18", "init_sh"],
+    ["r", "lidah ditarik ke belakang, TIDAK digetarkan", "🫱🏻‍🫲🏻认 rèn", "认", "PY-19", "init_r"],
+    ["y w", "seperti y dan w", "🙋🏻我 wǒ", "我", "PY-20", "init_yw"]
   ];
 
   const finals = [
-    ["a o i u", "a, o, i, u (bulatkan bibir untuk o, u)", "你 nǐ", "你"],
-    ["e", "mirip e pepet (emas), lebih ke belakang", "喝 hē", "喝"],
-    ["ü", "ucapkan i dengan bibir bulat · seperti u Prancis", "女 nǚ", "女"],
-    ["ai ei ao ou", "ai, ei, au, ou", "来 lái", "来"],
-    ["an en ang eng ong", "bedakan akhiran -n dan -ng", "很 hěn", "很"],
-    ["ia ie iao iu", "ia, ié, iau, iou", "小 xiǎo", "小"],
-    ["ian", "dibaca seperti “ien”", "先 xiān", "先"],
-    ["ua uo uai ui uan un", "ui = uei, un = uen", "坐 zuò", "坐"],
-    ["üe üan ün", "diawali bunyi ü", "学 xué", "学"],
-    ["-i setelah z c s zh ch sh r", "bukan bunyi “i”; lanjutkan bunyi konsonannya", "是 shì", "是"]
+    ["a o i u", "a, o, i, u (bulatkan bibir untuk o, u)", "🫵🏻你 nǐ", "你", "PY-21", "fin_aoiu"],
+    ["e", "mirip e pepet (emas), lebih ke belakang", "🧃喝 hē", "喝", "PY-22", "fin_e"],
+    ["ü", "ucapkan i dengan bibir bulat · seperti u Prancis", "🚺女 nǚ", "女", "PY-23", "fin_v"],
+    ["ai ei ao ou", "ai, ei, au, ou", "🚶🏻‍➡️来 lái", "来", "PY-24", "fin_aiei"],
+    ["an en ang eng ong", "bedakan akhiran -n dan -ng", "⏩很 hěn", "很", "PY-25", "fin_aneng"],
+    ["ia ie iao iu", "ia, ié, iau, iou", "🤏🏻小 xiǎo", "小", "PY-26", "fin_iaie"],
+    ["ian", "dibaca seperti “ien”", "1️⃣先 xiān", "先", "PY-27", "fin_ian"],
+    ["ua uo uai ui uan un", "ui = uei, un = uen", "🧑🏻‍🦼坐 zuò", "坐", "PY-28", "fin_uauo"],
+    ["üe üan ün", "diawali bunyi ü", "📚学 xué", "学", "PY-29", "fin_ve"],
+    ["-i setelah z c s zh ch sh r", "bukan bunyi “i”; lanjutkan bunyi konsonannya", "🙆🏻👍🏻是 shì", "是", "PY-30", "fin_special_i"]
   ];
 
   const spellingRules = [
@@ -1230,9 +1354,15 @@ function renderPinyinRefPage() {
   return `
     <div class="space-y-5">
       <section class="bg-white dark:bg-navy-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-2xs">
-        <h2 class="font-serif text-xl sm:text-2xl font-bold text-navy-900 dark:text-white mb-1">🔤 Panduan Pinyin: Cara Membaca dan Mengeja</h2>
-        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-          Satu suku kata = <strong>inisial + final + nada</strong>. Contoh: <code class="px-1.5 py-0.5 bg-slate-100 dark:bg-navy-800 rounded">h + ao + nada 3 = hǎo</code>. Tekan <strong>▶</strong> untuk mendengar dan <strong>🎤</strong> untuk menguji pelafalan Anda.
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-navy-900 dark:text-white">🔤 Panduan Pinyin: Cara Membaca dan Mengeja</h2>
+          <span id="savedAudioCounter" class="px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-xs font-bold">
+            🎙️ 0 Rekaman Tersimpan
+          </span>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          Satu suku kata = <strong>inisial + final + nada</strong>. Contoh: <code class="px-1.5 py-0.5 bg-slate-100 dark:bg-navy-800 rounded">h + ao + nada 3 = hǎo</code>.<br>
+          <strong>Cara berlatih bersama guru:</strong> Tekan <strong>▶ Contoh</strong> untuk menyimak bunyi standar → tekan <strong>● Rekam</strong> untuk merekam suara asli Anda → setelah guru menyatakan pelafalan Anda tepat, tekan <strong>💾 Simpan</strong> agar rekaman suara Anda tersimpan permanen di perangkat ini dan dapat diputar ulang kapan saja (<strong>▶ Suara Saya</strong>).
         </p>
       </section>
 
@@ -1246,18 +1376,17 @@ function renderPinyinRefPage() {
                 <th class="py-2 pr-3">Nada</th>
                 <th class="py-2 pr-3">Contoh</th>
                 <th class="py-2 pr-3">Cara Mengucapkan</th>
-                <th class="py-2 text-right">Latihan</th>
+                <th class="py-2 text-right">Contoh & Rekaman Saya</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
-              ${tones.map(([n, ex, how, ch]) => `
+              ${tones.map(([n, ex, how, ch, audioId, slotId]) => `
                 <tr>
                   <td class="py-2.5 pr-3 font-bold text-cinnabar-600 dark:text-rose-400">${n}</td>
-                  <td class="py-2.5 pr-3 font-serif font-bold text-base text-navy-900 dark:text-white">${ex}</td>
+                  <td class="py-2.5 pr-3 font-serif font-bold text-base text-navy-900 dark:text-white whitespace-nowrap">${ex}</td>
                   <td class="py-2.5 pr-3 text-slate-600 dark:text-slate-300 text-xs sm:text-sm">${how}</td>
-                  <td class="py-2.5 text-right whitespace-nowrap">
-                    <button data-tts="${ch}" class="px-2.5 py-1 rounded bg-slate-100 dark:bg-navy-800 border border-slate-300 dark:border-slate-600 text-xs mr-1">▶</button>
-                    <button data-eval="${ch}" data-py="${ex}" class="px-2.5 py-1 rounded bg-navy-800 text-white text-xs">🎤</button>
+                  <td class="py-2.5 text-right">
+                    <div class="inline-flex flex-wrap items-center justify-end gap-1.5" data-rec-slot="${slotId}" data-rec-char="${ch}" ${audioId ? `data-rec-audio="${audioId}"` : ""}></div>
                   </td>
                 </tr>
               `).join("")}
@@ -1279,18 +1408,17 @@ function renderPinyinRefPage() {
                 <th class="py-2 pr-3">Pinyin</th>
                 <th class="py-2 pr-3">Petunjuk (Bahasa Indonesia)</th>
                 <th class="py-2 pr-3">Contoh</th>
-                <th class="py-2 text-right">Latihan</th>
+                <th class="py-2 text-right">Contoh & Rekaman Saya</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
-              ${initials.map(([py, hint, ex, ch]) => `
+              ${initials.map(([py, hint, ex, ch, audioId, slotId]) => `
                 <tr>
                   <td class="py-2.5 pr-3 font-bold text-navy-800 dark:text-amber-300 whitespace-nowrap">${py}</td>
                   <td class="py-2.5 pr-3 text-slate-600 dark:text-slate-300 text-xs sm:text-sm">${hint}</td>
                   <td class="py-2.5 pr-3 font-serif font-bold text-navy-900 dark:text-white whitespace-nowrap">${ex}</td>
-                  <td class="py-2.5 text-right whitespace-nowrap">
-                    <button data-tts="${ch}" class="px-2.5 py-1 rounded bg-slate-100 dark:bg-navy-800 border border-slate-300 dark:border-slate-600 text-xs mr-1">▶</button>
-                    <button data-eval="${ch}" data-py="${ex}" class="px-2.5 py-1 rounded bg-navy-800 text-white text-xs">🎤</button>
+                  <td class="py-2.5 text-right">
+                    <div class="inline-flex flex-wrap items-center justify-end gap-1.5" data-rec-slot="${slotId}" data-rec-char="${ch}" ${audioId ? `data-rec-audio="${audioId}"` : ""}></div>
                   </td>
                 </tr>
               `).join("")}
@@ -1309,18 +1437,17 @@ function renderPinyinRefPage() {
                 <th class="py-2 pr-3">Pinyin</th>
                 <th class="py-2 pr-3">Petunjuk</th>
                 <th class="py-2 pr-3">Contoh</th>
-                <th class="py-2 text-right">Latihan</th>
+                <th class="py-2 text-right">Contoh & Rekaman Saya</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
-              ${finals.map(([py, hint, ex, ch]) => `
+              ${finals.map(([py, hint, ex, ch, audioId, slotId]) => `
                 <tr>
                   <td class="py-2.5 pr-3 font-bold text-navy-800 dark:text-amber-300 whitespace-nowrap">${py}</td>
                   <td class="py-2.5 pr-3 text-slate-600 dark:text-slate-300 text-xs sm:text-sm">${hint}</td>
                   <td class="py-2.5 pr-3 font-serif font-bold text-navy-900 dark:text-white whitespace-nowrap">${ex}</td>
-                  <td class="py-2.5 text-right whitespace-nowrap">
-                    <button data-tts="${ch}" class="px-2.5 py-1 rounded bg-slate-100 dark:bg-navy-800 border border-slate-300 dark:border-slate-600 text-xs mr-1">▶</button>
-                    <button data-eval="${ch}" data-py="${ex}" class="px-2.5 py-1 rounded bg-navy-800 text-white text-xs">🎤</button>
+                  <td class="py-2.5 text-right">
+                    <div class="inline-flex flex-wrap items-center justify-end gap-1.5" data-rec-slot="${slotId}" data-rec-char="${ch}" ${audioId ? `data-rec-audio="${audioId}"` : ""}></div>
                   </td>
                 </tr>
               `).join("")}
@@ -1546,7 +1673,10 @@ function renderApp() {
 
   const main = document.getElementById("appMain");
   if (currentTab === "overview") main.innerHTML = renderOverviewPage();
-  else if (currentTab === "pinyin") main.innerHTML = renderPinyinRefPage();
+  else if (currentTab === "pinyin") {
+    main.innerHTML = renderPinyinRefPage();
+    initPinyinRecorderSlots();
+  }
   else if (currentTab === "notes_qa") main.innerHTML = renderNotesAndQaPage();
   else {
     const ses = SESSIONS.find(x => x.id === currentTab) || SESSIONS[0];
@@ -1560,6 +1690,250 @@ function renderApp() {
   });
 }
 
+/* ============================================================================
+   4B. SISTEM REKAMAN SUARA ASLI & PENYIMPANAN PERMANEN (PANDUAN PINYIN)
+       - Mendukung MediaRecorder (audio/webm, audio/mp4)
+       - Penyimpanan ganda: IndexedDB (kapasitas besar) + localStorage fallback
+   ============================================================================ */
+
+const PINYIN_AUDIO_DB = "bct_pinyin_voice_db";
+const PINYIN_AUDIO_STORE = "recordings";
+const tempRecordings = {}; // Rekaman sementara sebelum klik Simpan: { [slotId]: dataUrl }
+let savedRecordingsCache = {}; // Rekaman permanen yang dimuat saat buka halaman: { [slotId]: dataUrl }
+let activeMediaRec = null;
+let activeRecSlotId = null;
+let activeAudioPlayer = null;
+
+function openVoiceDb() {
+  return new Promise((resolve, reject) => {
+    if (!window.indexedDB) return reject(new Error("No IndexedDB"));
+    const req = indexedDB.open(PINYIN_AUDIO_DB, 1);
+    req.onupgradeneeded = e => {
+      const db = e.target.result;
+      if (!db.objectStoreNames.contains(PINYIN_AUDIO_STORE)) {
+        db.createObjectStore(PINYIN_AUDIO_STORE);
+      }
+    };
+    req.onsuccess = e => resolve(e.target.result);
+    req.onerror = e => reject(e.target.error);
+  });
+}
+
+async function loadAllSavedPinyinAudios() {
+  const merged = {};
+  try {
+    const raw = JSON.parse(localStorage.getItem("bct_pinyin_audios_ls") || "{}");
+    Object.assign(merged, raw);
+  } catch {}
+  try {
+    const db = await openVoiceDb();
+    await new Promise((resolve) => {
+      const tx = db.transaction(PINYIN_AUDIO_STORE, "readonly");
+      const store = tx.objectStore(PINYIN_AUDIO_STORE);
+      const req = store.openCursor();
+      req.onsuccess = e => {
+        const cursor = e.target.result;
+        if (cursor) {
+          merged[cursor.key] = cursor.value;
+          cursor.continue();
+        } else {
+          resolve();
+        }
+      };
+      req.onerror = () => resolve();
+    });
+  } catch {}
+  savedRecordingsCache = merged;
+  return merged;
+}
+
+async function persistPinyinAudio(slotId, dataUrl) {
+  savedRecordingsCache[slotId] = dataUrl;
+  // Simpan ke IndexedDB
+  try {
+    const db = await openVoiceDb();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(PINYIN_AUDIO_STORE, "readwrite");
+      tx.objectStore(PINYIN_AUDIO_STORE).put(dataUrl, slotId);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject();
+    });
+  } catch {}
+  // Cadangkan juga ke localStorage selama kuota mencukupi
+  try {
+    const lsObj = JSON.parse(localStorage.getItem("bct_pinyin_audios_ls") || "{}");
+    lsObj[slotId] = dataUrl;
+    localStorage.setItem("bct_pinyin_audios_ls", JSON.stringify(lsObj));
+  } catch {}
+}
+
+async function removePinyinAudio(slotId) {
+  delete savedRecordingsCache[slotId];
+  delete tempRecordings[slotId];
+  try {
+    const db = await openVoiceDb();
+    await new Promise((resolve) => {
+      const tx = db.transaction(PINYIN_AUDIO_STORE, "readwrite");
+      tx.objectStore(PINYIN_AUDIO_STORE).delete(slotId);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => resolve();
+    });
+  } catch {}
+  try {
+    const lsObj = JSON.parse(localStorage.getItem("bct_pinyin_audios_ls") || "{}");
+    delete lsObj[slotId];
+    localStorage.setItem("bct_pinyin_audios_ls", JSON.stringify(lsObj));
+  } catch {}
+}
+
+function updateSavedAudioCounter() {
+  const counterEl = document.getElementById("savedAudioCounter");
+  if (!counterEl) return;
+  const count = Object.keys(savedRecordingsCache).length;
+  counterEl.textContent = `🎙️ ${count} Rekaman Tersimpan`;
+}
+
+function renderSingleRecorderSlot(slotEl) {
+  const slotId = slotEl.dataset.recSlot;
+  const ch = slotEl.dataset.recChar;
+  const audioId = slotEl.dataset.recAudio;
+  const isRecordingThis = activeRecSlotId === slotId;
+  const tempUrl = tempRecordings[slotId];
+  const savedUrl = savedRecordingsCache[slotId];
+  const playableUrl = tempUrl || savedUrl;
+
+  let html = `
+    <button type="button" data-tts="${esc(ch)}" ${audioId ? `data-audio="${esc(audioId)}"` : ""} class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-navy-800 hover:bg-slate-200 border border-slate-300 dark:border-slate-600 text-xs font-medium text-slate-700 dark:text-slate-200" title="Dengar suara standar">
+      ▶ Contoh
+    </button>
+  `;
+
+  if (isRecordingThis) {
+    html += `
+      <button type="button" data-rec-stop="${esc(slotId)}" class="px-2.5 py-1.5 rounded-lg recording-pulse text-xs font-bold">
+        ■ Stop
+      </button>
+    `;
+  } else {
+    html += `
+      <button type="button" data-rec-start="${esc(slotId)}" class="px-2.5 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 text-white text-xs font-medium" title="Rekam pelafalan Anda">
+        ● Rekam
+      </button>
+    `;
+  }
+
+  if (playableUrl && !isRecordingThis) {
+    html += `
+      <button type="button" data-rec-play="${esc(slotId)}" class="px-2.5 py-1.5 rounded-lg bg-amber-50 dark:bg-gold-900/40 hover:bg-amber-100 border border-amber-300 dark:border-gold-600 text-gold-800 dark:text-amber-200 text-xs font-semibold" title="Putar ulang rekaman suara Anda">
+        ▶ Suara Saya
+      </button>
+    `;
+
+    if (tempUrl) {
+      html += `
+        <button type="button" data-rec-save="${esc(slotId)}" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-2xs" title="Simpan permanen setelah disetujui guru">
+          💾 Simpan
+        </button>
+      `;
+    } else if (savedUrl) {
+      html += `
+        <span class="px-2 py-1 rounded-md bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-[11px] font-bold">
+          ✅ Tersimpan
+        </span>
+      `;
+    }
+
+    html += `
+      <button type="button" data-rec-del="${esc(slotId)}" class="px-2 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/60 hover:bg-rose-100 text-cinnabar-600 dark:text-rose-300 text-xs" title="Hapus rekaman">
+        🗑️
+      </button>
+    `;
+  }
+
+  slotEl.innerHTML = html;
+}
+
+async function initPinyinRecorderSlots() {
+  await loadAllSavedPinyinAudios();
+  updateSavedAudioCounter();
+  document.querySelectorAll("[data-rec-slot]").forEach(renderSingleRecorderSlot);
+}
+
+async function startPinyinVoiceRecording(slotId) {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
+    showToast("⚠️ Browser Anda tidak mendukung perekaman audio (MediaRecorder). Gunakan Chrome / Edge / Safari terbaru.");
+    return;
+  }
+
+  // Hentikan rekaman lain yang sedang berjalan
+  if (activeMediaRec && activeMediaRec.state !== "inactive") {
+    try { activeMediaRec.stop(); } catch {}
+  }
+  stopTeacherAudio();
+  window.speechSynthesis.cancel();
+
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const mimeCandidates = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg"];
+    const supportedMime = mimeCandidates.find(m => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || "";
+    const recorder = supportedMime ? new MediaRecorder(stream, { mimeType: supportedMime }) : new MediaRecorder(stream);
+
+    const chunks = [];
+    activeMediaRec = recorder;
+    activeRecSlotId = slotId;
+
+    const slotEl = document.querySelector(`[data-rec-slot="${slotId}"]`);
+    if (slotEl) renderSingleRecorderSlot(slotEl);
+    showToast("🎙️ Merekam suara Anda… Ucapkan dengan jelas lalu tekan ■ Stop.");
+
+    recorder.ondataavailable = ev => {
+      if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+    };
+
+    recorder.onstop = () => {
+      stream.getTracks().forEach(t => t.stop());
+      activeMediaRec = null;
+      activeRecSlotId = null;
+
+      const blob = new Blob(chunks, { type: recorder.mimeType || "audio/webm" });
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        tempRecordings[slotId] = reader.result;
+        const targetSlot = document.querySelector(`[data-rec-slot="${slotId}"]`);
+        if (targetSlot) renderSingleRecorderSlot(targetSlot);
+        showToast("✅ Rekaman selesai! Tekan '▶ Suara Saya' untuk mendengar, atau '💾 Simpan' jika guru menyatakan sudah tepat.");
+      };
+      reader.readAsDataURL(blob);
+    };
+
+    recorder.start();
+  } catch {
+    activeMediaRec = null;
+    activeRecSlotId = null;
+    showToast("⚠️ Izin mikrofon ditolak atau mikrofon tidak ditemukan. Aktifkan izin mikrofon di browser Anda.");
+  }
+}
+
+function stopPinyinVoiceRecording() {
+  if (activeMediaRec && activeMediaRec.state !== "inactive") {
+    try { activeMediaRec.stop(); } catch {}
+  }
+}
+
+function playPinyinVoiceRecording(slotId) {
+  const src = tempRecordings[slotId] || savedRecordingsCache[slotId];
+  if (!src) {
+    showToast("Belum ada rekaman suara untuk diputar.");
+    return;
+  }
+  stopTeacherAudio();
+  window.speechSynthesis.cancel();
+  const audio = new Audio(src);
+  activeAudioPlayer = audio;
+  audio.onended = () => { if (activeAudioPlayer === audio) activeAudioPlayer = null; };
+  audio.play().catch(() => showToast("⚠️ Gagal memutar audio rekaman."));
+}
+
 function showToast(msg) {
   const el = document.getElementById("toastBanner");
   el.textContent = msg;
@@ -1568,8 +1942,22 @@ function showToast(msg) {
   el._timer = setTimeout(() => el.classList.add("hidden"), 3400);
 }
 
-// TTS Suara Mandarin
-function speakChinese(text, onEndCallback) {
+// Pemutar Audio Guru (MP3) dengan Cadangan Otomatis TTS
+let currentTeacherAudio = null;
+
+function stopTeacherAudio() {
+  if (currentTeacherAudio) {
+    try {
+      currentTeacherAudio.pause();
+      currentTeacherAudio.currentTime = 0;
+      currentTeacherAudio.onended = null;
+      currentTeacherAudio.onerror = null;
+    } catch {}
+    currentTeacherAudio = null;
+  }
+}
+
+function speakTtsFallback(text, onEndCallback) {
   if (!("speechSynthesis" in window)) {
     showToast("Perangkat ini tidak mendukung pemutaran suara otomatis.");
     if (onEndCallback) onEndCallback();
@@ -1584,6 +1972,43 @@ function speakChinese(text, onEndCallback) {
     utter.onerror = onEndCallback;
   }
   window.speechSynthesis.speak(utter);
+}
+
+function speakChinese(text, onEndCallback, audioId) {
+  stopTeacherAudio();
+  if (activeAudioPlayer) {
+    try { activeAudioPlayer.pause(); } catch {}
+    activeAudioPlayer = null;
+  }
+
+  const url = audioId ? TEACHER_AUDIO_MAP[audioId] : null;
+  if (url) {
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    const audio = new Audio(url);
+    currentTeacherAudio = audio;
+    let handled = false;
+
+    const finishOnce = () => {
+      if (handled) return;
+      handled = true;
+      if (currentTeacherAudio === audio) currentTeacherAudio = null;
+      if (onEndCallback) onEndCallback();
+    };
+
+    audio.onended = finishOnce;
+    audio.onerror = () => {
+      if (currentTeacherAudio === audio) currentTeacherAudio = null;
+      speakTtsFallback(text, onEndCallback);
+    };
+
+    audio.play().catch(() => {
+      if (currentTeacherAudio === audio) currentTeacherAudio = null;
+      speakTtsFallback(text, onEndCallback);
+    });
+    return;
+  }
+
+  speakTtsFallback(text, onEndCallback);
 }
 
 // Speech Recognition & Penilaian Pelafalan (Feedback Bahasa Indonesia)
@@ -1661,22 +2086,44 @@ function runSpeechEval(targetZh, pyHint, btnEl) {
     showToast("Browser Anda belum mendukung Web Speech API. Silakan gunakan Google Chrome atau Microsoft Edge.");
     return;
   }
+
+  // Hentikan sesi pengenalan suara atau roleplay sebelumnya agar tidak bentrok
+  if (window._activeEvalRec) {
+    try { window._activeEvalRec.abort(); } catch {}
+    window._activeEvalRec = null;
+  }
+  stopRoleplay();
+  stopTeacherAudio();
+  window.speechSynthesis.cancel();
+
   const rec = new SpeechRec();
   rec.lang = "zh-CN";
-  rec.interimResults = false;
+  rec.interimResults = true;
+  rec.continuous = false;
   rec.maxAlternatives = 1;
+  window._activeEvalRec = rec;
 
-  if (btnEl) btnEl.classList.add("recording-pulse");
-  showToast(`🎙️ Silakan ucapkan: 「${targetZh}」…`);
+  let latestTranscript = "";
+  let latestConfidence = 0.88;
+  let gotResult = false;
+  let gotError = false;
+  let isCancelled = false;
+  let finishTimer = null;
+  let safetyTimer = null;
 
-  rec.onresult = e => {
-    const res = e.results[0][0];
-    const heard = res.transcript;
-    const conf = res.confidence;
+  const modal = document.getElementById("speechModal");
+  const body = document.getElementById("speechModalBody");
+  const closeBtn = document.getElementById("closeSpeechModal");
+
+  const cleanup = () => {
+    clearTimeout(finishTimer);
+    clearTimeout(safetyTimer);
+    if (btnEl) btnEl.classList.remove("recording-pulse");
+    if (window._activeEvalRec === rec) window._activeEvalRec = null;
+  };
+
+  const showResultModal = (heard, conf) => {
     const evalRes = scorePronunciation(targetZh, heard, conf);
-
-    const modal = document.getElementById("speechModal");
-    const body = document.getElementById("speechModalBody");
     body.innerHTML = `
       <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700">
         <div>
@@ -1708,29 +2155,184 @@ function runSpeechEval(targetZh, pyHint, btnEl) {
       </div>
     `;
     modal.classList.remove("hidden");
-    document.getElementById("retryEvalBtn").onclick = () => {
-      modal.classList.add("hidden");
-      runSpeechEval(targetZh, pyHint, btnEl);
-    };
+    const retryBtn = document.getElementById("retryEvalBtn");
+    if (retryBtn) {
+      retryBtn.onclick = () => runSpeechEval(targetZh, pyHint, btnEl);
+    }
+  };
+
+  const showNoVoiceModal = (customTitle, customDesc) => {
+    const desc = customDesc || "Suara tidak tertangkap. Pastikan mikrofon aktif dan berbicara lebih dekat, lalu coba lagi.";
+    showToast(`⚠️ ${desc}`);
+    body.innerHTML = `
+      <div class="p-4 rounded-xl bg-amber-50 dark:bg-gold-900/30 border border-amber-200 dark:border-gold-700 space-y-2">
+        <div class="font-bold text-sm text-amber-950 dark:text-amber-200">⚠️ ${esc(customTitle || "Suara Tidak Tertangkap")}</div>
+        <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">${esc(desc)}</p>
+        <div class="text-xs text-slate-500 dark:text-slate-400 pt-1">
+          Target ucapan: <strong class="font-serif text-sm text-navy-900 dark:text-white">「${esc(targetZh)}」</strong> <span class="text-navy-700 dark:text-amber-300">(${esc(pyHint || "")})</span>
+        </div>
+      </div>
+      <div class="flex gap-2 pt-1">
+        <button data-tts="${esc(targetZh)}" class="flex-1 py-2 rounded-xl bg-slate-100 dark:bg-navy-800 hover:bg-slate-200 text-navy-900 dark:text-white text-xs font-semibold">▶ Dengar Contoh</button>
+        <button id="retryNoVoiceBtn" class="flex-1 py-2 rounded-xl bg-cinnabar-600 hover:bg-red-700 text-white text-xs font-semibold">🎤 Coba Lagi</button>
+      </div>
+    `;
+    modal.classList.remove("hidden");
+    const retryBtn = document.getElementById("retryNoVoiceBtn");
+    if (retryBtn) {
+      retryBtn.onclick = () => runSpeechEval(targetZh, pyHint, btnEl);
+    }
+  };
+
+  // Segera tampilkan panel mendengarkan secara real-time saat tombol diklik
+  body.innerHTML = `
+    <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700">
+      <div>
+        <div class="text-[11px] font-bold uppercase tracking-wider text-cinnabar-600 dark:text-rose-400">🎙️ Mendengarkan…</div>
+        <div class="font-serif text-xl font-bold text-navy-900 dark:text-white mt-0.5">${esc(targetZh)}</div>
+        <div class="text-xs text-navy-700 dark:text-amber-300">${esc(pyHint || "")}</div>
+      </div>
+      <div class="w-11 h-11 rounded-full flex items-center justify-center text-lg recording-pulse shrink-0">🎤</div>
+    </div>
+
+    <div class="p-3.5 rounded-xl bg-white dark:bg-navy-950 border border-dashed border-slate-300 dark:border-slate-700 min-h-[62px] flex flex-col justify-center">
+      <div class="text-[11px] text-slate-400 mb-1">Tangkapan suara langsung (Real-time):</div>
+      <div id="liveStreamText" class="font-serif text-base font-bold text-navy-800 dark:text-amber-300">
+        Silakan ucapkan sekarang…
+      </div>
+    </div>
+
+    <div class="flex gap-2 pt-1">
+      <button id="cancelLiveEvalBtn" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-navy-800 hover:bg-slate-200 text-slate-700 dark:text-slate-200 text-xs font-semibold">
+        Batal
+      </button>
+      <button id="doneLiveEvalBtn" class="flex-1 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold">
+        ⏹ Selesai & Nilai Sekarang
+      </button>
+    </div>
+  `;
+  modal.classList.remove("hidden");
+
+  if (btnEl) btnEl.classList.add("recording-pulse");
+  showToast(`🎙️ Mendengarkan… Ucapkan: 「${targetZh}」`);
+
+  const cancelAll = () => {
+    isCancelled = true;
+    cleanup();
+    try { rec.abort(); } catch {}
+    modal.classList.add("hidden");
+  };
+
+  document.getElementById("cancelLiveEvalBtn").onclick = cancelAll;
+  closeBtn.onclick = cancelAll;
+
+  document.getElementById("doneLiveEvalBtn").onclick = () => {
+    cleanup();
+    if (latestTranscript.trim()) {
+      gotResult = true;
+      try { rec.stop(); } catch {}
+      showResultModal(latestTranscript.trim(), latestConfidence);
+    } else {
+      isCancelled = true;
+      try { rec.abort(); } catch {}
+      showNoVoiceModal("Suara Tidak Tertangkap");
+    }
+  };
+
+  // Mekanisme timeout pintar 8 detik agar tidak pernah macet diam
+  safetyTimer = setTimeout(() => {
+    if (gotResult || gotError || isCancelled) return;
+    cleanup();
+    if (latestTranscript.trim()) {
+      gotResult = true;
+      try { rec.stop(); } catch {}
+      showResultModal(latestTranscript.trim(), latestConfidence);
+    } else {
+      gotError = true;
+      try { rec.abort(); } catch {}
+      showNoVoiceModal("Waktu Habis · Suara Tidak Tertangkap");
+    }
+  }, 8000);
+
+  rec.onresult = e => {
+    if (isCancelled) return;
+    let transcript = "";
+    let hasFinal = false;
+    for (let i = 0; i < e.results.length; i++) {
+      transcript += e.results[i][0].transcript;
+      if (e.results[i].isFinal) {
+        hasFinal = true;
+        if (typeof e.results[i][0].confidence === "number" && e.results[i][0].confidence > 0) {
+          latestConfidence = e.results[i][0].confidence;
+        }
+      }
+    }
+
+    latestTranscript = transcript.trim();
+    const liveEl = document.getElementById("liveStreamText");
+    if (liveEl && latestTranscript) {
+      liveEl.textContent = `「${latestTranscript}」`;
+    }
+
+    // Begitu isFinal diterima (atau target sudah terbaca utuh), segera stop & tampilkan skor instan
+    const cleanT = cleanZh(targetZh);
+    const cleanL = cleanZh(latestTranscript);
+    const exactMatch = cleanT.length > 0 && (cleanL === cleanT || cleanL.includes(cleanT));
+
+    if (hasFinal || exactMatch) {
+      clearTimeout(finishTimer);
+      finishTimer = setTimeout(() => {
+        if (gotResult || isCancelled) return;
+        gotResult = true;
+        cleanup();
+        try { rec.stop(); } catch {}
+        showResultModal(latestTranscript, latestConfidence);
+      }, hasFinal ? 80 : 220);
+    }
   };
 
   rec.onerror = err => {
-    showToast("Suara tidak terdeteksi (" + err.error + "). Pastikan izin mikrofon aktif lalu coba lagi.");
-  };
-  rec.onend = () => {
-    if (btnEl) btnEl.classList.remove("recording-pulse");
+    if (isCancelled || gotResult) return;
+    gotError = true;
+    cleanup();
+    const code = err && err.error ? err.error : "unknown";
+    if (code === "not-allowed") {
+      showNoVoiceModal("Izin Mikrofon Diblokir", "Browser memblokir akses mikrofon. Klik ikon gembok di bilah alamat browser, pilih Izinkan Mikrofon, lalu coba lagi.");
+    } else if (code === "audio-capture") {
+      showNoVoiceModal("Mikrofon Tidak Ditemukan", "Tidak ada mikrofon aktif yang terdeteksi pada perangkat Anda.");
+    } else {
+      showNoVoiceModal("Suara Tidak Tertangkap");
+    }
   };
 
-  try { rec.start(); } catch { if (btnEl) btnEl.classList.remove("recording-pulse"); }
+  rec.onend = () => {
+    cleanup();
+    if (isCancelled || gotResult || gotError) return;
+    if (latestTranscript.trim()) {
+      gotResult = true;
+      showResultModal(latestTranscript.trim(), latestConfidence);
+    } else {
+      showNoVoiceModal("Suara Tidak Tertangkap");
+    }
+  };
+
+  try {
+    rec.start();
+  } catch {
+    cleanup();
+    showNoVoiceModal("Mikrofon Sedang Sibuk", "Tunggu sejenak lalu tekan Coba Lagi.");
+  }
 }
 
-// Latihan Berpasangan (Roleplay A / B)
+// Latihan Berpasangan (Roleplay A / B) — Streaming Cepat & Timeout 8 Detik
 let activeRoleplay = null;
 
 function stopRoleplay() {
   if (!activeRoleplay) return;
-  const { id, rec } = activeRoleplay;
+  const { id, rec, turnTimer } = activeRoleplay;
+  clearTimeout(turnTimer);
   if (rec) { try { rec.abort(); } catch {} }
+  stopTeacherAudio();
   window.speechSynthesis.cancel();
   const bar = document.getElementById("rp-bar-" + id);
   if (bar) bar.classList.add("hidden");
@@ -1742,6 +2344,11 @@ function stopRoleplay() {
 
 function startRoleplay(dialogId, myRole) {
   stopRoleplay();
+  if (window._activeEvalRec) {
+    try { window._activeEvalRec.abort(); } catch {}
+    window._activeEvalRec = null;
+  }
+
   const block = document.querySelector(`[data-dialog-id="${dialogId}"]`);
   if (!block) return;
 
@@ -1749,17 +2356,19 @@ function startRoleplay(dialogId, myRole) {
   const lines = lineEls.map(el => {
     const role = el.querySelector("span").textContent.trim();
     const zh = el.querySelector(".font-serif").textContent.trim();
-    return { el, role, zh };
+    const audioId = el.dataset.lineAudio || null;
+    return { el, role, zh, audioId };
   });
 
   const bar = document.getElementById("rp-bar-" + dialogId);
   const statusEl = document.getElementById("rp-status-" + dialogId);
   bar.classList.remove("hidden");
 
-  activeRoleplay = { id: dialogId, myRole, step: 0, lines, rec: null };
+  activeRoleplay = { id: dialogId, myRole, step: 0, lines, rec: null, turnTimer: null };
 
   function nextTurn() {
     if (!activeRoleplay || activeRoleplay.id !== dialogId) return;
+    clearTimeout(activeRoleplay.turnTimer);
     const { step, lines, myRole } = activeRoleplay;
     lines.forEach(l => l.el.classList.remove("bg-amber-50", "dark:bg-gold-900/30"));
 
@@ -1776,12 +2385,12 @@ function startRoleplay(dialogId, myRole) {
       speakChinese(cur.zh, () => {
         if (!activeRoleplay || activeRoleplay.id !== dialogId) return;
         activeRoleplay.step++;
-        setTimeout(nextTurn, 450);
-      });
+        activeRoleplay.turnTimer = setTimeout(nextTurn, 350);
+      }, cur.audioId);
     } else {
       if (!SpeechRec) {
         statusEl.innerHTML = `🗣️ Giliran Anda (Peran ${myRole}): <strong class="font-serif">「${esc(cur.zh)}」</strong> (Otomatis lanjut dalam 3 detik…)`;
-        setTimeout(() => {
+        activeRoleplay.turnTimer = setTimeout(() => {
           if (!activeRoleplay || activeRoleplay.id !== dialogId) return;
           cur.el.classList.add("bg-emerald-50/70");
           activeRoleplay.step++;
@@ -1790,27 +2399,97 @@ function startRoleplay(dialogId, myRole) {
         return;
       }
 
-      statusEl.innerHTML = `🎤 <strong>Giliran Anda (Peran ${myRole}), ucapkan:</strong> <span class="font-serif text-cinnabar-600 dark:text-rose-400 font-bold">「${esc(cur.zh)}」</span>`;
+      statusEl.innerHTML = `
+        <span>🎙️ <strong>Mendengarkan Peran ${myRole}:</strong> <span class="font-serif text-cinnabar-600 dark:text-rose-400 font-bold">「${esc(cur.zh)}」</span> <span id="rp-live-interim-${dialogId}" class="text-xs text-slate-500 ml-1"></span></span>
+        <button data-rp-skip="${dialogId}" class="ml-2 px-2 py-0.5 rounded bg-white dark:bg-navy-900 border border-amber-300 text-xs font-semibold">Lewati →</button>
+      `;
+
       const rec = new SpeechRec();
       rec.lang = "zh-CN";
-      rec.interimResults = false;
+      rec.interimResults = true;
+      rec.continuous = false;
       activeRoleplay.rec = rec;
 
-      rec.onresult = e => {
-        const heard = e.results[0][0].transcript;
-        const sc = scorePronunciation(cur.zh, heard, e.results[0][0].confidence);
+      let finished = false;
+      let errored = false;
+      let interimHeard = "";
+      let interimConf = 0.88;
+      let fastTimer = null;
+
+      const completeTurn = (heard, conf) => {
+        if (finished || !activeRoleplay || activeRoleplay.id !== dialogId) return;
+        finished = true;
+        clearTimeout(fastTimer);
+        clearTimeout(activeRoleplay.turnTimer);
+        try { rec.stop(); } catch {}
+        const sc = scorePronunciation(cur.zh, heard, conf);
         cur.el.classList.add("bg-emerald-50/70");
         statusEl.innerHTML = `✅ Terdeteksi 「${esc(heard)}」 · Skor <strong>${sc.score}</strong>, lanjut ke baris berikutnya…`;
         activeRoleplay.step++;
-        setTimeout(nextTurn, 950);
+        activeRoleplay.turnTimer = setTimeout(nextTurn, 600);
       };
+
+      // Timeout 8 detik per giliran dialog
+      activeRoleplay.turnTimer = setTimeout(() => {
+        if (finished || !activeRoleplay || activeRoleplay.id !== dialogId) return;
+        if (interimHeard.trim()) {
+          completeTurn(interimHeard.trim(), interimConf);
+        } else {
+          errored = true;
+          try { rec.abort(); } catch {}
+          statusEl.innerHTML = `⚠️ Suara tidak tertangkap. Pastikan mikrofon aktif dan berbicara lebih dekat. <button data-rp-retry="${dialogId}" class="underline font-bold text-cinnabar-600 ml-1">🎤 Coba Lagi</button> · <button data-rp-skip="${dialogId}" class="underline font-bold ml-1">Lewati</button>`;
+        }
+      }, 8000);
+
+      rec.onresult = e => {
+        if (finished || !activeRoleplay || activeRoleplay.id !== dialogId) return;
+        let combined = "";
+        let isFinalAny = false;
+        for (let i = 0; i < e.results.length; i++) {
+          combined += e.results[i][0].transcript;
+          if (e.results[i].isFinal) {
+            isFinalAny = true;
+            if (typeof e.results[i][0].confidence === "number" && e.results[i][0].confidence > 0) {
+              interimConf = e.results[i][0].confidence;
+            }
+          }
+        }
+        interimHeard = combined.trim();
+        const interimEl = document.getElementById("rp-live-interim-" + dialogId);
+        if (interimEl && interimHeard) interimEl.textContent = `→ 「${interimHeard}」`;
+
+        const cleanT = cleanZh(cur.zh);
+        const cleanL = cleanZh(interimHeard);
+        const isMatched = cleanT.length > 0 && (cleanL === cleanT || cleanL.includes(cleanT));
+
+        if (isFinalAny || isMatched) {
+          clearTimeout(fastTimer);
+          fastTimer = setTimeout(() => completeTurn(interimHeard, interimConf), isFinalAny ? 80 : 220);
+        }
+      };
+
       rec.onerror = () => {
-        statusEl.innerHTML = `⚠️ Suara belum jelas. Ucapkan lagi atau klik <button data-rp-skip="${dialogId}" class="underline font-bold ml-1">Lewati baris ini</button>`;
+        if (finished || !activeRoleplay || activeRoleplay.id !== dialogId) return;
+        errored = true;
+        clearTimeout(activeRoleplay.turnTimer);
+        statusEl.innerHTML = `⚠️ Suara tidak tertangkap. Pastikan mikrofon aktif dan berbicara lebih dekat. <button data-rp-retry="${dialogId}" class="underline font-bold text-cinnabar-600 ml-1">🎤 Coba Lagi</button> · <button data-rp-skip="${dialogId}" class="underline font-bold ml-1">Lewati</button>`;
       };
+
+      rec.onend = () => {
+        if (finished || errored || !activeRoleplay || activeRoleplay.id !== dialogId) return;
+        clearTimeout(activeRoleplay.turnTimer);
+        if (interimHeard.trim()) {
+          completeTurn(interimHeard.trim(), interimConf);
+        } else {
+          statusEl.innerHTML = `⚠️ Suara tidak tertangkap. Pastikan mikrofon aktif dan berbicara lebih dekat. <button data-rp-retry="${dialogId}" class="underline font-bold text-cinnabar-600 ml-1">🎤 Coba Lagi</button> · <button data-rp-skip="${dialogId}" class="underline font-bold ml-1">Lewati</button>`;
+        }
+      };
+
       try { rec.start(); } catch {}
     }
   }
 
+  activeRoleplay._resumeTurn = nextTurn;
   nextTurn();
 }
 
@@ -1955,17 +2634,63 @@ document.addEventListener("click", e => {
   }
 
   // TTS & Evaluasi Pelafalan
-  if (btn.dataset.tts) { speakChinese(btn.dataset.tts); return; }
+  if (btn.dataset.tts) { speakChinese(btn.dataset.tts, null, btn.dataset.audio || null); return; }
   if (btn.dataset.eval) { runSpeechEval(btn.dataset.eval, btn.dataset.py, btn); return; }
+
+  // Kontrol Rekaman Asli di Panduan Pinyin (Rekam, Stop, Putar Suara Saya, Simpan Permanen, Hapus)
+  if (btn.dataset.recStart) {
+    startPinyinVoiceRecording(btn.dataset.recStart);
+    return;
+  }
+  if (btn.dataset.recStop) {
+    stopPinyinVoiceRecording();
+    return;
+  }
+  if (btn.dataset.recPlay) {
+    playPinyinVoiceRecording(btn.dataset.recPlay);
+    return;
+  }
+  if (btn.dataset.recSave) {
+    const slotId = btn.dataset.recSave;
+    const dataUrl = tempRecordings[slotId];
+    if (dataUrl) {
+      persistPinyinAudio(slotId, dataUrl).then(() => {
+        delete tempRecordings[slotId];
+        updateSavedAudioCounter();
+        const slotEl = document.querySelector(`[data-rec-slot="${slotId}"]`);
+        if (slotEl) renderSingleRecorderSlot(slotEl);
+        showToast("💾 Rekaman pelafalan Anda telah disimpan permanen di perangkat ini!");
+      });
+    }
+    return;
+  }
+  if (btn.dataset.recDel) {
+    const slotId = btn.dataset.recDel;
+    removePinyinAudio(slotId).then(() => {
+      updateSavedAudioCounter();
+      const slotEl = document.querySelector(`[data-rec-slot="${slotId}"]`);
+      if (slotEl) renderSingleRecorderSlot(slotEl);
+      showToast("🗑️ Rekaman dihapus. Anda dapat merekam ulang kapan saja.");
+    });
+    return;
+  }
 
   // Latihan Berpasangan (Roleplay)
   if (btn.dataset.roleplayStart) { startRoleplay(btn.dataset.roleplayStart, btn.dataset.myrole); return; }
   if (btn.dataset.roleplayStop) { stopRoleplay(); return; }
+  if (btn.dataset.rpRetry && activeRoleplay && activeRoleplay._resumeTurn) {
+    activeRoleplay._resumeTurn();
+    return;
+  }
   if (btn.dataset.rpSkip && activeRoleplay) {
+    clearTimeout(activeRoleplay.turnTimer);
+    if (activeRoleplay.rec) { try { activeRoleplay.rec.abort(); } catch {} }
     activeRoleplay.step++;
-    const { id, myRole, lines } = activeRoleplay;
-    if (activeRoleplay.step < lines.length) startRoleplay(id, myRole);
-    else stopRoleplay();
+    if (activeRoleplay.step < activeRoleplay.lines.length && activeRoleplay._resumeTurn) {
+      activeRoleplay._resumeTurn();
+    } else {
+      stopRoleplay();
+    }
     return;
   }
 
